@@ -48,6 +48,7 @@ claude-seo/
 ui-ux-pro-max-skill-main/
 lint-output.txt
 public/~partytown/
+seo-debug-dump.md
 *.zip
 
 # Customer data storage

@@ -42,6 +42,9 @@ function loadTs(relPath) {
     if (p === '@/data/mediaEvidence' || p === './mediaEvidence') {
       return loadTs('src/data/mediaEvidence.ts');
     }
+    if (p === '@/app/data/geoMatrix' || p === './geoMatrix' || p === '@/app/data/geoMatrix.ts') {
+      return loadTs('src/app/data/geoMatrix.ts');
+    }
     if (p === '@/data/approvedRouteCorridors' || p === './approvedRouteCorridors') {
       return loadTs('src/data/approvedRouteCorridors.ts');
     }

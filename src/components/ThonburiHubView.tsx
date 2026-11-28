@@ -17,6 +17,8 @@ import {
   getThonburiDistrictsByZone,
   isDistrictPageIndexable,
 } from "@/data/districtLandingPages";
+import { thonburiCoverage, thonburiHubFaqs } from "@/app/data/geoMatrix";
+import { getCrossAreaCorridorsForProvince } from "@/data/approvedRouteCorridors";
 import { siteConfig } from "@/lib/seo/site-config";
 import ServiceAreaLayout from "@/components/service-area/ServiceAreaLayout";
 import ServiceAreaRouteTable from "@/components/service-area/ServiceAreaRouteTable";
@@ -27,6 +29,12 @@ import TwoToneHeading from "@/components/service-area/TwoToneHeading";
 export default function ThonburiHubView() {
   const northernDistricts = getThonburiDistrictsByZone("northern");
   const southernDistricts = getThonburiDistrictsByZone("southern");
+  const coverageBySlug = new Map(thonburiCoverage.map((group) => [group.districtSlug, group]));
+  const totalSubdistricts = thonburiCoverage.reduce(
+    (total, group) => total + group.subdistricts.length,
+    0
+  );
+  const crossAreaCorridors = getCrossAreaCorridorsForProvince("bkk-thonburi");
 
   // Auto-expand disclosure if anchor link points inside
   useEffect(() => {
@@ -50,24 +58,7 @@ export default function ThonburiHubView() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  const faqs = [
-    {
-      q: "รถรับจ้างตู้ทึบ WMS สามารถเข้าลานจอดใต้อาคารคอนโดมิเนียมฝั่งธนบุรีได้หรือไม่?",
-      a: "รถกระบะตู้ทึบของ WMS TRANSPORT เป็นรถกระบะตู้ทึบหลังคาสูงปิดมิดชิด (โปรดแจ้งรายละเอียดหน้างานเพื่อให้เจ้าหน้าที่ตรวจสอบรถและอุปกรณ์ที่เหมาะสม) สำหรับรองรับสิ่งของชิ้นใหญ่ การเข้าจอดเทียบขนย้ายแนะนำให้ประสานงานจุดโหลดของชั้นล่าง (Loading Bay) หรือลานจอดที่ไม่มีสิ่งกีดขวางความสูงกับนิติบุคคลของอาคาร"
-    },
-    {
-      q: "ตรอกซอยแคบในชุมชนเก่าฝั่งธนบุรี เช่น ย่านตลาดพลู บางยี่เรือ หรือซอยเพชรเกษม รถเข้าได้ไหม?",
-      a: "รถกระบะตอนเดียวตู้ทึบของเรามีความคล่องตัวสูง สามารถเลี้ยวเข้าตรอกซอยแคบ ข้ามสะพานคลอง และหลบหลีกสายไฟต่ำได้ดีกว่ารถบรรทุก 6 ล้อ ทำให้เข้าถึงหน้าบ้านในซอยลึกของฝั่งธนบุรีได้อย่างปลอดภัย"
-    },
-    {
-      q: "การขนย้ายข้ามฝั่งแม่น้ำเจ้าพระยา หรือข้ามจังหวัดจากฝั่งธนบุรีคิดราคาอย่างไร?",
-      a: "เราคำนวณราคาเริ่มต้นตามระยะทางวิ่งจริงจากพิกัดรับของในฝั่งธนบุรีไปยังจุดหมายปลายทาง ไม่ว่าจะเป็นการข้ามสะพานเข้าฝั่งพระนคร หรือการวิ่งออกต่างจังหวัด (เช่น สมุทรสาคร นครปฐม หรือสายใต้) โดยแจ้งราคาและเงื่อนไขตามขอบเขตงานอย่างโปร่งใสก่อนเริ่มงาน"
-    },
-    {
-      q: "มีบริการพนักงานช่วยยกของด้วยหรือไม่ และต้องจองคิวล่วงหน้านานแค่ไหน?",
-      a: "มีพนักงานช่วยยกของตามขนาดงานที่ตกลง คอยดูแลความปลอดภัยของสิ่งของ จัดเรียง และแรปฟิล์มกันรอยเฟอร์นิเจอร์ แนะนำให้จองคิวล่วงหน้า 1-2 วัน โดยเฉพาะช่วงวันหยุดสุดสัปดาห์หรือช่วงสิ้นเดือนเพื่อให้ตรงกับคิวจองลิฟต์ของนิติบุคคล"
-    }
-  ];
+  const faqs = thonburiHubFaqs;
 
   const bookingSteps = [
     {
@@ -282,6 +273,126 @@ export default function ThonburiHubView() {
         customDescription="อัตราค่าบริการเริ่มต้นสำหรับการขนย้ายในเขตฝั่งธนบุรี ข้ามฝั่งแม่น้ำเจ้าพระยา และวิ่งออกต่างจังหวัด"
       />
 
+      {/* ── 3.2 AEO / GEO DIRECT ANSWER + PRICING TABLE ── */}
+      <section
+        id="aeo-thonburi"
+        aria-labelledby="aeo-thonburi-heading"
+        className="mb-10 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs scroll-mt-24"
+      >
+        <div className="flex items-center gap-2 mb-3">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" aria-hidden="true" />
+          <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
+            คำตอบสั้น · ราคา · จำนวนเขต
+          </span>
+        </div>
+        <h2 id="aeo-thonburi-heading" className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">
+          รถรับจ้างย้ายบ้านฝั่งธน ราคาเท่าไหร่ พร้อมคนยก และครอบคลุมกี่เขต
+        </h2>
+        <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-5">
+          <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+            WMS ครอบคลุม 15 เขต {totalSubdistricts} แขวงฝั่งธนบุรี เริ่มต้น 1,500 บาทสำหรับรถอย่างเดียวระยะใกล้
+            และ 1,800–2,200 บาทเมื่อเพิ่มคนยก 1–2 คน ตู้สูงประมาณ 2.1 ม. รองรับที่นอน 6 ฟุต ตู้เย็น 2 ประตู
+            เครื่องซักผ้า โซฟา และมอเตอร์ไซค์ จอง 3 ขั้นตอน รถออกจากศูนย์สมุทรสาครถึงหน้างาน 30–60 นาทีในโซนฝั่งธน
+          </p>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-slate-200 mb-5">
+          <table className="w-full text-left text-xs sm:text-sm">
+            <thead className="bg-slate-50 text-slate-600">
+              <tr>
+                <th scope="col" className="px-3 py-2 font-bold">เส้นทาง / เงื่อนไข</th>
+                <th scope="col" className="px-3 py-2 font-bold">เวลาเดินทาง</th>
+                <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">เริ่มต้น</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td className="px-3 py-2 font-semibold">ภายใน 15 เขตฝั่งธนบุรี</td>
+                <td className="px-3 py-2">30–60 นาที</td>
+                <td className="px-3 py-2 whitespace-nowrap">1,500 บาท</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-semibold">ฝั่งธน ➔ ฝั่งพระนคร / สุขุมวิท</td>
+                <td className="px-3 py-2">1–2 ชั่วโมง</td>
+                <td className="px-3 py-2 whitespace-nowrap">1,800 บาท</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-semibold">ฝั่งธน ➔ ปริมณฑล (สมุทรสาคร/นนทบุรี/นครปฐม)</td>
+                <td className="px-3 py-2">1–3 ชั่วโมง</td>
+                <td className="px-3 py-2 whitespace-nowrap">2,200 บาท</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-semibold">ไม่มีลิฟต์ เดินบันไดชั้น 3 ขึ้นไป</td>
+                <td className="px-3 py-2">ตามชั้น/น้ำหนัก</td>
+                <td className="px-3 py-2">ประเมินเพิ่มตามจริง</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-semibold">ต่างจังหวัดทั่วประเทศ</td>
+                <td className="px-3 py-2">ตามระยะทางจริง</td>
+                <td className="px-3 py-2">ประเมินตามเส้นทาง</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-slate-500 leading-relaxed">
+          * ราคาจริงยืนยันเป็นราคาสุทธิก่อนเริ่มงาน ขึ้นอยู่กับระยะทาง ชั้นอาคาร จำนวนคนยก และปริมาณสัมภาระ
+        </p>
+      </section>
+
+      {/* ── 3.3 CROSS-AREA CORRIDORS (Thonburi ⇄ Samut Sakhon) ── */}
+      {crossAreaCorridors.length > 0 && (
+        <section
+          id="cross-area-routes"
+          aria-labelledby="cross-area-routes-heading"
+          className="mb-10 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs scroll-mt-24"
+        >
+          <h2
+            id="cross-area-routes-heading"
+            className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2 flex items-center gap-2"
+          >
+            <Compass className="w-5 h-5 text-blue-600" aria-hidden="true" />
+            <span>เส้นทางเชื่อมฝั่งธนบุรี ⇄ สมุทรสาคร</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+            เส้นทางวิ่งงานจริงระหว่างอ้อมน้อย มหาชัย พันท้ายนรสิงห์ กับบางแค หนองแขม บางขุนเทียน ภาษีเจริญ
+            และฝั่งธนบุรี พร้อมระยะทางและงานที่เหมาะในแต่ละเส้นทาง
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-slate-50 text-slate-600">
+                <tr>
+                  <th scope="col" className="px-3 py-2.5 font-bold">เส้นทาง</th>
+                  <th scope="col" className="px-3 py-2.5 font-bold">ถนนที่ใช้</th>
+                  <th scope="col" className="px-3 py-2.5 font-bold whitespace-nowrap">ระยะทาง</th>
+                  <th scope="col" className="px-3 py-2.5 font-bold">งานที่เหมาะ</th>
+                  <th scope="col" className="px-3 py-2.5 font-bold">หน้าปลายทาง</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {crossAreaCorridors.map((corridor) => (
+                  <tr key={corridor.keyword} className="hover:bg-slate-50/60">
+                    <th scope="row" className="px-3 py-2.5 font-bold text-slate-900 align-top">
+                      {corridor.origin} → {corridor.destination}
+                    </th>
+                    <td className="px-3 py-2.5 align-top">{corridor.route}</td>
+                    <td className="px-3 py-2.5 align-top whitespace-nowrap">{corridor.distanceLabel}</td>
+                    <td className="px-3 py-2.5 align-top">{corridor.useCases}</td>
+                    <td className="px-3 py-2.5 align-top">
+                      <Link
+                        href={corridor.destinationPage}
+                        className="font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                      >
+                        <span>ดูพื้นที่{corridor.destination}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {/* ── 4. COMPACT DISTRICT AND ROAD SECTIONS (COLLAPSIBLE DISCLOSURES) ── */}
       <section id="thonburi-areas" className="mb-10 scroll-mt-24">
         <div className="mb-4">
@@ -296,9 +407,44 @@ export default function ThonburiHubView() {
             />
           </div>
           <p className="text-slate-600 text-xs sm:text-sm">
-            เลือกดูพื้นที่และรายละเอียดการเข้ารับบริการ
+            ครอบคลุม 15 เขต {totalSubdistricts} แขวง พร้อมถนนทางเข้า จุดสังเกต และประเภทที่พักในแต่ละแขวง
           </p>
         </div>
+
+        {/* District directory — one crawlable link per official Thonburi district */}
+        <nav aria-label="สารบัญเขตฝั่งธนบุรี" className="mb-4">
+          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+            สารบัญหน้าเขต ทั้ง 15 เขต
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { name: "หนองแขม", href: "/areas/bkk-thonburi/nong-khaem" },
+              { name: "บางแค", href: "/areas/bkk-thonburi/bang-khae" },
+              { name: "บางบอน", href: "/areas/bkk-thonburi/bang-bon" },
+              { name: "บางขุนเทียน", href: "/areas/bkk-thonburi/bang-khun-thian" },
+              { name: "ภาษีเจริญ", href: "/areas/bkk-thonburi/phasi-charoen" },
+              { name: "จอมทอง", href: "/areas/bkk-thonburi/chom-thong" },
+              { name: "ธนบุรี", href: "/areas/bkk-thonburi/thon-buri" },
+              { name: "คลองสาน", href: "/areas/bkk-thonburi/khlong-san" },
+              { name: "บางกอกใหญ่", href: "/areas/bkk-thonburi/bangkok-yai" },
+              { name: "บางกอกน้อย", href: "/areas/bkk-thonburi/bangkok-noi" },
+              { name: "บางพลัด", href: "/areas/bkk-thonburi/bang-phlat" },
+              { name: "ตลิ่งชัน", href: "/areas/bkk-thonburi/taling-chan" },
+              { name: "ทวีวัฒนา", href: "/areas/bkk-thonburi/thawi-watthana" },
+              { name: "ราษฎร์บูรณะ", href: "/areas/bkk-thonburi/rat-burana" },
+              { name: "ทุ่งครุ", href: "/areas/bkk-thonburi/thung-khru" },
+            ].map((district) => (
+              <Link
+                key={district.href}
+                href={district.href}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-colors"
+              >
+                <span>เขต{district.name}</span>
+                <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </nav>
 
         <div className="space-y-3">
           {/* Disclosure 1: กรุงธนเหนือ · 8 เขต */}
@@ -314,42 +460,56 @@ export default function ThonburiHubView() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {northernDistricts.map((d) => {
                   const isPublished = isDistrictPageIndexable(d);
+                  const coverage = coverageBySlug.get(d.districtSlug);
                   return (
                     <div
                       key={d.districtSlug}
-                      className="p-3 rounded-lg bg-white border border-slate-200/80 hover:border-blue-300 transition-colors flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-lg bg-white border border-slate-200/80 hover:border-blue-300 transition-colors"
                     >
-                      <div className="min-w-0">
-                        <div className="font-semibold text-xs sm:text-sm text-slate-900">
-                          เขต{d.districtThaiName}
-                        </div>
-                        {d.subdistricts && d.subdistricts.length > 0 && (
-                          <div className="text-[11px] text-slate-500 truncate mt-0.5">
-                            {d.subdistricts.slice(0, 3).join(" • ")}
+                      <div className="flex items-start justify-between gap-3 mb-2">
+                        <div className="min-w-0">
+                          <div className="font-bold text-xs sm:text-sm text-slate-900">
+                            เขต{d.districtThaiName}
                           </div>
-                        )}
+                          <div className="text-[11px] text-slate-500 mt-0.5">
+                            {coverage?.subdistricts.length ?? 0} แขวง · {d.primaryIntent}
+                          </div>
+                        </div>
+                        <div className="shrink-0">
+                          {isPublished ? (
+                            <Link
+                              href={`/areas/bkk-thonburi/${d.districtSlug}`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors py-1 px-2 rounded hover:bg-blue-50"
+                            >
+                              <span>ดูหน้าเขต{d.districtThaiName}</span>
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </Link>
+                          ) : (
+                            <a
+                              href={siteConfig.lineUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-emerald-700 transition-colors py-1 px-2 rounded hover:bg-slate-100"
+                            >
+                              <span>สอบถามคิวงาน (LINE)</span>
+                              <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                      <div className="shrink-0">
-                        {isPublished ? (
-                          <Link
-                            href={`/areas/bkk-thonburi/${d.districtSlug}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors py-1 px-2 rounded hover:bg-blue-50"
-                          >
-                            <span>ดูข้อมูลเขต{d.districtThaiName}</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </Link>
-                        ) : (
-                          <a
-                            href={siteConfig.lineUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-emerald-700 transition-colors py-1 px-2 rounded hover:bg-slate-100"
-                          >
-                            <span>สอบถามคิวงาน (LINE)</span>
-                            <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
+                      {coverage && (
+                        <ul className="space-y-1.5 border-t border-slate-100 pt-2">
+                          {coverage.subdistricts.map((sub) => (
+                            <li key={sub.name} className="text-[11px] leading-relaxed">
+                              <span className="font-semibold text-slate-800">แขวง{sub.name}</span>
+                              <span className="text-slate-500"> · {sub.roads.join(" • ")}</span>
+                              <span className="block text-[10px] text-slate-500 mt-0.5">
+                                จุดสังเกต: {sub.landmarks.join(" • ")} · {sub.propertyTypes.join(" / ")}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   );
                 })}
@@ -370,42 +530,56 @@ export default function ThonburiHubView() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {southernDistricts.map((d) => {
                   const isPublished = isDistrictPageIndexable(d);
+                  const coverage = coverageBySlug.get(d.districtSlug);
                   return (
                     <div
                       key={d.districtSlug}
-                      className="p-3 rounded-lg bg-white border border-slate-200/80 hover:border-blue-300 transition-colors flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-lg bg-white border border-slate-200/80 hover:border-blue-300 transition-colors"
                     >
-                      <div className="min-w-0">
-                        <div className="font-semibold text-xs sm:text-sm text-slate-900">
-                          เขต{d.districtThaiName}
-                        </div>
-                        {d.subdistricts && d.subdistricts.length > 0 && (
-                          <div className="text-[11px] text-slate-500 truncate mt-0.5">
-                            {d.subdistricts.slice(0, 3).join(" • ")}
+                      <div className="flex items-start justify-between gap-3 mb-2">
+                        <div className="min-w-0">
+                          <div className="font-bold text-xs sm:text-sm text-slate-900">
+                            เขต{d.districtThaiName}
                           </div>
-                        )}
+                          <div className="text-[11px] text-slate-500 mt-0.5">
+                            {coverage?.subdistricts.length ?? 0} แขวง · {d.primaryIntent}
+                          </div>
+                        </div>
+                        <div className="shrink-0">
+                          {isPublished ? (
+                            <Link
+                              href={`/areas/bkk-thonburi/${d.districtSlug}`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors py-1 px-2 rounded hover:bg-blue-50"
+                            >
+                              <span>ดูหน้าเขต{d.districtThaiName}</span>
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </Link>
+                          ) : (
+                            <a
+                              href={siteConfig.lineUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-emerald-700 transition-colors py-1 px-2 rounded hover:bg-slate-100"
+                            >
+                              <span>สอบถามคิวงาน (LINE)</span>
+                              <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                      <div className="shrink-0">
-                        {isPublished ? (
-                          <Link
-                            href={`/areas/bkk-thonburi/${d.districtSlug}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors py-1 px-2 rounded hover:bg-blue-50"
-                          >
-                            <span>ดูข้อมูลเขต{d.districtThaiName}</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </Link>
-                        ) : (
-                          <a
-                            href={siteConfig.lineUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-emerald-700 transition-colors py-1 px-2 rounded hover:bg-slate-100"
-                          >
-                            <span>สอบถามคิวงาน (LINE)</span>
-                            <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
+                      {coverage && (
+                        <ul className="space-y-1.5 border-t border-slate-100 pt-2">
+                          {coverage.subdistricts.map((sub) => (
+                            <li key={sub.name} className="text-[11px] leading-relaxed">
+                              <span className="font-semibold text-slate-800">แขวง{sub.name}</span>
+                              <span className="text-slate-500"> · {sub.roads.join(" • ")}</span>
+                              <span className="block text-[10px] text-slate-500 mt-0.5">
+                                จุดสังเกต: {sub.landmarks.join(" • ")} · {sub.propertyTypes.join(" / ")}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   );
                 })}

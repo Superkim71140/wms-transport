@@ -10,8 +10,8 @@ import { portfolioCasesData } from "@/data/mediaEvidence";
 import { approvedRouteCorridors } from "@/data/approvedRouteCorridors";
 import { pricingPolicyData } from "@/data/pricingPolicy";
 
-// Fixed release date for this technical SEO deployment (Phase 4 & Local SEO Expansion)
-const SEO_RELEASE_DATE = new Date("2026-09-21");
+// Fixed release date for this technical SEO deployment (Local coverage + AEO expansion)
+const SEO_RELEASE_DATE = new Date("2026-11-29");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const domain = siteConfig.productionUrl || siteConfig.baseUrl;
@@ -82,7 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
 
     // Dynamic blogs from posts - uses authentic per-post publication/modification dateISO
-    const blogSlugs = Object.keys(posts || {});
+    const blogSlugs = Object.keys(posts || {}).filter((slug) => !posts[slug]?.isDraft);
     const blogUrls: MetadataRoute.Sitemap = blogSlugs.map((slug) =>
       buildEntry(`${domain}/blog/${slug}`, 0.6, "monthly", posts[slug]?.dateISO)
     );
@@ -144,7 +144,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       }));
 
-    return [
+    const allEntries: MetadataRoute.Sitemap = [
       ...coreRoutes,
       ...zoneHubUrls,
       ...publishedLocalPointUrls,
@@ -156,6 +156,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...approvedPortfolioUrls,
       ...validGuidesUrls,
     ];
+
+    // Crawl hygiene: exactly one entry per URL, never expose preview routes.
+    const uniqueEntries = new Map<string, MetadataRoute.Sitemap[number]>();
+    for (const entry of allEntries) {
+      if (entry.url.includes("/preview/")) continue;
+      const existing = uniqueEntries.get(entry.url);
+      if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
+        uniqueEntries.set(entry.url, entry);
+      }
+    }
+
+    return Array.from(uniqueEntries.values());
   } catch (error) {
     console.error("Sitemap generation failed for dynamic routes, returning core routes instead.", error);
     return coreRoutes;

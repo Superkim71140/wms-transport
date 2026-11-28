@@ -15,10 +15,12 @@ export const metadata: Metadata = {
 };
 
 export default function BlogHubPage() {
-  const articlesList = Object.entries(posts).map(([slug, post]) => ({
-    slug,
-    ...post,
-  }));
+  const articlesList = Object.entries(posts)
+    .filter(([, post]) => !post.isDraft)
+    .map(([slug, post]) => ({
+      slug,
+      ...post,
+    }));
 
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900">

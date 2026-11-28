@@ -57,7 +57,18 @@ export default function NotFound() {
       </main>
 
       <footer className="py-6 border-t border-slate-200 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} WMS TRANSPORT. All rights reserved.
+        <p className="m-0">© {new Date().getFullYear()} WMS TRANSPORT. All rights reserved.</p>
+        <p className="mt-1.5 mb-0 text-xs text-slate-500">
+          Developed by{" "}
+          <a
+            href="https://kimx-web.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 text-slate-600 hover:text-slate-900 transition-colors"
+          >
+            Kimx-web
+          </a>
+        </p>
       </footer>
     </div>
   );

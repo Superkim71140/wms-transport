@@ -18,8 +18,9 @@ import {
 } from "lucide-react";
 import TransitTimeVisualizer from "@/components/TransitTimeVisualizer";
 import LocalOperationsAtlas from "@/components/LocalOperationsAtlas";
-import { geoMatrix } from "@/app/data/geoMatrix";
+import { geoMatrix, getCoverageGroups, thonburiHubFaqs } from "@/app/data/geoMatrix";
 import { getProvinceIntent } from "@/data/searchIntentMap";
+import { getCrossAreaCorridorsForProvince } from "@/data/approvedRouteCorridors";
 import ServiceAreaLayout from "@/components/service-area/ServiceAreaLayout";
 import ServiceAreaRouteTable from "@/components/service-area/ServiceAreaRouteTable";
 import ServiceAreaCoverage from "@/components/service-area/ServiceAreaCoverage";
@@ -166,9 +167,9 @@ export async function generateMetadata({
 
   if (province === "samutsakhon") {
     return {
-      title: "รถรับจ้างสมุทรสาคร มหาชัย–พระราม 2 | WMS",
+      title: "รถรับจ้างสมุทรสาคร มหาชัย กระทุ่มแบน ย้ายบ้าน พระราม 2 | WMS",
       description:
-        "บริการรถรับจ้างสมุทรสาคร รถกระบะตู้ทึบขนส่งสินค้าโรงงาน ย้ายบ้านและหอพัก ครอบคลุมมหาชัย กระทุ่มแบน อ้อมน้อย พุทธมณฑลสาย 4 สาย 5 และอ้อมใหญ่ พร้อมคนยก",
+        "บริการรถรับจ้างสมุทรสาคร รถกระบะตู้ทึบย้ายบ้านและขนส่งสินค้าโรงงาน ครอบคลุมมหาชัย กระทุ่มแบน อ้อมน้อย บ้านแพ้ว พระราม 2 พุทธมณฑลสาย 4-5 พร้อมคนยก",
       alternates: {
         canonical: "/service/samutsakhon",
       },
@@ -222,43 +223,19 @@ export default async function LocationHubPage({
       },
     };
 
+    // Single source of truth: the same array is rendered visibly by ThonburiHubView,
+    // so every FAQPage entry matches visible text 1:1.
     const thonburiFaqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "รถรับจ้างตู้ทึบ WMS สามารถเข้าลานจอดใต้อาคารคอนโดมิเนียมฝั่งธนบุรีได้หรือไม่?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "รถกระบะตู้ทึบของ WMS TRANSPORT เป็นรถกระบะตู้ทึบหลังคาสูงปิดมิดชิด (โปรดแจ้งรายละเอียดหน้างานเพื่อให้เจ้าหน้าที่ตรวจสอบรถและอุปกรณ์ที่เหมาะสม) สำหรับรองรับสิ่งของชิ้นใหญ่ การเข้าจอดเทียบขนย้ายแนะนำให้ประสานงานจุดโหลดของชั้นล่าง (Loading Bay) หรือลานจอดที่ไม่มีสิ่งกีดขวางความสูงกับนิติบุคคลของอาคาร",
-          },
+      mainEntity: thonburiHubFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
         },
-        {
-          "@type": "Question",
-          name: "ตรอกซอยแคบในชุมชนเก่าฝั่งธนบุรี เช่น ย่านตลาดพลู บางยี่เรือ หรือซอยเพชรเกษม รถเข้าได้ไหม?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "รถกระบะตอนเดียวตู้ทึบของเรามีความคล่องตัวสูง สามารถเลี้ยวเข้าตรอกซอยแคบ ข้ามสะพานคลอง และหลบหลีกสายไฟต่ำได้ดีกว่ารถบรรทุก 6 ล้อ ทำให้เข้าถึงหน้าบ้านในซอยลึกของฝั่งธนบุรีได้อย่างปลอดภัย",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "การขนย้ายข้ามฝั่งแม่น้ำเจ้าพระยา หรือข้ามจังหวัดจากฝั่งธนบุรีคิดราคาอย่างไร?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "เราคำนวณราคาเริ่มต้นตามระยะทางวิ่งจริงจากพิกัดรับของในฝั่งธนบุรีไปยังจุดหมายปลายทาง ไม่ว่าจะเป็นการข้ามสะพานเข้าฝั่งพระนคร หรือการวิ่งออกต่างจังหวัด โดยแจ้งราคาและเงื่อนไขชัดเจนก่อนเริ่มงาน ไม่มีค่าใช้จ่ายแอบแฝง",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "มีบริการพนักงานช่วยยกของด้วยหรือไม่ และต้องจองคิวล่วงหน้านานแค่ไหน?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "มีพนักงานช่วยยกของตามขนาดงานที่ตกลง คอยดูแลความปลอดภัยของสิ่งของ จัดเรียง และแรปฟิล์มกันรอยเฟอร์นิเจอร์ แนะนำให้จองคิวล่วงหน้า 1-2 วัน โดยเฉพาะช่วงวันหยุดสุดสัปดาห์หรือช่วงสิ้นเดือนเพื่อให้ตรงกับคิวจองลิฟต์ของนิติบุคคล",
-          },
-        },
-      ],
+      })),
     };
 
     return (
@@ -283,6 +260,15 @@ export default async function LocationHubPage({
 
   const geoData = geoMatrix[province];
   const provinceIntent = getProvinceIntent(province, provinceThai);
+
+  // 3-tier coverage: district groups rendered as embedded subdistrict coverage,
+  // never as separate thin URLs (one canonical URL per district/zone).
+  const coverageGroups = province === "samutsakhon" ? getCoverageGroups("samutsakhon") : [];
+  const coverageSubdistrictCount = coverageGroups.reduce(
+    (total, group) => total + group.subdistricts.length,
+    0
+  );
+  const crossAreaCorridors = getCrossAreaCorridorsForProvince(province);
 
   const subServices = [
     {
@@ -344,6 +330,23 @@ export default async function LocationHubPage({
     },
   ];
 
+  if (province === "samutsakhon") {
+    faqs.push(
+      {
+        q: "รถรับจ้างย้ายบ้านพร้อมคนยก อ้อมน้อย และมหาชัย จองคิวกี่ขั้นตอน?",
+        a: "จอง 3 ขั้นตอน: แจ้งพิกัดรับ–ส่งและรูปสิ่งของทาง LINE หรือโทร 061-240-2436 เจ้าหน้าที่ประเมินราคาสุทธิและล็อกคิว จากนั้นรถออกจากศูนย์ปฏิบัติการมหาชัยถึงหน้างานภายใน 30–60 นาทีสำหรับพื้นที่สมุทรสาครและพุทธมณฑล โดยยืนยันเวลาก่อนเริ่มงานทุกครั้ง",
+      },
+      {
+        q: "รถกระบะตู้ทึบย้ายบ้าน ราคาเท่าไหร่ และมีอะไรบ้างที่รวมในราคา?",
+        a: "แนวราคาประเมินเริ่มต้น 1,500 บาทสำหรับรถอย่างเดียวในระยะไม่เกิน 15 กม. และเริ่มต้น 1,800–2,200 บาทเมื่อเพิ่มพนักงานช่วยยก 1–2 คน กรณีไม่มีลิฟต์และต้องเดินบันไดชั้น 3 ขึ้นไปคิดเพิ่มตามจำนวนชั้นและน้ำหนักชิ้นใหญ่ ราคาสุทธิยืนยันก่อนเริ่มงานเสมอ",
+      },
+      {
+        q: "รถรับจ้างขนของอ้อมน้อยไปหนองแขม หรือมหาชัยไปฝั่งธน ใช้เวลานานแค่ไหน?",
+        a: "อ้อมน้อย–หนองแขม ระยะประมาณ 10–15 กม. ใช้เวลาเดินทางราว 30–45 นาที และมหาชัย–ฝั่งธนบุรี ระยะประมาณ 30–40 กม. ใช้เวลาราว 1–2 ชั่วโมง ขึ้นอยู่กับสภาพจราจรบนถนนพระราม 2 และกาญจนาภิเษก",
+      }
+    );
+  }
+
   // Schema Definitions
   const faqSchema = {
     "@context": "https://schema.org",
@@ -376,6 +379,16 @@ export default async function LocationHubPage({
             name: d,
           }))
         : []),
+      ...coverageGroups.flatMap((group) =>
+        group.subdistricts.map((sub) => ({
+          "@type": "AdministrativeArea",
+          name: sub.name,
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name: group.districtThaiName,
+          },
+        }))
+      ),
     ],
   };
 
@@ -390,13 +403,23 @@ export default async function LocationHubPage({
           },
           {
             name: "กระทุ่มแบน (พุทธสาคร – พุทธมณฑลสาย 4/5)",
-            href: `/service/${province}`,
-            subtitle: "บริการรถตู้ทึบรับจ้าง ย้ายหอพักพนักงานและบ้านจัดสรร",
+            href: "/areas/krathumbaen-omnoi/krathum-baen",
+            subtitle: "รถรับจ้างย้ายบ้านกระทุ่มแบน ย้ายหอพักพนักงานและบ้านจัดสรร",
           },
           {
             name: "บ้านแพ้ว (เกษตรกรรม – คลองดำเนินสะดวก)",
-            href: `/service/${province}`,
-            subtitle: "รถกระบะรับจ้างขนส่งสินค้าเกษตรและขนย้ายทั่วไป",
+            href: "/areas/maha-chai/ban-phaeo",
+            subtitle: "รถรับจ้างย้ายบ้านบ้านแพ้ว ขนส่งสินค้าเกษตรและขนย้ายทั่วไป",
+          },
+          {
+            name: "พันท้ายนรสิงห์ (พระราม 2 – วัดพันท้ายนรสิงห์)",
+            href: "/areas/maha-chai/phanthai-norasing",
+            subtitle: "รถรับจ้างย้ายบ้านพันท้ายนรสิงห์ ขนส่งสินค้าโรงงานและบ้านจัดสรร",
+          },
+          {
+            name: "อ้อมน้อย (เพชรเกษม – เศรษฐกิจ 1)",
+            href: "/areas/krathumbaen-omnoi/om-noi",
+            subtitle: "รถรับจ้างย้ายบ้านอ้อมน้อย รถกระบะตู้ทึบรับจ้างและย้ายหอพัก",
           },
         ]
       : (geoData?.districts?.map((d) => ({
@@ -717,6 +740,261 @@ export default async function LocationHubPage({
                 </Link>
               </div>
             </div>
+          </section>
+        )}
+
+        {/* ── 4.2 AEO / GEO DIRECT ANSWERS (Samut Sakhon) ── */}
+        {province === "samutsakhon" && (
+          <section
+            id="aeo-samutsakhon"
+            aria-labelledby="aeo-samutsakhon-heading"
+            className="mb-10 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs scroll-mt-24"
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" aria-hidden="true" />
+              <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
+                คำตอบสั้น · อัตราค่าเริ่มต้น · ความจุตู้
+              </span>
+            </div>
+            <h2
+              id="aeo-samutsakhon-heading"
+              className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3"
+            >
+              รถรับจ้างย้ายบ้านสมุทรสาคร ราคาเท่าไหร่ พร้อมคนยก และขนอะไรได้บ้าง
+            </h2>
+
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-6">
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                รถกระบะตู้ทึบ WMS เริ่มต้น 1,500 บาทสำหรับรถอย่างเดียวระยะไม่เกิน 15 กม. และ 1,800–2,200 บาท
+                เมื่อเพิ่มคนยก 1–2 คน ตู้สูงประมาณ 2.1 ม. จุที่นอน 6 ฟุต ตู้เย็น 2 ประตู เครื่องซักผ้า โซฟา
+                มอเตอร์ไซค์ 1 คัน และกล่อง 15–30 ใบ จอง 3 ขั้นตอน รถออกจากศูนย์มหาชัยถึงหน้างาน 30–60 นาที
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-blue-600" aria-hidden="true" />
+                  <span>แนวราคาเริ่มต้น: รถอย่างเดียว vs พร้อมคนยก</span>
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead className="bg-slate-50 text-slate-600">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 font-bold">รูปแบบบริการ</th>
+                        <th scope="col" className="px-3 py-2 font-bold">เงื่อนไข</th>
+                        <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">เริ่มต้น</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-slate-700">
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">รถอย่างเดียว (ไม่มีคนยก)</td>
+                        <td className="px-3 py-2">ไม่เกิน 15 กม.</td>
+                        <td className="px-3 py-2 whitespace-nowrap">1,500 บาท</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">รถ + คนยก 1 คน</td>
+                        <td className="px-3 py-2">หอพัก/คอนโด 1 ห้อง</td>
+                        <td className="px-3 py-2 whitespace-nowrap">1,800 บาท</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">รถ + คนยก 2 คน</td>
+                        <td className="px-3 py-2">ทาวน์โฮม/ของชิ้นใหญ่</td>
+                        <td className="px-3 py-2 whitespace-nowrap">2,200 บาท</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">ไม่มีลิฟต์ เดินบันไดชั้น 3+</td>
+                        <td className="px-3 py-2">คิดตามชั้นและน้ำหนัก</td>
+                        <td className="px-3 py-2">ประเมินเพิ่มตามจริง</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">ต่างจังหวัด / ข้ามภาค</td>
+                        <td className="px-3 py-2">ตามระยะทางจริง</td>
+                        <td className="px-3 py-2">ประเมินตามเส้นทาง</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                  * ราคาจริงยืนยันเป็นราคาสุทธิก่อนเริ่มงาน ขึ้นอยู่กับระยะทาง ชั้นอาคาร จำนวนคนยก และปริมาณสัมภาระ
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                  <Package className="w-4 h-4 text-blue-600" aria-hidden="true" />
+                  <span>รถกระบะตู้ทึบขนอะไรได้บ้าง (สเปกภายในตู้)</span>
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead className="bg-slate-50 text-slate-600">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 font-bold">รายการ</th>
+                        <th scope="col" className="px-3 py-2 font-bold">ความจุโดยประมาณ</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-slate-700">
+                      <tr><td className="px-3 py-2 font-semibold">ความสูงภายในตู้</td><td className="px-3 py-2">ประมาณ 2.1 ม.</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ความยาว / กว้าง</td><td className="px-3 py-2">ประมาณ 2.2 ม. / 1.6 ม.</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ปริมาตรบรรทุก</td><td className="px-3 py-2">ประมาณ 7.6 ลบ.ม.</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ที่นอน 6 ฟุต</td><td className="px-3 py-2">1–2 หลัง</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ตู้เย็น 2 ประตู / เครื่องซักผ้า</td><td className="px-3 py-2">อย่างละ 1 เครื่อง</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">โซฟา / มอเตอร์ไซค์</td><td className="px-3 py-2">โซฟา 1 ชุด / รถ 1 คัน</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">กล่องสัมภาระ</td><td className="px-3 py-2">15–30 ใบ</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <Users className="w-4 h-4 text-blue-600" aria-hidden="true" />
+              <span>จองรถรับจ้างย้ายบ้านพร้อมคนยก 3 ขั้นตอน (รถออกจากศูนย์มหาชัย)</span>
+            </h3>
+            <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                { step: "01", title: "แจ้งพิกัดและรูปสิ่งของ", desc: "ส่งพิกัดต้นทาง–ปลายทางและรูปของชิ้นใหญ่ทาง LINE หรือโทร 061-240-2436" },
+                { step: "02", title: "รับราคาสุทธิและล็อกคิว", desc: "เจ้าหน้าที่ประเมินจำนวนคนยก ขนาดรถ และยืนยันราคาก่อนเริ่มงาน" },
+                { step: "03", title: "รถถึงหน้างาน 30–60 นาที", desc: "รถออกจากศูนย์ปฏิบัติการมหาชัยภายใน 30–60 นาทีสำหรับพื้นที่สมุทรสาครและพุทธมณฑล" },
+              ].map((item) => (
+                <li key={item.step} className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <div className="text-blue-600 font-black text-xs mb-1">ขั้นตอน {item.step}</div>
+                  <div className="font-bold text-xs sm:text-sm text-slate-900 mb-1">{item.title}</div>
+                  <div className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">{item.desc}</div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {/* ── 4.3 FULL SUBDISTRICT COVERAGE — 40 ตำบล / 3 อำเภอ (Embedded Tier 3) ── */}
+        {province === "samutsakhon" && coverageGroups.length > 0 && (
+          <section
+            id="subdistrict-coverage"
+            aria-labelledby="subdistrict-coverage-heading"
+            className="mb-10 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs scroll-mt-24"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block" aria-hidden="true" />
+              <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
+                ครอบคลุมครบ {coverageSubdistrictCount} ตำบล · 3 อำเภอ
+              </span>
+            </div>
+            <h2
+              id="subdistrict-coverage-heading"
+              className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2"
+            >
+              พื้นที่ให้บริการครบ 40 ตำบลในสมุทรสาคร พร้อมถนนทางเข้าและจุดสังเกต
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+              ครอบคลุมอำเภอเมืองสมุทรสาคร กระทุ่มแบน และบ้านแพ้ว ทุกตำบลมีเส้นทางเข้าเทียบรถและทีมงานที่คุ้นเคยกับพื้นที่
+              เลือกดูถนนสายหลัก จุดสังเกต และประเภทที่พักหรือโรงงานในแต่ละตำบลเพื่อเตรียมข้อมูลก่อนขอใบเสนอราคา
+            </p>
+
+            <div className="space-y-6">
+              {coverageGroups.map((group) => (
+                <div key={group.districtSlug} className="border border-slate-200 rounded-xl overflow-hidden">
+                  <div className="bg-slate-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                      อำเภอ{group.districtThaiName}{" "}
+                      <span className="text-slate-500 font-medium">({group.subdistricts.length} ตำบล)</span>
+                    </h3>
+                    {group.href && (
+                      <Link
+                        href={group.href}
+                        className="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                      >
+                        <span>ดูหน้าพื้นที่อำเภอ{group.districtThaiName}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-white text-slate-500 border-b border-slate-100">
+                        <tr>
+                          <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">ตำบล</th>
+                          <th scope="col" className="px-3 py-2 font-bold">ถนน / ทางเข้า</th>
+                          <th scope="col" className="px-3 py-2 font-bold">จุดสังเกต</th>
+                          <th scope="col" className="px-3 py-2 font-bold">ประเภทที่พัก / โรงงาน</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        {group.subdistricts.map((sub) => (
+                          <tr key={sub.name} className="hover:bg-slate-50/60">
+                            <th scope="row" className="px-3 py-2 font-bold text-slate-900 whitespace-nowrap align-top">
+                              {sub.name}
+                            </th>
+                            <td className="px-3 py-2 align-top">{sub.roads.join(" • ")}</td>
+                            <td className="px-3 py-2 align-top">{sub.landmarks.join(" • ")}</td>
+                            <td className="px-3 py-2 align-top">{sub.propertyTypes.join(" • ")}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ── 4.4 CROSS-AREA CORRIDORS (Samut Sakhon ⇄ Thonburi) ── */}
+        {crossAreaCorridors.length > 0 && (
+          <section
+            id="cross-area-routes"
+            aria-labelledby="cross-area-routes-heading"
+            className="mb-10 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs scroll-mt-24"
+          >
+            <h2
+              id="cross-area-routes-heading"
+              className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2 flex items-center gap-2"
+            >
+              <Route className="w-5 h-5 text-blue-600" aria-hidden="true" />
+              <span>เส้นทางเชื่อมพื้นที่ สมุทรสาคร ⇄ ฝั่งธนบุรี</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+              เส้นทางวิ่งงานจริงที่ลูกค้าเรียกใช้บ่อย ระหว่างอ้อมน้อย มหาชัย พันท้ายนรสิงห์ กับบางแค หนองแขม บางขุนเทียน
+              และฝั่งธนบุรี พร้อมระยะทางและงานที่เหมาะสมในแต่ละเส้นทาง
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th scope="col" className="px-3 py-2.5 font-bold">เส้นทาง</th>
+                    <th scope="col" className="px-3 py-2.5 font-bold">ถนนที่ใช้</th>
+                    <th scope="col" className="px-3 py-2.5 font-bold whitespace-nowrap">ระยะทาง</th>
+                    <th scope="col" className="px-3 py-2.5 font-bold">งานที่เหมาะ</th>
+                    <th scope="col" className="px-3 py-2.5 font-bold">หน้าปลายทาง</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {crossAreaCorridors.map((corridor) => (
+                    <tr key={corridor.keyword} className="hover:bg-slate-50/60">
+                      <th scope="row" className="px-3 py-2.5 font-bold text-slate-900 align-top">
+                        {corridor.origin} → {corridor.destination}
+                      </th>
+                      <td className="px-3 py-2.5 align-top">{corridor.route}</td>
+                      <td className="px-3 py-2.5 align-top whitespace-nowrap">{corridor.distanceLabel}</td>
+                      <td className="px-3 py-2.5 align-top">{corridor.useCases}</td>
+                      <td className="px-3 py-2.5 align-top">
+                        <Link
+                          href={corridor.destinationPage}
+                          className="font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                        >
+                          <span>ดูพื้นที่{corridor.destination}</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] text-slate-500 mt-3 leading-relaxed">
+              ตัวอย่างคำค้นที่หน้านี้ตอบ: รถรับจ้างย้ายบ้านอ้อมน้อยไปบางแค · รถรับจ้างขนของอ้อมน้อยไปหนองแขม ·
+              รถรับจ้างย้ายบ้านมหาชัยไปฝั่งธน · รถรับจ้างย้ายบ้านพันท้ายนรสิงห์ไปบางขุนเทียน
+            </p>
           </section>
         )}
 

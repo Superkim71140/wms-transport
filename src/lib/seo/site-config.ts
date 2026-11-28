@@ -17,8 +17,8 @@ export const siteConfig = {
   email: "1999.kittinanwimonset@gmail.com",
   productionUrl: "https://wms-transport.com",
   baseUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://wms-transport.com").trim().replace(/\/$/, ""),
-  // priceRange is omitted until officially confirmed by owner
-  priceRange: undefined,
+  // Owner-confirmed public price band for schema (actual quotes are confirmed per job)
+  priceRange: "฿1,500 - ฿15,000",
   openingHours: "24 Hours every day",
   openingHoursTh: "เปิดบริการทุกวัน ตลอด 24 ชั่วโมง",
   googleMapsUrl: "https://maps.app.goo.gl/gw8LCFmdXuejr5N99",
@@ -54,7 +54,7 @@ export const siteConfig = {
     "ขนส่งสินค้าเหมาเที่ยวทั่วไทย",
     "บริการพนักงานช่วยยกของมืออาชีพ"
   ],
-  defaultTitle: "รถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ขนส่งมอเตอร์ไซค์ บิ๊กไบค์ พร้อมคนยก | WMS TRANSPORT",
+  defaultTitle: "รถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ขนส่งมอเตอร์ไซค์ทั่วไทย | WMS",
   titleTemplate: "%s | WMS TRANSPORT",
   defaultDescription: "บริการรถรับจ้างทั่วไป รถกระบะตู้ทึบรับจ้าง ย้ายหอพัก ย้ายคอนโด ย้ายบ้าน และขนส่งมอเตอร์ไซค์/Bigbike ทั่วไทย บริการพร้อมคนช่วยยกของอย่างมืออาชีพ สินค้าปลอดภัย ประเมินราคาฟรี 24 ชม.",
   defaultOgImage: "/images/logoWMS.webp",

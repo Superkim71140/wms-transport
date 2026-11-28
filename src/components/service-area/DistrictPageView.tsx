@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   ShieldCheck,
@@ -19,6 +18,7 @@ import ServiceAreaRouteTable from "@/components/service-area/ServiceAreaRouteTab
 import ServiceAreaCoverage from "@/components/service-area/ServiceAreaCoverage";
 import ServiceAreaRelatedServices from "@/components/service-area/ServiceAreaRelatedServices";
 import ServiceAreaQuoteForm from "@/components/service-area/ServiceAreaQuoteForm";
+import { GalleryItem } from "@/components/service-area/ServiceAreaWorkGallery";
 import TwoToneHeading from "@/components/service-area/TwoToneHeading";
 import LocalPageJumpNav from "@/components/service-area/LocalPageJumpNav";
 import JobTypeSelector from "@/components/service-area/JobTypeSelector";
@@ -29,6 +29,8 @@ import {
   isDistrictPageIndexable,
   type DistrictRecord,
 } from "@/data/districtLandingPages";
+import { getDistrictCoverage } from "@/app/data/geoMatrix";
+import { getCrossAreaCorridorsForPage } from "@/data/approvedRouteCorridors";
 import { portfolioCasesData } from "@/data/mediaEvidence";
 
 interface DistrictPageViewProps {
@@ -46,6 +48,9 @@ export default function DistrictPageView({
   const name = record.districtThaiName;
   const provThai = provConfig?.name ?? province;
   const provShort = provConfig?.shortName ?? province;
+  const coverage = getDistrictCoverage(record.districtSlug);
+  const adminUnit = province === "samutsakhon" ? "ตำบล" : "แขวง";
+  const crossAreaCorridors = getCrossAreaCorridorsForPage(`/areas/${province}/${district}`);
 
   // JSON-LD Schemas
   const breadcrumbSchema = {
@@ -83,14 +88,26 @@ export default function DistrictPageView({
       "@id": `${siteConfig.baseUrl}/#moving-company`,
     },
     serviceType: "Moving and Freight Transportation",
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: `เขต${name}`,
-      containedInPlace: {
+    areaServed: [
+      {
         "@type": "AdministrativeArea",
-        name: provThai,
+        name: `เขต${name}`,
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: provThai,
+        },
       },
-    },
+      ...(coverage
+        ? coverage.subdistricts.map((sub) => ({
+            "@type": "AdministrativeArea",
+            name: province === "samutsakhon" ? sub.name : `แขวง${sub.name}`,
+            containedInPlace: {
+              "@type": "AdministrativeArea",
+              name: `เขต${name}`,
+            },
+          }))
+        : []),
+    ],
   };
 
   const faqSchema = {
@@ -118,6 +135,22 @@ export default function DistrictPageView({
         description: verifiedEvidence[0].shortJobDescription || `ภาพงานจริงเขต${name}`,
       }
     : null;
+
+  const customGalleryItems: GalleryItem[] | undefined =
+    verifiedEvidence.length > 0
+      ? verifiedEvidence
+          .filter((ev): ev is typeof ev & { realImagePath: string } => Boolean(ev.realImagePath))
+          .map((ev, i) => ({
+            id: `district-ev-${i}`,
+            image: ev.realImagePath,
+            alt: ev.shortJobDescription || `งานขนย้ายจริงโดย WMS TRANSPORT เขต${name}`,
+            title: ev.shortJobDescription || `ผลงานจริงเขต${name}`,
+            location: ev.verifiedJobLocation || `เขต${name}`,
+            category: "moving" as const,
+            tag: "งานจริง WMS",
+            date: ev.verifiedJobDate,
+          }))
+      : undefined;
 
   const routeRates = [
     {
@@ -222,6 +255,7 @@ export default function DistrictPageView({
           description: nb.directAnswer,
           href: `/areas/${nb.province}/${nb.districtSlug}`,
         }))}
+        galleryItems={customGalleryItems}
         faqProps={{
           thaiName: `เขต${name}`,
           faqs: record.localFaq,
@@ -350,18 +384,45 @@ export default function DistrictPageView({
             {record.subdistricts && record.subdistricts.length > 0 && (
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
                 <h4 className="text-slate-800 font-bold text-xs sm:text-sm mb-2">
-                  แขวงการปกครองอย่างเป็นทางการในเขต{name}:
+                  {adminUnit}การปกครองอย่างเป็นทางการในเขต{name} ({record.subdistricts.length} {adminUnit}):
                 </h4>
-                <div className="flex flex-wrap gap-1.5">
-                  {record.subdistricts.map((sub, i) => (
-                    <span
-                      key={i}
-                      className="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-medium"
-                    >
-                      แขวง{sub}
-                    </span>
-                  ))}
-                </div>
+                {coverage ? (
+                  <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 text-slate-500 border-b border-slate-100">
+                        <tr>
+                          <th scope="col" className="px-2.5 py-2 font-bold whitespace-nowrap">{adminUnit}</th>
+                          <th scope="col" className="px-2.5 py-2 font-bold">ถนน / ทางเข้า</th>
+                          <th scope="col" className="px-2.5 py-2 font-bold">จุดสังเกต</th>
+                          <th scope="col" className="px-2.5 py-2 font-bold">ที่พัก / โรงงาน</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        {coverage.subdistricts.map((sub) => (
+                          <tr key={sub.name}>
+                            <th scope="row" className="px-2.5 py-2 font-bold text-slate-900 whitespace-nowrap align-top">
+                              {sub.name}
+                            </th>
+                            <td className="px-2.5 py-2 align-top">{sub.roads.join(" • ")}</td>
+                            <td className="px-2.5 py-2 align-top">{sub.landmarks.join(" • ")}</td>
+                            <td className="px-2.5 py-2 align-top">{sub.propertyTypes.join(" • ")}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5">
+                    {record.subdistricts.map((sub, i) => (
+                      <span
+                        key={i}
+                        className="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-medium"
+                      >
+                        {adminUnit}{sub}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -495,21 +556,64 @@ export default function DistrictPageView({
           />
         </div>
 
-        {/* ── UX D: Relevant Genuine-Job Cards & Standards ── */}
+        {/* ── 3.2 CROSS-AREA CORRIDORS ── */}
+        {crossAreaCorridors.length > 0 && (
+          <section id="cross-area-routes" className="mb-10 bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-xs scroll-mt-24">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-1 flex items-center gap-2.5">
+              <Route className="w-5 h-5 text-blue-600" aria-hidden="true" />
+              <span>เส้นทางเชื่อมเขต{name}กับพื้นที่ใกล้เคียง</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+              เส้นทางวิ่งงานจริงที่ลูกค้าเรียกใช้บ่อย พร้อมระยะทางและงานที่เหมาะสมในแต่ละเส้นทาง
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th scope="col" className="px-3 py-2 font-bold">เส้นทาง</th>
+                    <th scope="col" className="px-3 py-2 font-bold">ถนนที่ใช้</th>
+                    <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">ระยะทาง</th>
+                    <th scope="col" className="px-3 py-2 font-bold">หน้าปลายทาง</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {crossAreaCorridors.map((corridor) => (
+                    <tr key={corridor.keyword}>
+                      <th scope="row" className="px-3 py-2 font-bold text-slate-900 align-top">
+                        {corridor.origin} → {corridor.destination}
+                      </th>
+                      <td className="px-3 py-2 align-top">{corridor.route}</td>
+                      <td className="px-3 py-2 align-top whitespace-nowrap">{corridor.distanceLabel}</td>
+                      <td className="px-3 py-2 align-top">
+                        <Link
+                          href={corridor.destinationPage}
+                          className="font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                        >
+                          <span>ดูพื้นที่{corridor.destination}</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* ── UX D: Service Standards & Case Study Link ── */}
         <section
-          id="evidence"
-          aria-labelledby="evidence-heading"
+          id="standards"
+          aria-labelledby="standards-heading"
           className="mb-10 bg-white border border-slate-200/80 rounded-2xl shadow-xs p-5 sm:p-7 scroll-mt-24"
         >
           <div className="flex items-center justify-between flex-wrap gap-2 mb-4 pb-2 border-b border-slate-100">
             <div>
               <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-1">
-                ผลงานและมาตรฐานการปฏิบัติงานจริง
+                มาตรฐานการดูแลความปลอดภัย WMS
               </span>
-              <h3 id="evidence-heading" className="text-lg sm:text-xl font-black text-slate-900">
-                {verifiedEvidence.length > 0
-                  ? `หลักฐานผลงานจริงในพื้นที่เขต${name} และแนวเชื่อมต่อ`
-                  : `มาตรฐานฟลีตรถกระบะตู้ทึบ WMS TRANSPORT พร้อมให้บริการเขต${name}`}
+              <h3 id="standards-heading" className="text-lg sm:text-xl font-black text-slate-900">
+                มาตรฐานฟลีตรถกระบะตู้ทึบ WMS TRANSPORT พร้อมให้บริการเขต{name}
               </h3>
             </div>
 
@@ -524,97 +628,31 @@ export default function DistrictPageView({
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            {verifiedEvidence.length > 0 ? (
-              verifiedEvidence.map((ev, i) => (
-                <div
-                  key={i}
-                  className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs flex flex-col justify-between"
-                >
-                  {ev.realImagePath && (
-                    <div className="relative w-full aspect-video bg-slate-900/5">
-                      <Image
-                        src={ev.realImagePath}
-                        alt={ev.shortJobDescription || `งานขนย้ายจริงโดย WMS TRANSPORT เขต${name}`}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 400px"
-                      />
-                    </div>
-                  )}
-                  <div className="p-3.5 bg-white border-t border-slate-100">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
-                        งานจริง WMS TRANSPORT
-                      </span>
-                      {ev.verifiedJobDate && (
-                        <span className="text-[11px] text-slate-400">
-                          {ev.verifiedJobDate}
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="text-slate-900 font-bold text-sm mb-1 leading-snug">
-                      {ev.shortJobDescription}
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      พิกัดหน้างาน: {ev.verifiedJobLocation || `เขต${name}`}
-                    </p>
-                  </div>
-                </div>
-              ))
-            ) : (
-              // Honestly labeled general WMS operational imagery
-              <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
-                <div className="relative w-full aspect-video bg-slate-900/5">
-                  <Image
-                    src="/images/WM10.webp"
-                    alt="ภาพมาตรฐานฟลีตรถกระบะตู้ทึบ WMS TRANSPORT และทีมงานช่วยยกของ"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 400px"
-                  />
-                </div>
-                <div className="p-3.5 bg-white border-t border-slate-100">
-                  <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md inline-block mb-1">
-                    ภาพมาตรฐานฟลีตรถ WMS TRANSPORT
-                  </span>
-                  <h4 className="text-slate-900 font-bold text-sm mb-1">
-                    มาตรฐานการจัดเตรียมรถและแพ็กเฟอร์นิเจอร์ป้องกันริ้วรอย
-                  </h4>
-                  <p className="text-xs text-slate-500">
-                    ภาพตัวอย่างมาตรฐานการปฏิบัติงานทั่วไป พร้อมสแตนด์บายรับงานในเขต{name}
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Safety & Service Standards Card */}
-            <div className="border border-slate-200 rounded-xl p-5 flex flex-col justify-center bg-slate-50/80">
-              <div className="flex items-center gap-2 mb-3">
-                <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
-                <h4 className="text-slate-900 font-bold text-sm">
-                  มาตรฐานการดูแลความปลอดภัย WMS
-                </h4>
-              </div>
-              <ul className="space-y-2 text-xs text-slate-600">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>รถกระบะตอนเดียวตู้ทึบปิดมิดชิด ความสูง 2.1 ม. ป้องกันแดด ฝน และฝุ่น 100%</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>อุปกรณ์ยึดตรึงสิ่งของและตัวล็อกล้อหน้าสำหรับมอเตอร์ไซค์/บิ๊กไบค์</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>ทีมงานช่วยยกของมืออาชีพ แรปฟิล์มกันรอยเฟอร์นิเจอร์หลักทุกชิ้น</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>แจ้งราคาสุทธิตั้งแต่ก่อนยืนยันบริการ ไม่มีค่าใช้จ่ายแอบแฝง</span>
-                </li>
-              </ul>
+          <div className="border border-slate-200 rounded-xl p-5 bg-slate-50/80">
+            <div className="flex items-center gap-2 mb-3">
+              <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+              <h4 className="text-slate-900 font-bold text-sm">
+                การันตีความปลอดภัยและข้อกำหนดการปฏิบัติงาน
+              </h4>
             </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>รถกระบะตอนเดียวตู้ทึบปิดมิดชิด ความสูง 2.1 ม. ป้องกันแดด ฝน และฝุ่น 100%</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>อุปกรณ์ยึดตรึงสิ่งของและตัวล็อกล้อหน้าสำหรับมอเตอร์ไซค์/บิ๊กไบค์</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>ทีมงานช่วยยกของมืออาชีพ แรปฟิล์มกันรอยเฟอร์นิเจอร์หลักทุกชิ้น</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>แจ้งราคาสุทธิตั้งแต่ก่อนยืนยันบริการ ไม่มีค่าใช้จ่ายแอบแฝง</span>
+              </li>
+            </ul>
           </div>
         </section>
 

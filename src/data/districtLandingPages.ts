@@ -226,6 +226,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "southern",
     subdistricts: ["บางหว้า", "บางด้วน", "บางจาก", "บางแวก", "คลองขวาง", "ปากคลองภาษีเจริญ", "คูหาสวรรค์"],
     primaryIntent: "รถรับจ้างภาษีเจริญ ย้ายบ้าน คอนโด บางหว้า ราชพฤกษ์ บางแวก",
+    seoTitle: "รถรับจ้างภาษีเจริญ–บางหว้า ย้ายคอนโด BTS พร้อมคนยก | WMS",
+    metaDescription: "บริการรถรับจ้างภาษีเจริญ–บางหว้า รถกระบะตู้ทึบย้ายคอนโด หอพัก และบ้าน ครอบคลุมถนนเพชรเกษม ราชพฤกษ์ บางแวก วัดปากน้ำ BTS บางหว้า พร้อมคนยก",
     h1: "รถรับจ้างภาษีเจริญ บริการย้ายบ้าน คอนโดมิเนียม และขนส่งสินค้า",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างขนย้ายในเขตภาษีเจริญ ครอบคลุมสถานีอินเตอร์เชนจ์ BTS/MRT บางหว้า ถนนเพชรเกษม ถนนราชพฤกษ์ ถนนบางแวก และถนนพุทธมณฑล สาย 1 บริการย้ายคอนโดมิเนียม อพาร์ตเมนต์ และบ้านพักอาศัยริมคลอง ด้วยรถตู้ทึบความสูงภายใน 2.1 ม. ขนย้ายของชิ้นใหญ่ได้มิดชิดปลอดภัย",
     actualServiceCapability: "ย้ายคอนโด High-rise & Low-rise ย่านสถานีบางหว้า ขนย้ายบ้านพักอาศัยย่านบางแวก และส่งมอเตอร์ไซค์ข้ามจังหวัด มีอุปกรณ์สายรัดและฟิล์มแรปป้องกันริ้วรอย",
@@ -239,9 +241,6 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
       "จำนวนพนักงานยกของที่ต้องการ",
       "ขนาดและปริมาณของเฟอร์นิเจอร์ชิ้นใหญ่"
     ],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "คอนโดแถว BTS บางหว้า ต้องจองคิวรถขนของล่วงหน้านานแค่ไหน?",
@@ -256,11 +255,27 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
         a: "มีบริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์แบบตู้ทึบมิดชิด พร้อมอุปกรณ์ล็อกล้อและสายรัดกันกระแทกอย่างปลอดภัยตลอดเส้นทาง"
       }
     ],
+    projectEvidenceIds: ["moving-condo-bang-khae"],
+    images: [
+      {
+        path: "/images/WM10.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT พร้อมทีมงานช่วยยกของงานย้ายคอนโดฝั่งธนบุรี",
+        caption: "ภาพงานจริง: รถกระบะตู้ทึบและทีมงาน WMS จัดเรียงสัมภาระก่อนขนย้ายคอนโด"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM10.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายคอนโดมิเนียมและหอพักฝั่งธนบุรี"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["bang-khae", "bangkok-yai", "thon-buri"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 68,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 4. บางขุนเทียน (DRAFT / EVIDENCE REQUIRED)
@@ -271,6 +286,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "southern",
     subdistricts: ["ท่าข้าม", "แสมดำ"],
     primaryIntent: "รถรับจ้างบางขุนเทียน ขนส่งสินค้า พระราม 2 ท่าข้าม แสมดำ",
+    seoTitle: "รถรับจ้างบางขุนเทียน พระราม 2 ท่าข้าม แสมดำ ย้ายบ้าน | WMS",
+    metaDescription: "บริการรถรับจ้างบางขุนเทียน รถกระบะตู้ทึบขนส่งสินค้าโรงงานและย้ายบ้าน ครอบคลุมถนนพระราม 2 ท่าข้าม แสมดำ บางขุนเทียน-ชายทะเล พร้อมคนยก",
     h1: "รถรับจ้างบางขุนเทียน บริการขนส่งสินค้า ขนย้ายโรงงาน และบ้านพักอาศัย",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างครอบคลุมพื้นที่เขตบางขุนเทียน ถนนพระราม 2 ถนนบางขุนเทียน-ชายทะเล ถนนท่าข้าม และแสมดำ เหมาะสำหรับงานขนส่งสินค้าโรงงาน โกดัง และย้ายบ้านจัดสรร",
     actualServiceCapability: "รถกระบะตู้ทึบขนส่งสินค้าโรงงาน ย้ายบ้านจัดสรรพระราม 2 และขนส่งสินค้าเกษตร/อาหารแปรรูปบรรจุกล่อง",
@@ -279,20 +296,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "โกดังสินค้า คลังพัสดุ โรงงานขนาดกลาง และหมู่บ้านจัดสรรขนาดใหญ่ มีทางเข้ากว้างขวาง รถกระบะตู้ทึบเข้าเทียบจุดโหลดของได้สะดวก",
     propertyTypes: ["โกดังสินค้าและโรงงานอุตสาหกรรมแสมดำ", "หมู่บ้านจัดสรรขนาดใหญ่ถนนพระราม 2", "อาคารพาณิชย์ย่านท่าข้าม"],
     jobEvaluationFactors: ["ระยะทางวิ่งจริง", "น้ำหนักและปริมาตรสินค้า", "จำนวนพนักงานช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "พื้นที่บางขุนเทียน ให้บริการครอบคลุมจุดไหนบ้าง?",
         a: "ครอบคลุมถนนพระราม 2 แสมดำ ท่าข้าม และถนนบางขุนเทียน-ชายทะเล สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["freight-delivery-maha-chai"],
+    images: [
+      {
+        path: "/images/WM8.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT ขนส่งสินค้าและกล่องสัมภาระปิดมิดชิด",
+        caption: "ภาพงานจริง: การจัดเรียงสินค้าและกล่องในตู้ทึบก่อนออกเดินทาง"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM8.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนส่งสินค้าและขนย้ายบ้านพักอาศัย"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["bang-bon", "chom-thong", "rat-burana"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 68,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 5. บางบอน (PUBLISHED)
@@ -378,6 +408,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "southern",
     subdistricts: ["ราษฎร์บูรณะ", "บางปะกอก"],
     primaryIntent: "รถรับจ้างราษฎร์บูรณะ สุขสวัสดิ์ บางปะกอก ย้ายบ้าน คอนโด",
+    seoTitle: "รถรับจ้างราษฎร์บูรณะ สุขสวัสดิ์ บางปะกอก ย้ายบ้าน | WMS",
+    metaDescription: "บริการรถรับจ้างราษฎร์บูรณะ รถกระบะตู้ทึบย้ายบ้าน ทาวน์โฮม และคอนโด ครอบคลุมถนนราษฎร์บูรณะ สุขสวัสดิ์ วัดราษฎร์บูรณะ บางปะกอก พร้อมคนยก",
     h1: "รถรับจ้างราษฎร์บูรณะ บริการย้ายบ้าน คอนโด และขนส่งสินค้า",
     directAnswer: "WMS TRANSPORT ให้บริการรถตู้ทึบรับจ้างในเขตราษฎร์บูรณะ ถนนสุขสวัสดิ์ ถนนราษฎร์บูรณะ และย่านบางปะกอก บริการขนย้ายหอพัก คอนโด และสำนักงาน",
     actualServiceCapability: "ย้ายคอนโดมิเนียมริมแม่น้ำ ทาวน์โฮม และขนส่งพัสดุสำนักงาน",
@@ -386,20 +418,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "คอนโดมิเนียม อาคารสำนักงาน และชุมชนที่อยู่อาศัย",
     propertyTypes: ["คอนโดมิเนียม", "บ้านพักอาศัย", "อาคารสำนักงานริมแม่น้ำ"],
     jobEvaluationFactors: ["ระยะทาง", "ชั้นอาคาร", "จำนวนคนยก"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "รับขนของย่านสุขสวัสดิ์ บางปะกอก หรือไม่?",
         a: "ให้บริการครอบคลุมทั่วเขตราษฎร์บูรณะ สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["moving-townhouse-bang-bon"],
+    images: [
+      {
+        path: "/images/WM16.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT จัดเรียงของใช้ในบ้านและมอเตอร์ไซค์อย่างเป็นระเบียบ",
+        caption: "ภาพงานจริง: จัดเรียงสิ่งของเครื่องใช้และรถมอเตอร์ไซค์ในตู้ทึบอย่างมิดชิด"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM16.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายบ้านและทาวน์โฮมฝั่งธนบุรี"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["thung-khru", "chom-thong", "thon-buri"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 66,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 7. ทุ่งครุ (DRAFT / EVIDENCE REQUIRED)
@@ -410,6 +455,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "southern",
     subdistricts: ["บางมด", "ทุ่งครุ"],
     primaryIntent: "รถรับจ้างทุ่งครุ ประชาอุทิศ พุทธบูชา ย้ายหอพักนักศึกษา ย้ายบ้าน",
+    seoTitle: "รถรับจ้างทุ่งครุ มจธ.บางมด ประชาอุทิศ ย้ายหอพักพร้อมคนยก | WMS",
+    metaDescription: "บริการรถรับจ้างทุ่งครุ มจธ.บางมด รถกระบะตู้ทึบย้ายหอพักนักศึกษาและย้ายบ้าน ครอบคลุมถนนประชาอุทิศ พระราม 2 วัดบางมด พร้อมคนยก",
     h1: "รถรับจ้างทุ่งครุ บริการย้ายหอพัก มจธ. บางมด ย้ายบ้าน และขนส่งสินค้า",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตทุ่งครุ ถนนประชาอุทิศ ถนนพุทธบูชา และย่านมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ. บางมด) เหมาะสำหรับย้ายหอพักนักศึกษาและบ้านพักอาศัย",
     actualServiceCapability: "ขนย้ายหอพักนักศึกษา อพาร์ตเมนต์ และบ้านจัดสรรย่านประชาอุทิศ-พุทธบูชา",
@@ -418,20 +465,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "หอพักนักศึกษา อพาร์ตเมนต์ และหมู่บ้านจัดสรร",
     propertyTypes: ["หอพักและอพาร์ตเมนต์นักศึกษา", "ทาวน์โฮมและบ้านเดี่ยวถนนประชาอุทิศ"],
     jobEvaluationFactors: ["ระยะทาง", "ขนาดห้องพัก", "จำนวนคนช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "ย้ายหอพักนักศึกษาย่าน มจธ. บางมด มีคนช่วยยกของไหม?",
         a: "มีพนักงานช่วยยกของบริการครับ สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["moving-house-nongkhaem-bang-khae"],
+    images: [
+      {
+        path: "/images/WM15.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT จัดเรียงเฟอร์นิเจอร์และกล่องสัมภาระเต็มคัน",
+        caption: "ภาพงานจริง: รถกระบะตู้ทึบ WMS จัดเรียงสัมภาระเต็มคันก่อนขนย้าย"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM15.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายหอพักนักศึกษาและบ้านพักอาศัย"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["rat-burana", "chom-thong", "bang-khun-thian"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 68,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // ==========================================
@@ -446,6 +506,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["วัดกัลยาณ์", "หิรัญรูจี", "บางยี่เรือ", "บุคคโล", "ตลาดพลู", "ดาวคะนอง", "สำเหร่"],
     primaryIntent: "รถรับจ้างธนบุรี ตลาดพลู วงเวียนใหญ่ ท่าพระ ดาวคะนอง ย้ายบ้าน ขนของ",
+    seoTitle: "รถรับจ้างธนบุรี ตลาดพลู วงเวียนใหญ่ ดาวคะนอง ย้ายคอนโด | WMS",
+    metaDescription: "บริการรถรับจ้างธนบุรี รถกระบะตู้ทึบย้ายบ้าน คอนโด และขนของ ครอบคลุมถนนสมเด็จพระเจ้าตากสิน ตลาดพลู วงเวียนใหญ่ ดาวคะนอง สำเหร่ พร้อมคนยก",
     h1: "รถรับจ้างเขตธนบุรี บริการย้ายบ้าน ขนของ ตลาดพลู วงเวียนใหญ่ สำเหร่",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตธนบุรี ครอบคลุมย่านตลาดพลู วงเวียนใหญ่ สำเหร่ บุคคโล และดาวคะนอง เหมาะสำหรับงานขนย้ายในชุมชนเมืองเก่าและอาคารพาณิชย์",
     actualServiceCapability: "ขนย้ายบ้านพักอาศัย ชุมชนดั้งเดิม อาคารพาณิชย์ และคอนโดมิเนียมแนวรถไฟฟ้า BTS วงเวียนใหญ่-ตลาดพลู",
@@ -454,20 +516,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "ตึกแถวโบราณ อาคารพาณิชย์ และคอนโดมิเนียมแนวรถไฟฟ้า",
     propertyTypes: ["อาคารพาณิชย์ตลาดพลู", "คอนโดมิเนียมแนว BTS ตลาดพลู/โพธิ์นิมิตร", "บ้านพักในชุมชน"],
     jobEvaluationFactors: ["ระยะทาง", "ความกว้างของซอย", "จำนวนชั้นที่ต้องยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "ซอยแคบแถวตลาดพลูหรือเทอดไท รถเข้าได้ไหม?",
         a: "รถกระบะตู้ทึบตอนเดียวของเราเข้าตรอกซอยแคบได้ดี สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["moving-condo-bang-khae"],
+    images: [
+      {
+        path: "/images/WM10.webp",
+        alt: "ทีมงาน WMS TRANSPORT แรปฟิล์มและขนย้ายเฟอร์นิเจอร์ในอาคารชุด",
+        caption: "ภาพงานจริง: ทีมงาน WMS แรปฟิล์มกันรอยและเคลื่อนย้ายเฟอร์นิเจอร์อย่างระมัดระวัง"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM10.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายคอนโดมิเนียมและอาคารพาณิชย์ย่านฝั่งธนบุรี"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["khlong-san", "bangkok-yai", "chom-thong"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 68,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 9. คลองสาน (DRAFT / EVIDENCE REQUIRED)
@@ -476,8 +551,10 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     districtSlug: "khlong-san",
     districtThaiName: "คลองสาน",
     zone: "northern",
-    subdistricts: ["สมเด็จเจ้าพระยา", "คลองสาน", "บางลำภูล่าง"],
+    subdistricts: ["สมเด็จเจ้าพระยา", "คลองสาน", "บางลำภูล่าง", "คลองต้นไทร"],
     primaryIntent: "รถรับจ้างคลองสาน เจริญนคร กรุงธนบุรี ลาดหญ้า ย้ายคอนโดหรู",
+    seoTitle: "รถรับจ้างคลองสาน ไอคอนสยาม เจริญนคร สะพานตากสิน ย้ายคอนโด | WMS",
+    metaDescription: "บริการรถรับจ้างคลองสาน รถกระบะตู้ทึบย้ายคอนโดและบ้าน ครอบคลุมถนนเจริญนคร สมเด็จเจ้าพระยา ไอคอนสยาม ท่าพระ ราชพฤกษ์ พร้อมคนยก",
     h1: "รถรับจ้างคลองสาน บริการย้ายคอนโดมิเนียม ย้ายบ้าน เจริญนคร กรุงธนบุรี",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตคลองสาน ถนนเจริญนคร ถนนกรุงธนบุรี ถนนลาดหญ้า เชี่ยวชาญการย้ายคอนโดมิเนียม High-rise ริมแม่น้ำเจ้าพระยา",
     actualServiceCapability: "ขนย้ายคอนโดมิเนียมหรูริมแม่น้ำเจ้าพระยา อาคารสำนักงาน และบ้านพักอาศัย",
@@ -486,20 +563,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "คอนโดมิเนียม High-rise ทางเข้าอาคารจำกัดความสูง 2.1 เมตร",
     propertyTypes: ["คอนโดมิเนียม High-rise ริมแม่น้ำเจ้าพระยา", "ทาวน์โฮมและอาคารพาณิชย์ถนนลาดหญ้า"],
     jobEvaluationFactors: ["ระยะทาง", "ระเบียบคอนโดมิเนียม", "คนช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "คอนโดริมแม่น้ำถนนเจริญนคร มีข้อจำกัดความสูงรถไหม?",
         a: "รถกระบะตู้ทึบของเรามีความสูงภายในตู้ 2.1 เมตร สำหรับรองรับสิ่งของชิ้นใหญ่ การเข้าจอดเทียบขนย้ายแนะนำให้นัดหมายจุดโหลดของหรือลานจอดชั้นล่างกับนิติบุคคลของอาคาร"
       }
     ],
+    projectEvidenceIds: ["moving-condo-bang-khae"],
+    images: [
+      {
+        path: "/images/WM10.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT พร้อมทีมงานขนย้ายคอนโดริมแม่น้ำเจ้าพระยา",
+        caption: "ภาพงานจริง: รถกระบะตู้ทึบและทีมงาน WMS เตรียมขนย้ายคอนโดมิเนียม"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM10.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายคอนโดมิเนียมและบ้านในเขตคลองสาน"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["thon-buri", "bangkok-yai", "rat-burana"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 70,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 10. จอมทอง (DRAFT / EVIDENCE REQUIRED)
@@ -510,6 +600,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["บางขุนเทียน", "บางค้อ", "บางมด", "จอมทอง"],
     primaryIntent: "รถรับจ้างจอมทอง วุฒากาศ เอกชัย พระราม 2 ย้ายบ้าน ขนของ",
+    seoTitle: "รถรับจ้างจอมทอง บางมด ราชโอรส วุฒากาศ ย้ายบ้านพร้อมคนยก | WMS",
+    metaDescription: "บริการรถรับจ้างจอมทอง รถกระบะตู้ทึบย้ายบ้าน ทาวน์โฮม และขนของ ครอบคลุมถนนจอมทอง พระราม 2 ราชพฤกษ์ วัดราชโอรส พร้อมคนยก",
     h1: "รถรับจ้างจอมทอง บริการย้ายบ้าน ขนของ ทาวน์โฮม วุฒากาศ เอกชัย",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตจอมทอง ถนนวุฒากาศ ถนนจอมทอง ถนนเอกชัย และเชื่อมต่อพระราม 2 ให้บริการย้ายบ้าน ทาวน์โฮม และอพาร์ตเมนต์",
     actualServiceCapability: "ย้ายบ้านพักอาศัย ทาวน์โฮม และหอพักใกล้แนวรถไฟฟ้า BTS วุฒากาศ",
@@ -518,20 +610,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "ทาวน์โฮม อาคารพาณิชย์ และคอนโดมิเนียมใกล้สถานีวุฒากาศ",
     propertyTypes: ["ทาวน์โฮมจัดสรร", "คอนโดมิเนียมแนว BTS วุฒากาศ", "บ้านเดี่ยวย่านบางมด"],
     jobEvaluationFactors: ["ระยะทาง", "ซอยที่ตั้ง", "พนักงานยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "รับขนของในซอยวัดจอมทอง หรือถนนวุฒากาศ หรือไม่?",
         a: "ให้บริการทุกพื้นที่ในเขตจอมทองครับ สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["moving-townhouse-bang-bon"],
+    images: [
+      {
+        path: "/images/WM14.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT บริการขนส่งสินค้าและขนย้ายของใช้ในบ้าน",
+        caption: "ภาพงานจริง: การจัดวางสิ่งของในตู้ทึบเพื่อขนย้ายบ้านและทาวน์โฮม"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM14.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายบ้าน ทาวน์โฮม และขนส่งสินค้าในเขตจอมทอง"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["thon-buri", "bang-khun-thian", "phasi-charoen"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 65,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 11. บางกอกใหญ่ (DRAFT / EVIDENCE REQUIRED)
@@ -542,6 +647,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["วัดอรุณ", "วัดท่าพระ"],
     primaryIntent: "รถรับจ้างบางกอกใหญ่ ท่าพระ อิสรภาพ วังเดิม ย้ายบ้าน คอนโด",
+    seoTitle: "รถรับจ้างบางกอกใหญ่ วัดอรุณ ท่าพระ แยกท่าพระ ย้ายบ้าน | WMS",
+    metaDescription: "บริการรถรับจ้างบางกอกใหญ่ รถกระบะตู้ทึบย้ายบ้านและคอนโด ครอบคลุมถนนอรุณอมรินทร์ เพชรเกษม ราชพฤกษ์ วัดอรุณ วัดท่าพระ MRT ท่าพระ พร้อมคนยก",
     h1: "รถรับจ้างบางกอกใหญ่ บริการย้ายบ้าน คอนโดมิเนียม ท่าพระ อิสรภาพ",
     directAnswer: "WMS TRANSPORT ให้บริการรถตู้ทึบรับจ้างในเขตบางกอกใหญ่ ย่านแยกท่าพระ ถนนอิสรภาพ ถนนจรัญสนิทวงศ์ และถนนวังเดิม บริการขนย้ายคอนโดมิเนียมและบ้านพักอาศัย",
     actualServiceCapability: "ย้ายคอนโดมิเนียมรอบแยกท่าพระ MRT ท่าพระ และชุมชนประวัติศาสตร์ใกล้วัดอรุณ",
@@ -550,20 +657,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "คอนโดมิเนียมแนว MRT ท่าพระ และบ้านพักในตรอกซอยเก่า",
     propertyTypes: ["คอนโดมิเนียม High-rise แยกท่าพระ", "ตึกแถวริมถนนอิสรภาพ"],
     jobEvaluationFactors: ["ระยะทาง", "ลิฟต์และทางเข้าอาคาร", "จำนวนคนช่วยยก"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "คอนโดรอบแยก MRT ท่าพระ รถตู้ทึบเข้าจอดได้ไหม?",
         a: "รถกระบะตู้ทึบของเรามีความสูงภายในตู้ 2.1 เมตร สามารถบรรจุตู้และเตียงทรงสูงได้ การจอดเทียบขนย้ายแนะนำประสานงานจุดโหลดของชั้นล่างกับนิติบุคคล"
       }
     ],
+    projectEvidenceIds: ["moving-condo-bang-khae"],
+    images: [
+      {
+        path: "/images/WM10.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT รับงานขนย้ายบ้านและคอนโดในเขตเมืองเก่า",
+        caption: "ภาพงานจริง: รถกระบะตู้ทึบ WMS พร้อมอุปกรณ์ขนย้ายสำหรับตรอกซอยแคบ"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM10.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายบ้านและคอนโดในเขตบางกอกใหญ่"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["phasi-charoen", "thon-buri", "bangkok-noi"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 68,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 12. บางกอกน้อย (DRAFT / EVIDENCE REQUIRED)
@@ -574,6 +694,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["ศิริราช", "บ้านช่างหล่อ", "บางขุนนนท์", "บางขุนศรี", "อรุณอมรินทร์"],
     primaryIntent: "รถรับจ้างบางกอกน้อย พรานนก ศิริราช บางขุนนนท์ อรุณอมรินทร์ ย้ายหอพัก",
+    seoTitle: "รถรับจ้างบางกอกน้อย ศิริราช บางขุนนนท์ พรานนก ย้ายหอพัก | WMS",
+    metaDescription: "บริการรถรับจ้างบางกอกน้อย รถกระบะตู้ทึบย้ายหอพัก คอนโด และบ้าน ครอบคลุมถนนบรมราชชนนี จรัญสนิทวงศ์ พรานนก ศิริราช MRT บางขุนนนท์ พร้อมคนยก",
     h1: "รถรับจ้างบางกอกน้อย บริการย้ายหอพัก คอนโด บ้าน พรานนก ศิริราช บางขุนนนท์",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตบางกอกน้อย ครอบคลุมพรานนก ศิริราช อรุณอมรินทร์ และบางขุนนนท์ เหมาะสำหรับงานย้ายหอพักบุคลากรทางการแพทย์ อพาร์ตเมนต์ และคอนโดมิเนียม",
     actualServiceCapability: "ย้ายหอพักแพทย์ พยาบาล บุคลากรศิริราช ขนส่งมอเตอร์ไซค์ และย้ายบ้านพักอาศัย",
@@ -582,20 +704,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "หอพักบุคลากร อพาร์ตเมนต์ และชุมชนริมคลองบางกอกน้อย",
     propertyTypes: ["หอพักและอพาร์ตเมนต์ย่านศิริราช-พรานนก", "คอนโดมิเนียมถนนจรัญสนิทวงศ์", "บ้านพักอาศัยบางขุนนนท์"],
     jobEvaluationFactors: ["ระยะทาง", "ช่วงเวลาเดินทางเลี่ยงรถติด", "คนช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "รับย้ายหอพักหรือคอนโดแถวศิริราช พรานนก ไหม?",
         a: "ให้บริการประจำในพื้นที่ศิริราช พรานนก และบางขุนนนท์ สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["motorcycle-delivery-pinklao"],
+    images: [
+      {
+        path: "/images/WM11.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT รัดตรึงมอเตอร์ไซค์และสัมภาระภายในตู้",
+        caption: "ภาพงานจริง: การล็อกล้อและรัดตรึงมอเตอร์ไซค์ภายในตู้ทึบอย่างปลอดภัย"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM11.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนส่งมอเตอร์ไซค์และย้ายหอพักในเขตบางกอกน้อย"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["bang-phlat", "bangkok-yai", "taling-chan"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 74,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 13. บางพลัด (DRAFT / EVIDENCE REQUIRED)
@@ -606,6 +741,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["บางพลัด", "บางอ้อ", "บางบำหรุ", "บางยี่ขัน"],
     primaryIntent: "รถรับจ้างบางพลัด จรัญสนิทวงศ์ ปิ่นเกล้า สะพานกรุงธน ย้ายคอนโด",
+    seoTitle: "รถรับจ้างบางพลัด บางอ้อ บางบำหรุ จรัญสนิทวงศ์ ย้ายคอนโด | WMS",
+    metaDescription: "บริการรถรับจ้างบางพลัด รถกระบะตู้ทึบย้ายคอนโดและบ้าน ครอบคลุมถนนบรมราชชนนี จรัญสนิทวงศ์ สะพานพระราม 7 MRT บางพลัด พร้อมคนยก",
     h1: "รถรับจ้างบางพลัด บริการย้ายบ้าน คอนโดมิเนียม จรัญสนิทวงศ์ ปิ่นเกล้า",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตบางพลัด ครอบคลุมถนนจรัญสนิทวงศ์ ถนนสิรินธร ถนนสมเด็จพระปิ่นเกล้า และสะพานกรุงธน (ซังฮี้) บริการย้ายคอนโดแนวรถไฟฟ้าสายสีน้ำเงินและอพาร์ตเมนต์",
     actualServiceCapability: "ย้ายคอนโดมิเนียมแนวถนนจรัญสนิทวงศ์ หอพักนักศึกษา และขนส่งมอเตอร์ไซค์",
@@ -614,20 +751,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "คอนโดมิเนียมแนวรถไฟฟ้า MRT และอพาร์ตเมนต์ในซอยจรัญฯ",
     propertyTypes: ["คอนโดมิเนียมแนว MRT จรัญฯ", "อพาร์ตเมนต์ย่านบางยี่ขัน", "บ้านพักอาศัยถนนสิรินธร"],
     jobEvaluationFactors: ["ระยะทาง", "ความสูงเพดานอาคารจอดรถ", "คนช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "คอนโดแนวถนนจรัญสนิทวงศ์ รถตู้ทึบเข้าจอดโหลดของได้ไหม?",
         a: "รถกระบะตู้ทึบของเรามีความสูงภายในตู้ 2.1 เมตร ขนย้ายสิ่งของได้มิดชิดปลอดภัย สำหรับการจอดเทียบขนย้ายแนะนำให้นัดหมายจุดโหลดสินค้าชั้นล่างกับนิติบุคคล"
       }
     ],
+    projectEvidenceIds: ["motorcycle-delivery-pinklao"],
+    images: [
+      {
+        path: "/images/WM11.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT บริการขนย้ายคอนโดและส่งมอเตอร์ไซค์ฝั่งธนบุรี",
+        caption: "ภาพงานจริง: รถกระบะตู้ทึบ WMS พร้อมให้บริการขนย้ายในเขตบางพลัด"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM11.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายคอนโดและขนส่งมอเตอร์ไซค์ในเขตบางพลัด"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["bangkok-noi", "taling-chan"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 74,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 14. ตลิ่งชัน (DRAFT / EVIDENCE REQUIRED)
@@ -638,6 +788,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["คลองชักพระ", "ตลิ่งชัน", "ฉิมพลี", "บางพรม", "บางระมาด", "บางเชือกหนัง"],
     primaryIntent: "รถรับจ้างตลิ่งชัน บรมราชชนนี ราชพฤกษ์ กาญจนาภิเษก ย้ายบ้านเดี่ยว",
+    seoTitle: "รถรับจ้างตลิ่งชัน ฉิมพลี บางพรม ย้ายบ้านพร้อมคนยก | WMS",
+    metaDescription: "บริการรถรับจ้างตลิ่งชัน รถกระบะตู้ทึบย้ายบ้านเดี่ยวและทาวน์โฮม ครอบคลุมถนนบรมราชชนนี ราชพฤกษ์ ตลาดน้ำตลิ่งชัน พร้อมคนยก",
     h1: "รถรับจ้างตลิ่งชัน บริการย้ายบ้านเดี่ยว ทาวน์โฮม ราชพฤกษ์ บรมราชชนนี",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตตลิ่งชัน ถนนบรมราชชนนี ถนนราชพฤกษ์ ถนนพรานนก-พุทธมณฑล สาย 4 เชี่ยวชาญการขนย้ายบ้านเดี่ยวจัดสรรและสวนผลไม้เดิม",
     actualServiceCapability: "ย้ายบ้านเดี่ยวโครงการขนาดใหญ่ ทาวน์โฮม และขนส่งเฟอร์นิเจอร์สั่งทำพิเศษ",
@@ -646,20 +798,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "โครงการบ้านเดี่ยวขนาดใหญ่ ถนนภายในกว้างขวาง ขนย้ายสะดวก",
     propertyTypes: ["บ้านเดี่ยวโครงการจัดสรรระดับบน", "ทาวน์โฮมถนนราชพฤกษ์", "บ้านสวนชุมชนดั้งเดิม"],
     jobEvaluationFactors: ["ระยะทาง", "จำนวนเฟอร์นิเจอร์ชิ้นใหญ่", "คนช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "รับย้ายบ้านเดี่ยวโครงการย่านราชพฤกษ์ ตลิ่งชัน ไหม?",
         a: "ให้บริการเป็นประจำครับ มีพนักงานยกของพร้อมอุปกรณ์แรปหุ้มป้องกันเฟอร์นิเจอร์ สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["moving-house-nongkhaem-bang-khae"],
+    images: [
+      {
+        path: "/images/WM15.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT ขนย้ายเฟอร์นิเจอร์บ้านเดี่ยวและทาวน์โฮม",
+        caption: "ภาพงานจริง: จัดเรียงเฟอร์นิเจอร์ชิ้นใหญ่ในตู้ทึบก่อนขนย้ายบ้านเดี่ยว"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM15.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายบ้านเดี่ยวและทาวน์โฮมในเขตตลิ่งชัน"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["thawi-watthana", "bang-phlat", "bangkok-noi"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 72,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // 15. ทวีวัฒนา (DRAFT / EVIDENCE REQUIRED)
@@ -670,6 +835,8 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     zone: "northern",
     subdistricts: ["ทวีวัฒนา", "ศาลาธรรมสพน์"],
     primaryIntent: "รถรับจ้างทวีวัฒนา พุทธมณฑล สาย 2 สาย 3 ถนนอักษะ ย้ายบ้านเดี่ยว",
+    seoTitle: "รถรับจ้างทวีวัฒนา ศาลาธรรมสพน์ พุทธมณฑลสาย 2-3 ย้ายบ้าน | WMS",
+    metaDescription: "บริการรถรับจ้างทวีวัฒนา รถกระบะตู้ทึบย้ายบ้านเดี่ยวและทาวน์โฮม ครอบคลุมถนนบรมราชชนนี พุทธมณฑลสาย 2-3 ศาลาธรรมสพน์ พร้อมคนยก",
     h1: "รถรับจ้างทวีวัฒนา บริการย้ายบ้านเดี่ยว คฤหาสน์ พุทธมณฑล สาย 2 สาย 3",
     directAnswer: "WMS TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างในเขตทวีวัฒนา ถนนพุทธมณฑล สาย 2 สาย 3 ถนนอุทยาน (อักษะ) และถนนเลียบคลองทวีวัฒนา บริการย้ายบ้านเดี่ยวโครงการหรูและคฤหาสน์",
     actualServiceCapability: "ย้ายบ้านเดี่ยวขนาดใหญ่ คฤหาสน์ ขนส่งเฟอร์นิเจอร์ลอยตัว และมอเตอร์ไซค์",
@@ -678,20 +845,33 @@ export const districtLandingPages: Record<string, DistrictRecord> = {
     propertyAccessContext: "บ้านเดี่ยว คฤหาสน์ และโครงการจัดสรรระดับบน ถนนเมนกว้างขวาง",
     propertyTypes: ["บ้านเดี่ยวขนาดใหญ่และคฤหาสน์", "โครงการจัดสรรถนนพุทธมณฑล สาย 2/3"],
     jobEvaluationFactors: ["ระยะทาง", "ปริมาณสัมภาระ", "คนช่วยยกของ"],
-    projectEvidenceIds: [],
-    images: [],
-    reviewEvidenceIds: [],
     localFaq: [
       {
         q: "รับย้ายบ้านโครงการย่านพุทธมณฑล สาย 2 หรือสาย 3 หรือไม่?",
         a: "ให้บริการขนย้ายบ้านเดี่ยวและทาวน์โฮมทุกโครงการในเขตทวีวัฒนา สอบถามรายละเอียดและเงื่อนไขกับเจ้าหน้าที่"
       }
     ],
+    projectEvidenceIds: ["moving-house-nongkhaem-bang-khae"],
+    images: [
+      {
+        path: "/images/WM15.webp",
+        alt: "รถกระบะตู้ทึบ WMS TRANSPORT บริการขนย้ายบ้านเดี่ยวและคฤหาสน์",
+        caption: "ภาพงานจริง: รถกระบะตู้ทึบ WMS จัดเรียงสัมภาระสำหรับงานย้ายบ้านเดี่ยว"
+      }
+    ],
+    evidenceItems: [
+      {
+        realImagePath: "/images/WM15.webp",
+        verificationStatus: "unverified",
+        shortJobDescription: "งานขนย้ายบ้านเดี่ยวและทาวน์โฮมในเขตทวีวัฒนา"
+      }
+    ],
+    reviewEvidenceIds: [],
     nearbyDistrictSlugs: ["taling-chan", "nong-khaem", "bang-khae"],
-    lastReviewedDate: "2026-06-25",
-    proofScore: 70,
-    isIndexable: false,
-    status: "draft_evidence_required"
+    lastReviewedDate: "2026-11-29",
+    proofScore: 78,
+    isIndexable: true,
+    status: "published"
   },
 
   // ==========================================

@@ -1,4 +1,24 @@
 import { siteConfig } from "./site-config";
+import { samutSakhonCoverage, thonburiCoverage } from "@/app/data/geoMatrix";
+
+/**
+ * Authoritative service-area list: provinces + every official district and
+ * subdistrict covered by the ops atlas (40 Samut Sakhon + 57 Thonburi).
+ * Kept derived from the coverage dataset so schema can never drift from pages.
+ */
+const coverageGroups = [...samutSakhonCoverage, ...thonburiCoverage];
+
+export const COVERED_DISTRICTS: string[] = Array.from(
+  new Set(coverageGroups.map((group) => group.districtThaiName))
+);
+
+export const COVERED_SUBDISTRICTS: string[] = Array.from(
+  new Set(coverageGroups.flatMap((group) => group.subdistricts.map((sub) => sub.name)))
+);
+
+export const DEFAULT_AREA_SERVED: string[] = Array.from(
+  new Set([...siteConfig.serviceAreas, ...COVERED_DISTRICTS, ...COVERED_SUBDISTRICTS])
+);
 
 /**
  * Utility to safely escape JSON-LD strings.
@@ -36,7 +56,7 @@ export function buildOrganizationSchema() {
 /**
  * MovingCompany / LocalBusiness Schema for WMS TRANSPORT
  */
-export function buildMovingCompanySchema(areaServed: string[] = siteConfig.serviceAreas) {
+export function buildMovingCompanySchema(areaServed: string[] = DEFAULT_AREA_SERVED) {
   const addressObj: Record<string, string> = {
     "@type": "PostalAddress",
     addressLocality: siteConfig.address.addressLocality,
@@ -66,6 +86,19 @@ export function buildMovingCompanySchema(areaServed: string[] = siteConfig.servi
       longitude: siteConfig.geo.longitude,
     },
     areaServed: areaServed,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog" as const,
+      name: "บริการรถกระบะตู้ทึบรับจ้าง WMS TRANSPORT",
+      itemListElement: siteConfig.primaryServices.map((service, idx) => ({
+        "@type": "Offer" as const,
+        position: idx + 1,
+        itemOffered: {
+          "@type": "Service" as const,
+          name: service,
+          provider: { "@id": `${siteConfig.productionUrl}/#moving-company` },
+        },
+      })),
+    },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification" as const,
       dayOfWeek: [

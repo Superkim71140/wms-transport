@@ -46,6 +46,7 @@ const FAQ = dynamic(() => import('@/components/FAQ'), {
 
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import HomeArticleSection from "@/components/home/HomeArticleSection";
 
 // ISR: Revalidate every hour
 export const revalidate = 3600;
@@ -188,6 +189,7 @@ export default function Home() {
         <ServiceSplitShowcase />
 
         {/* 2.5 PREMIUM SERVICES GRID SECTION */}
+        <div id="services" className="scroll-mt-24 pointer-events-none" />
         <section id="services-grid" className="relative w-full max-w-full overflow-hidden px-4 sm:px-6 lg:px-8 py-16 md:py-24 z-10 bg-linear-to-b from-white via-[#F7FBFF] to-white">
           {/* Ambient radial highlight */}
           <div 
@@ -789,6 +791,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* RECOMMENDED ARTICLES BEFORE MOVING */}
+        <HomeArticleSection />
 
         {/* 7. FAQ SECTION */}
         <div className="relative z-10 w-full py-8 bg-slate-50/50 border-y border-slate-200/70">

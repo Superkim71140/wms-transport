@@ -48,6 +48,38 @@ export default function InternalLinks({
     (route) => !isCurrent(`/route/${route.from}/${route.to}`)
   );
 
+  // Adjacent-area corridors: Samut Sakhon ⇄ Thonburi equity flow.
+  // Each chain keeps the crawl path between the HQ province and the Thonburi hub.
+  const adjacentCorridorChains: { label: string; links: { name: string; href: string }[] }[] = [
+    {
+      label: "อ้อมน้อย ⇄ หนองแขม ⇄ บางแค ⇄ ภาษีเจริญ",
+      links: [
+        { name: "อ้อมน้อย", href: "/areas/krathumbaen-omnoi/om-noi" },
+        { name: "หนองแขม", href: "/areas/bkk-thonburi/nong-khaem" },
+        { name: "บางแค", href: "/areas/bkk-thonburi/bang-khae" },
+        { name: "ภาษีเจริญ–บางหว้า", href: "/areas/bkk-thonburi/phasi-charoen" },
+      ],
+    },
+    {
+      label: "มหาชัย ⇄ พันท้ายนรสิงห์ ⇄ บางขุนเทียน ⇄ จอมทอง",
+      links: [
+        { name: "มหาชัย", href: "/areas/maha-chai" },
+        { name: "พันท้ายนรสิงห์", href: "/areas/maha-chai/phanthai-norasing" },
+        { name: "บางขุนเทียน", href: "/areas/bkk-thonburi/bang-khun-thian" },
+        { name: "จอมทอง", href: "/areas/bkk-thonburi/chom-thong" },
+      ],
+    },
+    {
+      label: "กระทุ่มแบน ⇄ บ้านแพ้ว ⇄ บางบอน ⇄ ธนบุรี",
+      links: [
+        { name: "กระทุ่มแบน", href: "/areas/krathumbaen-omnoi/krathum-baen" },
+        { name: "บ้านแพ้ว", href: "/areas/maha-chai/ban-phaeo" },
+        { name: "บางบอน", href: "/areas/bkk-thonburi/bang-bon" },
+        { name: "ธนบุรี", href: "/areas/bkk-thonburi/thon-buri" },
+      ],
+    },
+  ];
+
   return (
     <section aria-label="ลิงก์บริการและพื้นที่ที่เกี่ยวข้อง" className={`bg-slate-50 border-t border-slate-200/80 py-12 ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 font-sans">
@@ -135,6 +167,40 @@ export default function InternalLinks({
                 สอบถามค่าบริการตามระยะทางจริงได้ตลอด 24 ชม. แจ้งราคาชัดเจนก่อนเริ่มงาน
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Adjacent-area corridor chains (Samut Sakhon ⇄ Thonburi) */}
+        <div className="mt-10 pt-8 border-t border-slate-200/80">
+          <div className="flex items-center gap-2 text-slate-700 font-semibold text-sm mb-1">
+            <MapPin className="w-4 h-4 text-blue-600" />
+            <span>เส้นทางเชื่อมพื้นที่สมุทรสาครกับฝั่งธนบุรี</span>
+          </div>
+          <p className="text-xs text-slate-500 mb-4">
+            พื้นที่ที่รถวิ่งเชื่อมถึงกันเป็นประจำ เหมาะสำหรับงานย้ายบ้านและขนของข้ามโซน
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {adjacentCorridorChains.map((chain) => {
+              const visibleLinks = chain.links.filter((link) => !isCurrent(link.href));
+              if (visibleLinks.length === 0) return null;
+              return (
+                <div key={chain.label} className="p-3.5 rounded-xl bg-white border border-slate-200/90">
+                  <div className="text-[11px] font-bold text-slate-500 mb-2">{chain.label}</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {visibleLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-colors"
+                      >
+                        <span>{link.name}</span>
+                        <ArrowUpRight className="w-3 h-3 text-slate-400" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

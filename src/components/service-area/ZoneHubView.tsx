@@ -21,6 +21,7 @@ import ServiceAreaQuoteBanner from "./ServiceAreaQuoteBanner";
 import ServiceAreaFAQ from "./ServiceAreaFAQ";
 import TwoToneHeading from "./TwoToneHeading";
 import type { ZoneHubItem, LocalPointItem } from "@/data/areaZonesData";
+import { getZoneCoverage } from "@/app/data/geoMatrix";
 
 const ZONE_HERO_IMAGES: Record<string, { src: string; alt: string; caption: string }> = {
   "maha-chai": {
@@ -66,6 +67,11 @@ interface ZoneHubViewProps {
 }
 
 export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
+  const zoneCoverage = getZoneCoverage(zone.slug);
+  const zoneSubdistrictCount = zoneCoverage.reduce(
+    (total, group) => total + group.subdistricts.length,
+    0
+  );
   const zoneHeroImage = ZONE_HERO_IMAGES[zone.slug] || {
     src: "/images/WM15.webp",
     alt: `รถกระบะตู้ทึบ WMS ประจำจุดบริการโซน ${zone.thaiName}`,
@@ -110,10 +116,25 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
       "@id": `${siteConfig.baseUrl}/#moving-company`,
     },
     serviceType: "Moving and Freight Transportation",
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: zone.thaiName,
-    },
+    areaServed: [
+      {
+        "@type": "AdministrativeArea",
+        name: zone.thaiName,
+      },
+      ...zoneCoverage.flatMap((group) =>
+        group.subdistricts.map((sub) => ({
+          "@type": "AdministrativeArea",
+          name: sub.name,
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name:
+              group.province === "samutsakhon"
+                ? `อำเภอ${group.districtThaiName}`
+                : `เขต${group.districtThaiName}`,
+          },
+        }))
+      ),
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: `บริการรถรับจ้างในโซน${zone.thaiName}`,
@@ -326,6 +347,75 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
             </div>
           </section>
 
+          {/* ── 1.2 EMBEDDED SUBDISTRICT COVERAGE (Tier 3, no thin URLs) ── */}
+          {zoneCoverage.length > 0 && (
+            <section
+              id="subdistrict-coverage"
+              aria-labelledby="zone-subdistrict-heading"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm scroll-mt-24"
+            >
+              <div className="mb-4">
+                <h2
+                  id="zone-subdistrict-heading"
+                  className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight"
+                >
+                  พื้นที่ย่อยครบ {zoneSubdistrictCount} ตำบล/แขวง ในโซน{zone.thaiName}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1.5">
+                  ทุกตำบลและแขวงด้านล่างให้บริการจริง พร้อมถนนทางเข้า จุดสังเกต และประเภทที่พักหรือโรงงาน
+                  เพื่อให้ประเมินรถและจำนวนคนยกได้แม่นยำก่อนขอใบเสนอราคา
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                {zoneCoverage.map((group) => (
+                  <div key={group.districtSlug} className="border border-slate-200 rounded-xl overflow-hidden">
+                    <div className="bg-slate-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+                      <h3 className="text-sm font-bold text-slate-900">
+                        {group.province === "samutsakhon" ? "อำเภอ" : "เขต"}
+                        {group.districtThaiName}{" "}
+                        <span className="text-slate-500 font-medium">({group.subdistricts.length})</span>
+                      </h3>
+                      {group.href && (
+                        <Link
+                          href={group.href}
+                          className="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                        >
+                          <span>ดูหน้า{group.districtThaiName}</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-white text-slate-500 border-b border-slate-100">
+                          <tr>
+                            <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">ตำบล/แขวง</th>
+                            <th scope="col" className="px-3 py-2 font-bold">ถนน / ทางเข้า</th>
+                            <th scope="col" className="px-3 py-2 font-bold">จุดสังเกต</th>
+                            <th scope="col" className="px-3 py-2 font-bold">ที่พัก / โรงงาน</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 text-slate-700">
+                          {group.subdistricts.map((sub) => (
+                            <tr key={sub.name} className="hover:bg-slate-50/60">
+                              <th scope="row" className="px-3 py-2 font-bold text-slate-900 whitespace-nowrap align-top">
+                                {sub.name}
+                              </th>
+                              <td className="px-3 py-2 align-top">{sub.roads.join(" • ")}</td>
+                              <td className="px-3 py-2 align-top">{sub.landmarks.join(" • ")}</td>
+                              <td className="px-3 py-2 align-top">{sub.propertyTypes.join(" • ")}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* ── 2. Local Points Grid (10 Local Pages) ── */}
           <section>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
@@ -461,7 +551,12 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
           </section>
 
           {/* ── Approved Service-Confidence Banner (Positioned immediately above work gallery) ── */}
-          <ServiceAreaQuoteBanner areaName={`โซน${zone.thaiName}`} className="my-8" />
+          <ServiceAreaQuoteBanner
+            areaName={`โซน${zone.thaiName}`}
+            className="my-8"
+            quoteHref="/pricing"
+            servicesHref="/#services"
+          />
 
           {/* ── 6. Authentic Evidence Showcase (ภาพรถและตัวอย่างผลงาน WMS TRANSPORT) ── */}
           <section id="evidence" className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs">

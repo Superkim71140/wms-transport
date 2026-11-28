@@ -154,6 +154,97 @@ export default function PricingMovingPage() {
             ]}
           />
 
+          {/* 2.2 Direct answer (AEO/GEO) + price & capacity tables */}
+          <section
+            id="aeo-moving"
+            aria-labelledby="aeo-moving-heading"
+            className="my-10 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs scroll-mt-24"
+          >
+            <span className="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+              คำตอบสั้น · ราคา · ความจุ
+            </span>
+            <h2 id="aeo-moving-heading" className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+              รถกระบะตู้ทึบย้ายบ้าน ราคาเท่าไหร่ และขนอะไรได้บ้าง
+            </h2>
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-6">
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                รถกระบะตู้ทึบ WMS เริ่มต้น 1,500 บาทสำหรับรถอย่างเดียวระยะไม่เกิน 15 กม. และ 1,800–2,200 บาท
+                เมื่อเพิ่มคนยก 1–2 คน ตู้สูงประมาณ 2.1 ม. จุที่นอน 6 ฟุต ตู้เย็น 2 ประตู เครื่องซักผ้า โซฟา
+                มอเตอร์ไซค์ และกล่อง 15–30 ใบ ประเมินราคาฟรีก่อนเริ่มงาน ไม่มีค่าใช้จ่ายแอบแฝง
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2">
+                  เปรียบเทียบ: รถอย่างเดียว vs พร้อมคนยก vs ไม่มีลิฟต์
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead className="bg-slate-50 text-slate-600">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 font-bold">รูปแบบ</th>
+                        <th scope="col" className="px-3 py-2 font-bold">รวมอะไร</th>
+                        <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">เริ่มต้น</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-slate-700">
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">รถอย่างเดียว</td>
+                        <td className="px-3 py-2">คนขับช่วยจัดเรียงท้ายตู้</td>
+                        <td className="px-3 py-2 whitespace-nowrap">1,500 บาท</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">รถ + คนยก 1 คน</td>
+                        <td className="px-3 py-2">ยกของขึ้น–ลงอาคาร</td>
+                        <td className="px-3 py-2 whitespace-nowrap">1,800 บาท</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">รถ + คนยก 2 คน</td>
+                        <td className="px-3 py-2">ของชิ้นใหญ่/ทาวน์โฮม</td>
+                        <td className="px-3 py-2 whitespace-nowrap">2,200 บาท</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">ไม่มีลิฟต์ ชั้น 3 ขึ้นไป</td>
+                        <td className="px-3 py-2">แรงงานแบกหามตามชั้น</td>
+                        <td className="px-3 py-2">ประเมินเพิ่มตามจริง</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">ระยะไกล/ต่างจังหวัด</td>
+                        <td className="px-3 py-2">ตามระยะทางวิ่งจริง</td>
+                        <td className="px-3 py-2">ประเมินตามเส้นทาง</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2">
+                  สเปกภายในตู้: ขนอะไรได้บ้าง
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead className="bg-slate-50 text-slate-600">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 font-bold">รายการ</th>
+                        <th scope="col" className="px-3 py-2 font-bold">ความจุโดยประมาณ</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-slate-700">
+                      <tr><td className="px-3 py-2 font-semibold">ความสูงภายในตู้</td><td className="px-3 py-2">ประมาณ 2.1 ม.</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ความยาว / กว้าง</td><td className="px-3 py-2">ประมาณ 2.2 ม. / 1.6 ม.</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ที่นอน 6 ฟุต</td><td className="px-3 py-2">1–2 หลัง</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ตู้เย็น 2 ประตู / เครื่องซักผ้า</td><td className="px-3 py-2">อย่างละ 1 เครื่อง</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">โซฟา / มอเตอร์ไซค์</td><td className="px-3 py-2">โซฟา 1 ชุด / รถ 1 คัน</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">กล่องสัมภาระ</td><td className="px-3 py-2">15–30 ใบ</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* 3. เหมาะกับงานแบบไหน (Who it suits) */}
           <section className="my-10 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">

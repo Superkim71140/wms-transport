@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  // Legacy alias safety: /areas/om-noi has never had its own page (it 404s live).
+  // Permanently point it at the canonical Om Noi page so external links never hit a 404.
+  async redirects() {
+    return [
+      {
+        source: "/areas/om-noi",
+        destination: "/areas/krathumbaen-omnoi/om-noi",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

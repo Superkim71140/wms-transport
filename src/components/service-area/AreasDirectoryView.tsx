@@ -1076,7 +1076,12 @@ export default function AreasDirectoryView({ initialPoints = [] }: AreasDirector
           </div>
 
           {/* Promotional Banner */}
-          <ServiceAreaPromoBanner areaName="ทั่วประเทศ" className="mb-12" />
+          <ServiceAreaPromoBanner
+            areaName="ทั่วประเทศ"
+            className="mb-12"
+            quoteHref="/pricing"
+            servicesHref="/#services"
+          />
 
           {/* 5. LOCAL BUSINESS ADDRESS & MAP PANEL */}
           <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 bg-slate-50/50 mb-12">

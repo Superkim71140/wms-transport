@@ -225,9 +225,20 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-slate-400">
+        <div className="pt-6 sm:pt-8 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left text-xs text-slate-400 md:pr-12 lg:pr-14">
           <p className="m-0">
             © {new Date().getFullYear()} WMS TRANSPORT (ดับบลิวเอ็มเอส ทรานสปอร์ต). All rights reserved.
+          </p>
+          <p className="m-0 text-xs text-slate-400">
+            Developed by{" "}
+            <a
+              href="https://kimx-web.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 text-slate-300 hover:text-white transition-colors"
+            >
+              Kimx-web
+            </a>
           </p>
           <p className="m-0 text-slate-400">
             บริการรถกระบะตู้ทึบรับจ้าง ย้ายบ้าน มอเตอร์ไซค์ ขนส่งสินค้า • สมุทรสาคร–กรุงเทพฯ ทั่วไทย

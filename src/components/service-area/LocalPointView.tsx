@@ -26,6 +26,7 @@ import TwoToneHeading from "./TwoToneHeading";
 import ServiceAreaQuoteBanner from "./ServiceAreaQuoteBanner";
 import QuotationPlanner from "./QuotationPlanner";
 import type { ZoneHubItem, LocalPointItem } from "@/data/areaZonesData";
+import { getCrossAreaCorridorsForPage } from "@/data/approvedRouteCorridors";
 
 const POINT_HERO_IMAGES: Record<string, { src: string; alt: string; caption: string; focalPoint?: string }> = {
   "maha-chai": {
@@ -81,6 +82,8 @@ export default function LocalPointView({ point, zone }: LocalPointViewProps) {
     caption: "ภาพงานจริง: รถกระบะตู้ทึบ WMS พร้อมให้บริการงานขนย้ายทั่วไป (ภาพมาตรฐานบริการ)",
     focalPoint: "object-[center_35%]",
   };
+
+  const crossAreaCorridors = getCrossAreaCorridorsForPage(point.preferredUrl);
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
@@ -611,6 +614,53 @@ export default function LocalPointView({ point, zone }: LocalPointViewProps) {
               ))}
             </div>
           </section>
+
+          {/* ── M2. Cross-area corridors for this locality ── */}
+          {crossAreaCorridors.length > 0 && (
+            <section
+              id="cross-area-routes"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 scroll-mt-20"
+            >
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+                เส้นทางเชื่อม{point.thaiName}กับพื้นที่ฝั่งธนบุรี
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+                เส้นทางที่ลูกค้าเรียกใช้บ่อยจาก{point.thaiName} พร้อมระยะทางและงานที่เหมาะในแต่ละเส้นทาง
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-slate-50 text-slate-600">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 font-bold">เส้นทาง</th>
+                      <th scope="col" className="px-3 py-2 font-bold">ถนนที่ใช้</th>
+                      <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">ระยะทาง</th>
+                      <th scope="col" className="px-3 py-2 font-bold">หน้าปลายทาง</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    {crossAreaCorridors.map((corridor) => (
+                      <tr key={corridor.keyword}>
+                        <th scope="row" className="px-3 py-2 font-bold text-slate-900 align-top">
+                          {corridor.origin} → {corridor.destination}
+                        </th>
+                        <td className="px-3 py-2 align-top">{corridor.route}</td>
+                        <td className="px-3 py-2 align-top whitespace-nowrap">{corridor.distanceLabel}</td>
+                        <td className="px-3 py-2 align-top">
+                          <Link
+                            href={corridor.destinationPage}
+                            className="font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                          >
+                            <span>ดูพื้นที่{corridor.destination}</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           {/* ── K. Section 6: Useful Local FAQs (Reference 2 Styling - Positioned at Very Bottom) ── */}
           {point.localFaqs && point.localFaqs.length > 0 && (

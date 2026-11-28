@@ -18,7 +18,14 @@ const eslintConfig = defineConfig([
     "public/~partytown/**",
     "scripts/**",
     "claude-seo/**",
-    "tools/**"
+    "tools/**",
+    "superpowers-main/**",
+    "ponytail-main/**",
+    "skills-seo-google/**",
+    ".agent/**",
+    "data/**",
+    "evidence/**",
+    "reports/**"
   ]),
 ]);
 
