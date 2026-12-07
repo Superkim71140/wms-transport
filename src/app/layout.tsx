@@ -3,7 +3,7 @@ import { Inter, Noto_Sans_Thai } from "next/font/google";
 import { Partytown } from "@builder.io/partytown/react";
 import "./globals.css";
 import EntityGraphSchema from "@/components/EntityGraphSchema";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import HashNavigationHandler from "@/components/HashNavigationHandler";
 import { siteConfig } from "@/lib/seo/site-config";
 

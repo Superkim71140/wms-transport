@@ -44,7 +44,11 @@ next-env.d.ts
 /KIMX-Wed-main/
 
 # Extracted skills and temporary files
+.agent/
 claude-seo/
+skills-seo-google/
+ponytail-main/
+superpowers-main/
 ui-ux-pro-max-skill-main/
 lint-output.txt
 public/~partytown/
