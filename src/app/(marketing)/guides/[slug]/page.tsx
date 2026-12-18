@@ -9,6 +9,10 @@ import IntentHero from "@/components/IntentHero";
 import CargoFitPlanner from "@/components/CargoFitPlanner";
 import { guidesData } from "@/data/guidesData";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
+import { PillarUpwardLinks } from "@/components/service-area/ServiceAreaRelatedServices";
 
 interface GuidePageProps {
   params: Promise<{
@@ -31,13 +35,15 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${guide.h1} | WMS TRANSPORT`,
     description: guide.description,
-    alternates: {
-      canonical: `${siteConfig.productionUrl}/guides/${slug}`,
-    },
-  };
+    canonicalPath: `/guides/${slug}`,
+    ogImage: "/images/WM8.webp",
+    ogImageAlt: guide.h1,
+    ogType: "article",
+    noIndex: !guide.isIndexable,
+  });
 }
 
 export default async function GuideDetailPage({ params }: GuidePageProps) {
@@ -58,21 +64,21 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
     "dateModified": guide.lastUpdated || "2026-06-25",
     "author": {
       "@type": "Organization",
-      "@id": `${siteConfig.baseUrl}/#moving-company`,
+      "@id": entityGraph.organization,
       "name": siteConfig.businessName,
     },
     "publisher": {
       "@type": "Organization",
-      "@id": `${siteConfig.baseUrl}/#moving-company`,
-      "name": siteConfig.businessFullName,
+      "@id": entityGraph.organization,
+      "name": siteConfig.businessName,
       "logo": {
         "@type": "ImageObject",
-        "url": `${siteConfig.baseUrl}/logoWMS.png`,
+        "url": entityGraph.logo,
       },
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `${siteConfig.baseUrl}/guides/${slug}`,
+      "@id": `${siteConfig.productionUrl}/guides/${slug}`,
     },
   };
 
@@ -105,11 +111,11 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideArticleSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(guideArticleSchema)) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(breadcrumbSchema)) }}
       />
       <main className="grow relative pt-12 pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
@@ -248,6 +254,21 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Upward Pillar Links */}
+          <div className="mt-8">
+            <PillarUpwardLinks
+              seedIndex={slug.length}
+              context={
+                slug.includes("motorcycle")
+                  ? "motorcycle"
+                  : slug.includes("capacity") || slug.includes("cbm")
+                    ? "industrial"
+                    : "residential"
+              }
+              heading="บริการหลักและตารางราคาที่เกี่ยวข้อง"
+            />
           </div>
 
           {/* CTA Section */}

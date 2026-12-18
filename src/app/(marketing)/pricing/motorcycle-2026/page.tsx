@@ -3,15 +3,15 @@ import Link from "next/link";
 import { Flame, Info } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TableOfContents from "@/components/TableOfContents";
-import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "อัปเดตราคาขนส่งมอเตอร์ไซค์และบิ๊กไบค์ ทั่วไทย ปี 2569 | WMS TRANSPORT",
-  description: "เช็กอัตราค่าบริการส่งมอเตอร์ไซค์ ขนส่งบิ๊กไบค์ ทั่วไทย ปี 2569 รายละเอียดราคาตามระยะทางจริงและรุ่นรถ ขนส่งด้วยรถกระบะตู้ทึบมาตรฐาน พร้อมอุปกรณ์รัดยึดปลอดภัย",
-  alternates: {
-    canonical: `${siteConfig.productionUrl}/pricing/motorcycle-2026`,
-  },
-};
+// Defense-in-depth alongside 308 redirect in next.config.ts → /pricing/motorcycle-transport
+export const metadata: Metadata = buildPageMetadata({
+  title: "ส่งมอเตอร์ไซค์ ต่างจังหวัด ส่งบิ๊กไบค์ เริ่ม 1,000.- | WMS TRANSPORT",
+  description: "ตารางอัตราค่าบริการส่งมอเตอร์ไซค์และบิ๊กไบค์ทั่วไทยด้วยรถกระบะตู้ทึบ ย้ายรวมไว้ที่หน้าบริการส่งมอเตอร์ไซค์หลักแล้ว",
+  canonicalPath: "/pricing/motorcycle-transport",
+  noIndex: true,
+});
 
 export default function MotorcyclePricing2026Page() {
   const routesData = [

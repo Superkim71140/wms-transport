@@ -1,26 +1,39 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { CheckCircle, XCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildFAQSchema, escapeJsonLd } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "ย้ายของเอง VS จ้างคนช่วยยกของ WMS เลือกแบบไหนคุ้มค่าที่สุด | WMS",
   description: "เปรียบเทียบวิเคราะห์ความแตกต่างระหว่างการย้ายหอ/ย้ายบ้านเอง กับการจ้างพนักงานช่วยยกเสริม คุ้มราคาต่างกันอย่างไร ช่วยเซฟหลังและทรัพย์สินคุณได้จริงไหม",
-  alternates: {
-    canonical: "/compare/moving-alone-vs-helpers",
+  canonicalPath: "/compare/moving-alone-vs-helpers",
+});
+
+const compareFaqs = [
+  {
+    question: "ย้ายหอพักหรือคอนโด ควรยกของเองหรือจ้างคนช่วยยกของเพิ่มดีกว่ากัน?",
+    answer: "หากมีเพียงกล่องและของชิ้นเล็กพร้อมคนช่วย รถกระบะตู้ทึบ+คนขับเริ่ม 1,500 บาท (≤15 กม.) จะประหยัดที่สุด แต่หากมีตู้เย็น ที่นอน 5–6 ฟุต เครื่องซักผ้า หรืออยู่ชั้นสูงไม่มีลิฟต์ การเพิ่มคนยก 1–2 คน (เริ่ม 1,800–2,200 บาท) ช่วยลดความเสี่ยงบาดเจ็บและป้องกันเฟอร์นิเจอร์เสียหายได้คุ้มค่ากว่า",
   },
-};
+];
 
 export default function CompareAloneVsHelpersPage() {
+  const faqSchema = buildFAQSchema(compareFaqs);
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(faqSchema)) }}
+      />
       <main className="flex-1 relative pt-12 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           
           <div className="flex justify-start mb-4">
             <Breadcrumbs
               items={[
-                { name: "บล็อกความรู้", item: "/guides/truck-capacity-cbm" },
+                { name: "บล็อกความรู้", item: "/blog" },
                 { name: "ย้ายเอง VS จ้างคนยกของ", item: "/compare/moving-alone-vs-helpers" },
               ]}
             />
@@ -43,6 +56,36 @@ export default function CompareAloneVsHelpersPage() {
               {/* Content Column */}
               <div className="lg:col-span-8 space-y-10 text-slate-700 font-normal text-sm sm:text-base leading-relaxed">
                 
+                {/* Verdict Direct Answer & Table */}
+                <section id="verdict" className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <h2 className="text-lg sm:text-xl font-bold text-navy">
+                    สรุปคำตอบ: ยกของเอง VS จ้างคนช่วยยก แบบไหนคุ้มกว่า?
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                    {compareFaqs[0].answer}
+                  </p>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <thead className="bg-slate-50 text-slate-700">
+                        <tr>
+                          <th scope="col" className="px-3 py-2 font-bold">รูปแบบบริการ</th>
+                          <th scope="col" className="px-3 py-2 font-bold whitespace-nowrap">ราคาเริ่มต้น (≤15 กม.)</th>
+                          <th scope="col" className="px-3 py-2 font-bold">เหมาะสำหรับ</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        <tr><td className="px-3 py-2 font-semibold">รถกระบะตู้ทึบ + คนขับ (ยกเอง)</td><td className="px-3 py-2 font-bold text-blue-700 whitespace-nowrap">1,500 บาท</td><td className="px-3 py-2">กล่องสัมภาระ ของชิ้นเล็ก มีคนช่วยยกเอง</td></tr>
+                        <tr><td className="px-3 py-2 font-semibold">รถ + คนช่วยยก 1 คน</td><td className="px-3 py-2 font-bold text-blue-700 whitespace-nowrap">1,800 บาท</td><td className="px-3 py-2">ย้ายหอ/คอนโด 1 ห้องนอน มีลิฟต์</td></tr>
+                        <tr><td className="px-3 py-2 font-semibold">รถ + คนช่วยยก 2 คน</td><td className="px-3 py-2 font-bold text-emerald-700 whitespace-nowrap">2,200 บาท</td><td className="px-3 py-2">ตู้เย็น 2 ประตู ที่นอน 6 ฟุต โซฟา หรือมีบันได</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="flex flex-wrap gap-3 text-xs sm:text-sm pt-1">
+                    <Link href="/pricing/moving" className="text-blue-700 font-bold hover:underline">ดูตารางราคาย้ายบ้านพร้อมคนยก →</Link>
+                    <Link href="/pricing/freight" className="text-blue-700 font-bold hover:underline">ดูราคาเหมารถส่งของ/สินค้า →</Link>
+                  </div>
+                </section>
+
                 {/* Introduction */}
                 <section className="space-y-3">
                   <h2 className="text-xl md:text-2xl font-bold text-navy border-b border-slate-200 pb-2">

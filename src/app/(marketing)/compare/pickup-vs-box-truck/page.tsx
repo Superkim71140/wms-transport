@@ -1,19 +1,32 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { CheckCircle, XCircle } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TableOfContents from "@/components/TableOfContents";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildFAQSchema, escapeJsonLd } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "เปรียบเทียบรถกระบะคอก VS รถกระบะตู้ทึบ ย้ายบ้านแบบไหนดีกว่ากัน? | WMS TRANSPORT",
   description: "เจาะลึกข้อดีข้อเสียระหว่างรถกระบะคอกและรถกระบะตู้ทึบสำหรับการขนย้ายบ้าน หอพัก คอนโด เลือกแบบไหนปลอดภัยที่สุด ประหยัดที่สุด คุ้มค่าที่สุดสำหรับคุณ",
-  alternates: {
-    canonical: "/compare/pickup-vs-box-truck",
+  canonicalPath: "/compare/pickup-vs-box-truck",
+});
+
+const compareFaqs = [
+  {
+    question: "ย้ายบ้านหรือส่งสินค้า ควรเลือกรถกระบะคอกหรือรถกระบะตู้ทึบดีกว่ากัน?",
+    answer: "งานย้ายบ้าน คอนโด เฟอร์นิเจอร์ เครื่องใช้ไฟฟ้า และสินค้ากล่องควรเลือกรถกระบะตู้ทึบ เพราะปิดมิดชิดกันฝนและฝุ่น 100% ล็อกกุญแจได้ และวางซ้อนได้เต็มความสูง 2.10 ม. (7.62 ลบ.ม. น้ำหนักปลอดภัย 1,000–1,200 กก.) ส่วนรถกระบะคอกเหมาะเฉพาะของสูงพิเศษหรือต้นไม้ที่เกินความสูงตู้",
   },
-};
+];
 
 export default function CompareTrucksPage() {
+  const faqSchema = buildFAQSchema(compareFaqs);
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(faqSchema)) }}
+      />
       <main className="flex-1 relative pt-12 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           
@@ -43,6 +56,36 @@ export default function CompareTrucksPage() {
               {/* Content Column */}
               <div className="lg:col-span-8 toc-content space-y-10">
                 
+                {/* 0. AEO/GEO Verdict Direct Answer & Table */}
+                <section id="verdict" className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                  <h2 className="text-lg sm:text-xl font-bold text-navy">
+                    สรุปคำตอบ: รถกระบะคอก VS รถกระบะตู้ทึบ เลือกแบบไหนดีกว่า?
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                    {compareFaqs[0].answer}
+                  </p>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <thead className="bg-slate-50 text-slate-700">
+                        <tr>
+                          <th scope="col" className="px-3 py-2 font-bold">หัวข้อเปรียบเทียบ</th>
+                          <th scope="col" className="px-3 py-2 font-bold">รถกระบะตู้ทึบ (WMS)</th>
+                          <th scope="col" className="px-3 py-2 font-bold">รถกระบะคอกผ้าใบ</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        <tr><td className="px-3 py-2 font-semibold">กันฝน / กันฝุ่น / กันขโมย</td><td className="px-3 py-2 text-emerald-700 font-semibold">ปิดมิดชิดล็อกกุญแจได้ 100%</td><td className="px-3 py-2">ผ้าใบคลุม มีโอกาสชื้น/ปลิว</td></tr>
+                        <tr><td className="px-3 py-2 font-semibold">พื้นที่บรรทุกและน้ำหนัก</td><td className="px-3 py-2">2.20×1.65×2.10 ม. (7.62 ลบ.ม.) · 1,000–1,200 กก.</td><td className="px-3 py-2">ยืดหยุ่นความสูง แต่ซ้อนกล่องยาก</td></tr>
+                        <tr><td className="px-3 py-2 font-semibold">เหมาะกับงาน</td><td className="px-3 py-2">ย้ายบ้าน คอนโด มอเตอร์ไซค์ สินค้าโรงงาน</td><td className="px-3 py-2">ต้นไม้ใหญ่ ท่อ/เสายาวเกินหลังคา</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="flex flex-wrap gap-3 text-xs sm:text-sm pt-1">
+                    <Link href="/pricing/moving" className="text-blue-700 font-bold hover:underline">เช็กราคารถตู้ทึบย้ายบ้าน (เริ่ม 1,500 บาท) →</Link>
+                    <Link href="/pricing/freight" className="text-blue-700 font-bold hover:underline">เช็กราคาเหมารถตู้ทึบส่งสินค้า (เริ่ม 1,000 บาท) →</Link>
+                  </div>
+                </section>
+
                 {/* 1. Overview Section */}
                 <section className="space-y-4">
                   <h2 id="overview" className="text-xl md:text-2xl font-bold text-navy border-b border-slate-200 pb-2.5">

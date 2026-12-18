@@ -58,6 +58,57 @@
   to   { transform: scaleX(1); }
 }
 
+/* Zero-Lag GPU Alpha-Masked Specular Logo Sheen (~5.2s luxury cadence) */
+@keyframes wms-logo-sheen {
+  0% {
+    transform: translate3d(-150%, 0, 0) skewX(-22deg);
+  }
+  18%,
+  100% {
+    transform: translate3d(250%, 0, 0) skewX(-22deg);
+  }
+}
+
+.wms-logo-wrap {
+  contain: layout paint;
+}
+
+.wms-logo-sheen-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: screen;
+  -webkit-mask-image: url("/images/logoWMS.webp");
+  mask-image: url("/images/logoWMS.webp");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.wms-logo-sheen-beam {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    108deg,
+    transparent 22%,
+    rgba(186, 230, 253, 0.25) 38%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(186, 230, 253, 0.35) 58%,
+    transparent 74%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-22deg);
+  will-change: transform;
+  animation: wms-logo-sheen 5.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s infinite;
+}
+
 /* SEMANTIC DESIGN TOKENS (LIGHT THEME FIRST) */
 :root {
   --background: #FFFFFF;
@@ -145,6 +196,12 @@ main {
     animation-iteration-count: 1 !important;
     transition-duration: 0s !important;
     scroll-behavior: auto !important;
+  }
+
+  .wms-logo-sheen-mask,
+  .wms-logo-sheen-beam {
+    animation: none;
+    display: none;
   }
 }
 

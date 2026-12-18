@@ -3,6 +3,7 @@
 import React, { useState, useId, Suspense } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/lib/seo/site-config";
+import { trackConversion, type ServiceCategory } from "@/lib/analytics";
 import {
   ShieldCheck,
   Phone,
@@ -318,7 +319,7 @@ function ServiceAreaQuoteFormInner({
     images.length > 0 ? `• แนบรูปสิ่งของแล้ว: ${images.length} รูป (แชร์รูปเพิ่มเติมใน LINE ได้)` : null,
     `---------------------------------------`,
     `* สเปกรถมาตรฐาน: กระบะตู้ทึบหลังคาสูง (ภายใน 2.10 ม. / ภายนอก ~2.80-3.00 ม.)`,
-    `* เจ้าหน้าที่จะยืนยันราคาสุทธิและคิวว่างตามระยะทางจริง ไม่มีค่าใช้จ่ายแอบแฝง`,
+    `* เจ้าหน้าที่จะยืนยันราคาสุทธิและเงื่อนไขครบถ้วนตามระยะทางจริงและขอบเขตที่ตกลง`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -393,6 +394,18 @@ function ServiceAreaQuoteFormInner({
       }
 
       const quoteRef = data.quoteRef || `WMS-${Date.now().toString().slice(-6)}`;
+      const serviceCategory: ServiceCategory =
+        jobType === "motorcycle"
+          ? "motorcycle"
+          : jobType === "factory"
+            ? "freight"
+            : jobType === "moving"
+              ? "moving"
+              : "general";
+      trackConversion("submit_quotation_form", {
+        service_category: serviceCategory,
+        cta_location: "quotation_form",
+      });
       setSuccessResult({
         quoteRef,
         formattedSummary: `[รหัสอ้างอิง: ${quoteRef}]\n${liveSummaryText}`,
@@ -487,7 +500,7 @@ function ServiceAreaQuoteFormInner({
           </div>
 
           {/* Action Row */}
-          <div className="flex flex-wrap justify-center gap-2.5 mx-auto max-w-lg">
+          <div data-cta-location="quotation_form_success" className="flex flex-wrap justify-center gap-2.5 mx-auto max-w-lg">
             <a
               href={`${siteConfig.lineUrl}?text=${encodeURIComponent(
                 `สวัสดีครับ แจ้งเลขอ้างอิง ${successResult.quoteRef} ขอเช็กคิวรถครับ\n\n${successResult.formattedSummary}`

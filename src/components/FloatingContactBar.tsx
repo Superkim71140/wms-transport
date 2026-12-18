@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone } from "lucide-react";
 import Image from "next/image";
+import { siteConfig } from "@/lib/seo/site-config";
 
 export default function FloatingContactBar() {
   const [isVisible, setIsVisible] = useState(false);
@@ -68,7 +69,7 @@ export default function FloatingContactBar() {
 
             {/* Facebook Button */}
             <a
-              href="https://www.facebook.com/share/1DnN6iPogp/?mibextid=wwXIfr"
+              href={siteConfig.facebookPageAlt}
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-[#1877F2] hover:bg-[#166FE5] active:scale-95 transition-all shadow-[0_4px_10px_rgba(24,119,242,0.3)] p-1.5 hover:scale-105"

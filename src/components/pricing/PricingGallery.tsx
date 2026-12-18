@@ -67,10 +67,10 @@ export default function PricingGallery({
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
                 className="object-contain p-1"
-                quality={90}
-                loading="eager"
+                quality={75}
+                loading="lazy"
               />
             </div>
 

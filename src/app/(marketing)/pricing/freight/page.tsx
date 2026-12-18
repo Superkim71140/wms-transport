@@ -5,7 +5,12 @@ import { ArrowLeft, Factory, PackageCheck, Truck, FileCheck } from "lucide-react
 import Breadcrumbs from "@/components/Breadcrumbs";
 import InternalLinks from "@/components/InternalLinks";
 import { getPricingBreadcrumbs } from "@/lib/seo/breadcrumbs";
-import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import {
+  buildPillarServiceOfferSchema,
+  buildSpeakableWebPageSchema,
+  escapeJsonLd,
+} from "@/lib/seo/schema";
 import PricingHeroBrandBanner from "@/components/pricing/PricingHeroBrandBanner";
 import PricingPriceCard from "@/components/pricing/PricingPriceCard";
 import PricingGallery, { GalleryPhotoItem } from "@/components/pricing/PricingGallery";
@@ -14,13 +19,11 @@ import PricingFAQ, { FAQItem } from "@/components/pricing/PricingFAQ";
 import PricingBottomCTA from "@/components/pricing/PricingBottomCTA";
 import PricingMobileBottomBar from "@/components/pricing/PricingMobileBottomBar";
 
-export const metadata: Metadata = {
-  title: "ราคาเหมารถกระบะตู้ทึบขนส่งสินค้าทั่วไทย | WMS TRANSPORT",
-  description: "ตารางราคาบริการขนส่งสินค้าโรงงานและกระจายสินค้าเชิงพาณิชย์แบบเหมาเที่ยวทั่วไทย คิดตามจริงพร้อมเอกสารประกอบครบถ้วนพร้อมมาตรการดูแลความปลอดภัย",
-  alternates: {
-    canonical: `${siteConfig.productionUrl}/pricing/freight`,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "ราคาเหมารถกระบะ เหมารถตู้ทึบส่งของ เริ่ม 1,000.- | WMS TRANSPORT",
+  description: "เช็กราคาเหมารถกระบะตู้ทึบส่งของและรถรับจ้างขนส่งสินค้าทั่วไทย ระยะใกล้เริ่ม 1,000 บาท ระยะไกล 300+ กม. เฉลี่ย ~16 บาท/กม. ความจุ 7.62 ลบ.ม. น้ำหนักปลอดภัย 1,000–1,200 กก.",
+  canonicalPath: "/pricing/freight",
+});
 
 export default function PricingFreightPage() {
   const freightPhotos: GalleryPhotoItem[] = [
@@ -76,7 +79,7 @@ export default function PricingFreightPage() {
   const freightFaqs: FAQItem[] = [
     {
       question: "รถกระบะตอนเดียวตู้ทึบ WMS สามารถรับน้ำหนักและปริมาตรได้เท่าไร?",
-      answer: "ความจุภายในตู้คือ กว้าง 1.65 ม. x ยาว 2.20 ม. x สูง 2.10 ม. ปริมาตรรวม 7.62 ลูกบาศก์เมตร (CBM) และสามารถรับน้ำหนักบรรทุกปลอดภัยตามมาตรฐานของ WMS สูงสุดประมาณ 1,800 - 2,200 กิโลกรัม ขึ้นอยู่กับลักษณะการกระจายน้ำหนักของสินค้า"
+      answer: "ความจุภายในตู้คือ กว้าง 1.65 ม. x ยาว 2.20 ม. x สูง 2.10 ม. ปริมาตรรวม 7.62 ลูกบาศก์เมตร (CBM) ความสูงรวมภายนอกประมาณ 2.75–2.85 ม. (ต้องใช้ทางเข้าสูง ≥3.00 ม.) และรับน้ำหนักบรรทุกปลอดภัยตามเกณฑ์กฎหมายรถกระบะ 4 ล้อที่ 1,000–1,200 กิโลกรัม"
     },
     {
       question: "สินค้าที่วางบนพาเลท สามารถใช้รถโฟล์กลิฟต์ยกใส่ท้ายตู้ได้ไหม?",
@@ -92,8 +95,32 @@ export default function PricingFreightPage() {
     }
   ];
 
+  const freightServiceSchema = buildPillarServiceOfferSchema("freight", {
+    name: "บริการเหมารถกระบะตู้ทึบส่งของและรถรับจ้างขนส่งสินค้าทั่วไทย WMS TRANSPORT",
+    description:
+      "บริการเหมารถกระบะตู้ทึบส่งสินค้าโรงงาน คลังสินค้า และพาเลททั่วไทย ระยะใกล้เริ่ม 1,000 บาท ระยะไกล 300+ กม. เฉลี่ย ~16 บาท/กม. น้ำหนักปลอดภัย 1,000–1,200 กก.",
+    path: "/pricing/freight",
+    catalogName: "รายการบริการเหมารถกระบะตู้ทึบขนส่งสินค้า WMS TRANSPORT",
+    schemaServiceType: "Freight Transport",
+  });
+
+  const freightWebPageSchema = buildSpeakableWebPageSchema({
+    name: "ราคาเหมารถกระบะ เหมารถตู้ทึบส่งของ เริ่ม 1,000.- | WMS TRANSPORT",
+    description: "ตารางราคาเหมารถกระบะตู้ทึบส่งของและขนส่งสินค้าโรงงานทั่วไทย WMS TRANSPORT",
+    path: "/pricing/freight",
+    cssSelectors: ["h1", "#aeo-freight"],
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900 pb-28 md:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(freightServiceSchema)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(freightWebPageSchema)) }}
+      />
       <main className="grow relative pt-8 sm:pt-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
           
@@ -119,7 +146,7 @@ export default function PricingFreightPage() {
                 FREIGHT SERVICE PRICING
               </span>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B1F3A] tracking-tight leading-snug sm:leading-tight mb-4">
-                ราคาเหมารถกระบะตู้ทึบขนส่งสินค้าทั่วไทย
+                ราคาเหมารถกระบะตู้ทึบส่งของ รถรับจ้างขนส่งสินค้าทั่วไทย
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium">
                 บริการเหมารถกระบะตอนเดียวตู้ทึบ ความจุ 7.62 ลบ.ม. ส่งสินค้าโรงงาน คลังสินค้า และเชิงพาณิชย์ <br className="hidden sm:inline" />
@@ -136,7 +163,7 @@ export default function PricingFreightPage() {
             startingPrice={1000}
             priceHeadline="อัตราค่าบริการเหมารายเที่ยวเริ่มต้น (ระยะใกล้)"
             eligibilityNote="สำหรับงานเหมารถกระบะตู้ทึบส่งสินค้ารายเที่ยวระยะใกล้ (จุดรับ-ส่งเดียวในพื้นที่ใกล้เคียง) สินค้าแพ็กบรรจุกล่องหรือวางพาเลทพร้อมโหลด"
-            volumeNote="คำชี้แจง: รถกระบะตู้ทึบมีความจุภายใน 7.62 ลูกบาศก์เมตร (CBM) รับน้ำหนักบรรทุกปลอดภัยสูงสุด 1,800–2,200 กก. โดยงานระยะไกล (300 กม. ขึ้นไป) ราคาคิดเริ่มต้นที่กิโลเมตรละ 16 บาท"
+            volumeNote="คำชี้แจง: รถกระบะตู้ทึบมีความจุภายใน 7.62 ลูกบาศก์เมตร (2.20 × 1.65 × 2.10 ม.) รับน้ำหนักบรรทุกปลอดภัยตามกฎหมาย 1,000–1,200 กก. โดยงานระยะไกล (300 กม. ขึ้นไป) ราคาเฉลี่ยประมาณกิโลเมตรละ 16 บาท แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน"
             lastReviewedDate="มิถุนายน 2569"
             includedItems={[
               "รถกระบะตอนเดียวตู้ทึบอลูมิเนียมความจุ 7.62 ลูกบาศก์เมตร (CBM) 1 คัน",
@@ -153,6 +180,57 @@ export default function PricingFreightPage() {
               "บริการตีลังไม้หรือการแพ็กเกจจิ้งสินค้าหน้างาน (สินค้าต้องแพ็กเสร็จก่อนรถเข้าถึง)"
             ]}
           />
+
+          {/* 2.2 AEO/GEO Direct Answer + Trip Type Comparison Table */}
+          <section
+            id="aeo-freight"
+            aria-labelledby="aeo-freight-heading"
+            className="my-10 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs scroll-mt-24"
+          >
+            <span className="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+              คำตอบสั้น · ราคาเหมารถกระบะตู้ทึบ · เปรียบเทียบงานส่ง
+            </span>
+            <h2 id="aeo-freight-heading" className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+              ราคาเหมารถกระบะ และรถตู้ทึบส่งของ ราคาเริ่มต้นเท่าไหร่?
+            </h2>
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-6">
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                ราคาเหมารถกระบะตู้ทึบส่งของ WMS TRANSPORT เริ่มต้น 1,000 บาทสำหรับงานวิ่งระยะใกล้จุดรับ–ส่งเดียว และเฉลี่ยประมาณ 16 บาท/กม. สำหรับงานวิ่งตรงต่างจังหวัด 300 กม. ขึ้นไป ตู้ทึบขนาดภายใน 2.20 × 1.65 × 2.10 ม. (7.62 ลบ.ม.) รับน้ำหนักปลอดภัย 1,000–1,200 กก. วิ่งเหมาคันไม่ปะปนสินค้าอื่น แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน (ปรับเพิ่มเฉพาะกรณีหน้างานหรือปริมาณของเปลี่ยนแปลงจากที่แจ้ง)
+              </p>
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">รูปแบบงานเหมาส่งสินค้า</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold whitespace-nowrap">อัตราอ้างอิง</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">เหมาะสำหรับ</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">เงื่อนไขเพิ่มเติม</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td className="px-3.5 py-2.5 font-bold text-slate-900">เหมาเที่ยวระยะใกล้ (1 จุดรับ–ส่ง)</td>
+                    <td className="px-3.5 py-2.5 font-bold text-blue-700 whitespace-nowrap">เริ่มต้น 1,000 บาท</td>
+                    <td className="px-3.5 py-2.5">ส่งสินค้าโรงงาน/คลังในสมุทรสาคร ฝั่งธนฯ ปริมณฑล</td>
+                    <td className="px-3.5 py-2.5">เวลารอโหลดไม่เกิน 2 ชม. (เกินคิด 150 บ./ชม.)</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3.5 py-2.5 font-bold text-slate-900">เหมาคันระยะไกลข้ามจังหวัด (300+ กม.)</td>
+                    <td className="px-3.5 py-2.5 font-bold text-blue-700 whitespace-nowrap">เฉลี่ย ~16 บาท/กม.</td>
+                    <td className="px-3.5 py-2.5">วิ่งตรงถึงนิคมฯ/คลังปลายทางทั่วไทย ไม่รวมเที่ยว</td>
+                    <td className="px-3.5 py-2.5">ค่าทางด่วน/ค่าเข้าคลังเอกชนคิดตามใบเสร็จจริง</td>
+                  </tr>
+                  <tr>
+                    <td className="px-3.5 py-2.5 font-bold text-slate-900">วิ่งกระจายหลายจุด (Multiple Drops)</td>
+                    <td className="px-3.5 py-2.5 font-bold text-emerald-700 whitespace-nowrap">+200–300 บาท/จุด</td>
+                    <td className="px-3.5 py-2.5">ส่งสินค้าหลายสาขาหรือหลายคลังในเส้นทางเดียว</td>
+                    <td className="px-3.5 py-2.5">แจ้งลำดับจุดส่งและเอกสาร POD ล่วงหน้า</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           {/* 3. เหมาะกับงานแบบไหน (Who it suits) */}
           <section className="my-10 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs">
@@ -230,7 +308,7 @@ export default function PricingFreightPage() {
               {[
                 {
                   title: "1. ปริมาตร (CBM) และน้ำหนักรวม (กก.)",
-                  desc: "ตรวจสอบว่าสินค้าอยู่ในเกณฑ์ความจุตู้ 7.62 ลบ.ม. และน้ำหนักไม่เกิน 1,800–2,200 กก. หรือไม่"
+                  desc: "ตรวจสอบว่าสินค้าอยู่ในเกณฑ์ความจุตู้ 7.62 ลบ.ม. และน้ำหนักปลอดภัย 1,000–1,200 กก. หรือไม่"
                 },
                 {
                   title: "2. ระยะทางระหว่างจุดรับและจุดส่งจริง",

@@ -29,11 +29,11 @@ export const vehicleCapacityData: Record<string, VehicleCapacityRecord> = {
       lengthInternalMeters: 2.20,
       heightInternalMeters: 2.10,
       totalVolumeCbm: 7.62,
-      payloadCapacityKg: 1800,
+      payloadCapacityKg: 1200,
       verificationStatus: "approved_by_wms",
       verifiedBy: "WMS Logistical Safety Committee",
       verifiedDate: "2026-06-25",
-      notes: "วัดจากขอบยางยางซีลและพื้นที่ตู้ภายในจริง หักลบมุมโค้งเหล็กค้ำตู้แล้ว"
+      notes: "วัดพื้นที่ตู้ภายในจริง กว้าง 1.65 ม. × ยาว 2.20 ม. × สูง 2.10 ม. (7.62 ลบ.ม.) ความสูงรวมภายนอกรถประมาณ 2.75–2.85 ม. (ต้องใช้ทางเข้าสูง ≥3.00 ม.) น้ำหนักบรรทุกปลอดภัยตามกฎหมาย 1,000–1,200 กก."
     },
     maxFittedItems: [
       { itemName: "ที่นอน 6 ฟุต (พับหรือตั้งเอียง)", qty: 1, volumeCbm: 1.2 },
@@ -44,9 +44,9 @@ export const vehicleCapacityData: Record<string, VehicleCapacityRecord> = {
       { itemName: "พัดลมตั้งพื้น/เครื่องดูดฝุ่น/ของจิปาถะ", qty: 5, volumeCbm: 0.5 }
     ],
     limitations: [
-      { text: "การเข้าจอดเทียบขนย้ายต้องคำนึงถึงความสูงรวมภายนอกของตัวรถ แนะนำจุดโหลดสินค้าชั้นล่าง (Loading Bay) หรือพื้นที่จอดที่ไม่มีสิ่งกีดขวางความสูง", isApproved: true },
-      { text: "น้ำหนักบรรทุกรวมห้ามเกิน 2,200 กิโลกรัม (ตามข้อกำหนดความปลอดภัยของ WMS)", isApproved: true },
-      { text: "ไม่สามารถบรรทุกตู้เสื้อผ้าขนาดใหญ่กว้างเกิน 1.6 เมตรแบบชิ้นเดียวโดยไม่ถอดประกอบ", isApproved: true }
+      { text: "ความสูงรวมภายนอกตัวรถจากพื้นถึงหลังคาตู้ประมาณ 2.75–2.85 เมตร (ความสูงทางเข้าขั้นต่ำที่ปลอดภัย ≥3.00 เมตร) ไม่สามารถเข้าลานจอดรถชั้นใต้ดินเพดานต่ำได้ แนะนำเทียบจอดจุด Loading Bay หรือพื้นที่โล่งชั้นล่าง", isApproved: true },
+      { text: "น้ำหนักบรรทุกปลอดภัยตามเกณฑ์กฎหมายรถกระบะ 4 ล้ออยู่ที่ 1,000–1,200 กิโลกรัม", isApproved: true },
+      { text: "ไม่สามารถบรรทุกตู้เสื้อผ้าขนาดใหญ่กว้างเกิน 1.60 เมตรแบบชิ้นเดียวโดยไม่ถอดประกอบ", isApproved: true }
     ].map(l => l.text)
   }
 };

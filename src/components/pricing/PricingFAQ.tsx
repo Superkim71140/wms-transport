@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { escapeJsonLd } from "@/lib/seo/schema";
 
 export interface FAQItem {
   question: string;
@@ -42,7 +43,7 @@ export default function PricingFAQ({
     <section className="my-10 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(schemaData)) }}
       />
 
       <div className="flex items-center gap-2 mb-2">

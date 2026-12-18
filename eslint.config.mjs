@@ -29,6 +29,7 @@ const eslintConfig = defineConfig([
     "ponytail-main/**",
     "skills-seo-google/**",
     ".agent/**",
+    ".claude/**",
     "data/**",
     "evidence/**",
     "reports/**"

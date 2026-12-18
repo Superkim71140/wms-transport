@@ -5,7 +5,13 @@ import { ArrowLeft, Bike, Wrench, FileText } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import InternalLinks from "@/components/InternalLinks";
 import { getPricingBreadcrumbs } from "@/lib/seo/breadcrumbs";
-import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import {
+  buildHowToSchema,
+  buildPillarServiceOfferSchema,
+  buildSpeakableWebPageSchema,
+  escapeJsonLd,
+} from "@/lib/seo/schema";
 import PricingHeroBrandBanner from "@/components/pricing/PricingHeroBrandBanner";
 import PricingPriceCard from "@/components/pricing/PricingPriceCard";
 import PricingGallery, { GalleryPhotoItem } from "@/components/pricing/PricingGallery";
@@ -14,13 +20,11 @@ import PricingFAQ, { FAQItem } from "@/components/pricing/PricingFAQ";
 import PricingBottomCTA from "@/components/pricing/PricingBottomCTA";
 import PricingMobileBottomBar from "@/components/pricing/PricingMobileBottomBar";
 
-export const metadata: Metadata = {
-  title: "ราคาขนส่งรถมอเตอร์ไซค์ บิ๊กไบค์ ทั่วไทย | WMS TRANSPORT",
-  description: "เช็กอัตราค่าบริการส่งมอเตอร์ไซค์และบิ๊กไบค์ทั่วประเทศ อิงตามพิกัด cc ของรถ ปลอดภัยด้วยตู้ทึบกันฝนกันฝุ่น ดูแลความปลอดภัยทุกเที่ยว",
-  alternates: {
-    canonical: `${siteConfig.productionUrl}/pricing/motorcycle-transport`,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "ส่งมอเตอร์ไซค์ ต่างจังหวัด ส่งบิ๊กไบค์ เริ่ม 1,000.- | WMS TRANSPORT",
+  description: "บริการส่งมอเตอร์ไซค์ ขนส่งบิ๊กไบค์ ต่างจังหวัดด้วยรถกระบะตู้ทึบ (ไม่ใช่ไรเดอร์ส่งพัสดุ) ระยะใกล้เริ่ม 1,000 บาท ข้ามภาคเริ่ม 2,500 บาท ล็อกล้อ Wheel Chock รัดยึด 4 จุด",
+  canonicalPath: "/pricing/motorcycle-transport",
+});
 
 export default function PricingMotorcyclePage() {
   const motorcyclePhotos: GalleryPhotoItem[] = [
@@ -98,8 +102,51 @@ export default function PricingMotorcyclePage() {
     }
   ];
 
+  const regionalRates = [
+    { region: "เส้นทางระยะใกล้ / ปริมณฑล (≤100 กม.)", cc125: "1,000 – 1,500", cc300: "1,500 – 2,000", bigbike: "2,000 – 3,000" },
+    { region: "กรุงเทพฯ / ปริมณฑล ⇄ ภาคตะวันออก (ชลบุรี, พัทยา, ระยอง)", cc125: "1,500 – 2,500", cc300: "2,500 – 3,000", bigbike: "3,000 – 4,500" },
+    { region: "กรุงเทพฯ / ปริมณฑล ⇄ ภาคอีสาน (โคราช, ขอนแก่น, อุดรธานี)", cc125: "2,000 – 3,000", cc300: "3,000 – 4,000", bigbike: "4,000 – 5,500" },
+    { region: "กรุงเทพฯ / ปริมณฑล ⇄ ภาคเหนือ (เชียงใหม่, ลำปาง, เชียงราย)", cc125: "2,200 – 3,200", cc300: "3,200 – 4,200", bigbike: "4,200 – 6,000" },
+    { region: "กรุงเทพฯ / ปริมณฑล ⇄ ภาคใต้ (ภูเก็ต, กระบี่, หาดใหญ่)", cc125: "2,500 – 3,500", cc300: "3,500 – 4,500", bigbike: "4,500 – 6,500" },
+  ];
+
+  const motoServiceSchema = buildPillarServiceOfferSchema("motorcycle", {
+    name: "บริการส่งมอเตอร์ไซค์และขนส่งบิ๊กไบค์ต่างจังหวัดด้วยรถกระบะตู้ทึบ WMS TRANSPORT",
+    description:
+      "ขนส่งตัวรถมอเตอร์ไซค์และบิ๊กไบค์ทั่วไทยด้วยรถกระบะตู้ทึบปิดมิดชิด (ไม่ใช่บริการไรเดอร์/วินส่งพัสดุ) ระยะใกล้เริ่มต้น 1,000 บาท ข้ามภาคเริ่มต้น 2,500 บาท พร้อมแท่นล็อกล้อ Wheel Chock",
+    path: "/pricing/motorcycle-transport",
+    catalogName: "รายการบริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ WMS TRANSPORT",
+    schemaServiceType: "Motorcycle Transport",
+  });
+
+  const motoHowToSchema = buildHowToSchema({
+    name: "ขั้นตอนเตรียมรถและเอกสารส่งมอเตอร์ไซค์ต่างจังหวัด WMS TRANSPORT",
+    description: "เตรียมข้อมูลรุ่นรถ พิกัด สภาพรถ และเอกสารเล่มทะเบียน 4 ขั้นตอนก่อนส่งมอเตอร์ไซค์ด้วยรถตู้ทึบ",
+    path: "/pricing/motorcycle-transport",
+    steps: quotationSteps,
+  });
+
+  const motoWebPageSchema = buildSpeakableWebPageSchema({
+    name: "ส่งมอเตอร์ไซค์ ต่างจังหวัด ส่งบิ๊กไบค์ เริ่ม 1,000.- | WMS TRANSPORT",
+    description: "ตารางราคาและขั้นตอนบริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ต่างจังหวัดด้วยรถกระบะตู้ทึบ WMS TRANSPORT",
+    path: "/pricing/motorcycle-transport",
+    cssSelectors: ["h1", "#aeo-motorcycle"],
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900 pb-28 md:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(motoServiceSchema)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(motoHowToSchema)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(motoWebPageSchema)) }}
+      />
       <main className="grow relative pt-8 sm:pt-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
           
@@ -125,11 +172,11 @@ export default function PricingMotorcyclePage() {
                 MOTORCYCLE TRANSPORT PRICING
               </span>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B1F3A] tracking-tight leading-snug sm:leading-tight mb-4">
-                ราคาขนส่งรถมอเตอร์ไซค์และบิ๊กไบค์ทั่วไทย
+                บริการส่งมอเตอร์ไซค์ ขนส่งบิ๊กไบค์ ต่างจังหวัด ด้วยรถตู้ทึบ
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium">
-                ขนส่งในรถกระบะตู้ทึบปิดมิดชิด ปลอดภัยจากสะเก็ดหิน แดด และฝน 100% <br className="hidden sm:inline" />
-                พร้อมแท่นล็อกล้อ Wheel Chock และสายรัด Ratchet 4 ทิศทาง ดูแลความปลอดภัยทุกเที่ยว
+                ขนส่งตัวรถมอเตอร์ไซค์และบิ๊กไบค์ด้วยรถกระบะตู้ทึบปิดมิดชิด (ไม่ใช่บริการไรเดอร์/วินรับส่งพัสดุ) <br className="hidden sm:inline" />
+                พร้อมแท่นล็อกล้อ Wheel Chock และสายรัด Ratchet 4 ทิศทาง รับ–ส่งถึงหน้าบ้านทั่วไทย
               </p>
             </div>
 
@@ -142,9 +189,9 @@ export default function PricingMotorcyclePage() {
             badgeText="ราคาเริ่มต้น"
             pricePrefix="เริ่มต้น"
             startingPrice={1000}
-            priceHeadline="ราคาประเมินเริ่มต้นสำหรับรถทั่วไป (100cc–125cc)"
-            eligibilityNote="ราคาขึ้นอยู่กับรุ่นรถ ระยะทาง และจุดรับ–ส่ง กรุณาสอบถามราคาก่อนจอง"
-            volumeNote="คำชี้แจง: อัตราค่าบริการส่งมอเตอร์ไซค์คิดตามพิกัดขนาดเครื่องยนต์ (cc), ขนาดมิติตัวรถ และระยะทางจริง โดยบิ๊กไบค์ 400cc+ จะมีอัตราเริ่มต้นที่สูงกว่าตามน้ำหนักและพื้นที่ตู้"
+            priceHeadline="ราคาประเมินเริ่มต้นสำหรับรถทั่วไป 100–125cc (ระยะใกล้ ≤100 กม.)"
+            eligibilityNote="100–125cc: ใกล้เริ่ม 1,000 / ข้ามภาคเริ่ม 2,500 · 150–300cc: ใกล้เริ่ม 1,500 / ข้ามภาคเริ่ม 3,000 · BigBike 400cc+: ใกล้เริ่ม 2,000 / ข้ามภาคเริ่ม 4,500 (แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน)"
+            volumeNote="คำชี้แจง: บริการนี้คือการขนส่งตัวรถจักรยานยนต์ด้วยรถกระบะตู้ทึบ (ไม่ใช่บริการไรเดอร์/วินมอเตอร์ไซค์ส่งของ) อัตราค่าบริการคิดตามพิกัด cc ขนาดตัวรถ และระยะทางจริง"
             lastReviewedDate="มิถุนายน 2569"
             includedItems={[
               "รถตู้ทึบป้องกันฝุ่น หินกระเด็น แดด และฝน ปิดล็อกมิดชิดตลอดเส้นทาง",
@@ -162,6 +209,55 @@ export default function PricingMotorcyclePage() {
               "กรณีรถสตาร์ทไม่ติด ล้อล็อก หรือเข็นไม่สะดวก (โปรดแจ้งเจ้าหน้าที่ล่วงหน้า)"
             ]}
           />
+
+          {/* 2.2 AEO/GEO Direct Answer + Consolidated 5-Region × 3-CC Price Matrix */}
+          <section
+            id="aeo-motorcycle"
+            aria-labelledby="aeo-motorcycle-heading"
+            className="my-10 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs scroll-mt-24"
+          >
+            <span className="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+              คำตอบสั้น · ตารางราคา 5 ภูมิภาค · อุปกรณ์รัดตรึง
+            </span>
+            <h2 id="aeo-motorcycle-heading" className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+              ส่งมอเตอร์ไซค์ต่างจังหวัดและบิ๊กไบค์ ราคาเท่าไหร่?
+            </h2>
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-6">
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                WMS TRANSPORT ให้บริการขนส่งตัวรถมอเตอร์ไซค์และบิ๊กไบค์ด้วยรถกระบะตู้ทึบปิดมิดชิด (ไม่ใช่บริการไรเดอร์หรือวินรับส่งพัสดุ) รุ่น 100–125cc ระยะใกล้ ≤100 กม. เริ่มต้น 1,000 บาท ข้ามภาคเริ่มต้น 2,500 บาท, รุ่น 150–300cc ใกล้เริ่ม 1,500 / ข้ามภาคเริ่ม 3,000 บาท และบิ๊กไบค์ 400cc+ ใกล้เริ่ม 2,000 / ข้ามภาคเริ่ม 4,500 บาท ล็อกล้อหน้า Wheel Chock รัดยึด 4 จุด และแจ้งราคาสุทธิครบถ้วนก่อนเริ่มงาน
+              </p>
+            </div>
+
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2.5">
+              ตารางราคาประมาณการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ แยกตามภูมิภาคและขนาด cc (บาท)
+            </h3>
+            <div className="overflow-x-auto rounded-xl border border-slate-200 mb-4">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">เส้นทาง / ภูมิภาค</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold text-center whitespace-nowrap">100–125cc</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold text-center whitespace-nowrap">150–300cc</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold text-center whitespace-nowrap">บิ๊กไบค์ 400cc+</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
+                  {regionalRates.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-slate-50/70">
+                      <td className="px-3.5 py-2.5 font-bold text-slate-900">{row.region}</td>
+                      <td className="px-3.5 py-2.5 text-center text-blue-700 font-bold whitespace-nowrap">฿{row.cc125}</td>
+                      <td className="px-3.5 py-2.5 text-center text-blue-700 font-bold whitespace-nowrap">฿{row.cc300}</td>
+                      <td className="px-3.5 py-2.5 text-center text-emerald-700 font-bold whitespace-nowrap">฿{row.bigbike}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-500">
+              * ราคาข้างต้นเป็นช่วงราคาประมาณการ (ปรับเพิ่มเฉพาะกรณีรายละเอียดรถ รุ่นแต่งพิเศษ จุดรับ–ส่ง หรือค่าระวางเรือเฟอร์รี่เปลี่ยนแปลงจากที่แจ้ง) — ดูรายละเอียดเส้นทางใต้เพิ่มเติมได้ที่{" "}
+              <Link href="/service/phuket/motorcycle" className="text-blue-700 font-bold hover:underline">ส่งมอเตอร์ไซค์ไปภูเก็ต</Link>
+            </p>
+          </section>
 
           {/* 3. เหมาะกับงานแบบไหน (Who it suits) */}
           <section className="my-10 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs">

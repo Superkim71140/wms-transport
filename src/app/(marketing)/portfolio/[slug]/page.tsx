@@ -8,6 +8,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import IntentHero from "@/components/IntentHero";
 import { portfolioCasesData } from "@/data/mediaEvidence";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
 
 interface CaseDetailPageProps {
   params: Promise<{
@@ -35,13 +38,14 @@ export async function generateMetadata({ params }: CaseDetailPageProps): Promise
     item.serviceType === "motorcycle" ? "ส่งมอเตอร์ไซค์" : 
     item.serviceType === "freight" ? "ขนส่งสินค้าโรงงาน" : "บริการช่วยยก";
 
-  return {
+  return buildPageMetadata({
     title: `${item.title} | ผลงานขนย้ายจริง WMS TRANSPORT`,
     description: `รายงานบันทึกการขนย้ายจริงย่าน${item.broadArea} บริการ${serviceName} โดยทีมงาน WMS TRANSPORT`,
-    alternates: {
-      canonical: `${siteConfig.productionUrl}/portfolio/${slug}`,
-    },
-  };
+    canonicalPath: `/portfolio/${slug}`,
+    ogImage: item.approvedPhotos[0]?.path || siteConfig.defaultOgImage,
+    ogImageAlt: item.approvedPhotos[0]?.alt || item.title,
+    ogType: "article",
+  });
 }
 
 export default async function PortfolioCaseDetailPage({ params }: CaseDetailPageProps) {
@@ -69,16 +73,16 @@ export default async function PortfolioCaseDetailPage({ params }: CaseDetailPage
     },
     "author": {
       "@type": "Organization",
-      "name": "WMS TRANSPORT",
-      "@id": `${siteConfig.productionUrl}/#organization`
+      "name": siteConfig.businessName,
+      "@id": entityGraph.organization
     },
     "publisher": {
       "@type": "Organization",
-      "name": "WMS TRANSPORT",
-      "@id": `${siteConfig.productionUrl}/#organization`,
+      "name": siteConfig.businessName,
+      "@id": entityGraph.organization,
       "logo": {
         "@type": "ImageObject",
-        "url": `${siteConfig.productionUrl}/images/logoWMS.webp`
+        "url": entityGraph.logo
       }
     },
     "image": {
@@ -99,7 +103,7 @@ export default async function PortfolioCaseDetailPage({ params }: CaseDetailPage
       {/* JSON-LD Schema Injection */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(caseStudySchema)) }}
       />
 
       <main className="grow relative pt-12 pb-20">

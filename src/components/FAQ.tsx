@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { escapeJsonLd } from "@/lib/seo/schema";
 import { 
   ChevronDown, 
   MessageCircleQuestion, 
@@ -15,7 +16,7 @@ import {
 const faqs = [
   {
     question: "คิดค่าบริการอย่างไร? มีบวกเพิ่มหน้างานไหม?",
-    answer: "เราประเมินราคาตามระยะทางจริงและประเภทของรถที่ใช้ครับ รับรองความโปร่งใส เสนอราคาไหน จ่ายราคานั้น ไม่มีค่าใช้จ่ายแอบแฝง แจ้งราคาชัดเจนก่อนเริ่มงาน",
+    answer: "เราประเมินราคาตามระยะทางจริงและประเภทของรถที่ใช้ครับ แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน (ปรับเพิ่มเฉพาะกรณีหน้างานหรือปริมาณของเปลี่ยนแปลงจากที่แจ้ง)",
     icon: Calculator,
     colorTheme: "bg-amber-50 border-amber-200 text-amber-700"
   },
@@ -69,7 +70,7 @@ export default function FAQ() {
     <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 relative w-full z-10 font-sans section-contain">
       <script 
         type="application/ld+json" 
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} 
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(faqSchema)) }} 
       />
       
       <div className="max-w-220 mx-auto relative z-10">

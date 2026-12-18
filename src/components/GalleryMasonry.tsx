@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bike, Truck, Package, CheckCircle2, ArrowRight, ShieldCheck, MapPin } from "lucide-react";
 import React from "react";
+import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
 
 export interface AuthenticWorkItem {
   id: string;
@@ -208,7 +210,7 @@ export default function GalleryMasonry() {
     name: `${project.title} - ${project.location}`,
     caption: project.caption,
     creator: {
-      "@id": "https://wms-transport.com/#moving-company",
+      "@id": entityGraph.movingCompany,
     },
   }));
 
@@ -216,7 +218,7 @@ export default function GalleryMasonry() {
     <div className="relative z-10 w-full font-sans content-auto section-contain">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(imageSchema)) }}
       />
 
       {/* Section Heading Area */}

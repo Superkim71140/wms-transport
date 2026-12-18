@@ -5,7 +5,13 @@ import { ArrowLeft, Building2, Package, Truck, Users } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import InternalLinks from "@/components/InternalLinks";
 import { getPricingBreadcrumbs } from "@/lib/seo/breadcrumbs";
-import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import {
+  buildHowToSchema,
+  buildPillarServiceOfferSchema,
+  buildSpeakableWebPageSchema,
+  escapeJsonLd,
+} from "@/lib/seo/schema";
 import PricingHeroBrandBanner from "@/components/pricing/PricingHeroBrandBanner";
 import PricingPriceCard from "@/components/pricing/PricingPriceCard";
 import PricingGallery, { GalleryPhotoItem } from "@/components/pricing/PricingGallery";
@@ -14,13 +20,11 @@ import PricingFAQ, { FAQItem } from "@/components/pricing/PricingFAQ";
 import PricingBottomCTA from "@/components/pricing/PricingBottomCTA";
 import PricingMobileBottomBar from "@/components/pricing/PricingMobileBottomBar";
 
-export const metadata: Metadata = {
-  title: "ราคาบริการย้ายบ้าน ย้ายคอนโด หอพัก และค่าจ้างคนช่วยยกของ | WMS TRANSPORT",
-  description: "ค่าบริการขนย้ายบ้าน คอนโด อพาร์ทเม้นท์ และหอพักแบบละเอียด ประเมินราคาจริงตามปริมาณสิ่งของและชั้นอาคาร มีมาตรการดูแลความปลอดภัยทุกเที่ยว",
-  alternates: {
-    canonical: `${siteConfig.productionUrl}/pricing/moving`,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "รับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอ พร้อมคนยก | WMS TRANSPORT",
+  description: "บริการรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก รถกระบะตู้ทึบพร้อมคนยก รถ+คนขับเริ่ม 1,500 บาท เพิ่มคนยก 1–2 คนเริ่ม 1,800–2,200 บาท แจ้งราคาสุทธิชัดเจนก่อนเริ่มงาน",
+  canonicalPath: "/pricing/moving",
+});
 
 export default function PricingMovingPage() {
   const movingPhotos: GalleryPhotoItem[] = [
@@ -76,11 +80,11 @@ export default function PricingMovingPage() {
   const movingFaqs: FAQItem[] = [
     {
       question: "รถกระบะตู้ทึบ WMS สามารถเข้าลานจอดรถใต้ดินของคอนโดได้หรือไม่?",
-      answer: "ความสูงภายในตู้บรรทุกคือ 2.10 เมตร แต่ความสูงรวมตัวรถภายนอกจากพื้นถึงหลังคาตู้จะอยู่ที่ประมาณ 2.70 - 2.85 เมตร (ขึ้นอยู่กับแชสซีส์และแหนบ) จึงไม่สามารถเข้าลานจอดใต้อาคารที่มีคานกั้นความสูง 2.1 - 2.5 ม. ได้ ทางเราแนะนำให้เทียบจอดจุด Loading Bay หรือพื้นที่ขนถ่ายสินค้าชั้นล่างของอาคารครับ"
+      answer: "ความสูงภายในตู้บรรทุกคือ 2.10 เมตร แต่ความสูงรวมตัวรถภายนอกจากพื้นถึงหลังคาตู้จะอยู่ที่ประมาณ 2.75 - 2.85 เมตร (ควรมีทางเข้าสูงอย่างน้อย 3.00 เมตร) จึงไม่สามารถเข้าลานจอดใต้อาคารที่มีคานกั้นเพดานต่ำได้ แนะนำให้เทียบจอดจุด Loading Bay หรือพื้นที่ขนถ่ายสินค้าชั้นล่างของอาคารครับ"
     },
     {
       question: "มีคิดค่าบริการพนักงานช่วยยกของอย่างไร?",
-      answer: "ราคาเริ่มต้นรวมพนักงานขับรถช่วยจัดเรียงและประคองของท้ายตู้แล้ว หากลูกค้าต้องการพนักงานช่วยยกของเสริมแบกขึ้นห้อง สามารถแจ้งความต้องการได้ โดยค่าบริการจะประเมินตามจริงจากปริมาณสิ่งของ จำนวนชั้น และการมีลิฟต์ แจ้งยอดรวมชัดเจนก่อนเริ่มงาน ไม่มีเก็บเพิ่มหน้างาน"
+      answer: "ราคาเริ่มต้น 1,500 บาทรวมพนักงานขับรถช่วยจัดเรียงท้ายตู้แล้ว หากต้องการคนช่วยยกของเสริม อัตราอ้างอิงเริ่มต้น 500 บาท/คน หรือเลือกแพ็กเกจรถ+คนยก 1 คน เริ่มต้น 1,800 บาท และรถ+คนยก 2 คน เริ่มต้น 2,200 บาท แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน (ปรับเพิ่มเฉพาะกรณีหน้างานหรือปริมาณของเปลี่ยนแปลงจากที่แจ้ง)"
     },
     {
       question: "กรณีไม่มีลิฟต์และต้องเดินบันได มีค่าใช้จ่ายเพิ่มไหม?",
@@ -92,8 +96,43 @@ export default function PricingMovingPage() {
     }
   ];
 
+  const movingServiceSchema = buildPillarServiceOfferSchema("moving", {
+    name: "บริการรับจ้างย้ายบ้าน ย้ายคอนโด และย้ายหอพักพร้อมคนยก WMS TRANSPORT",
+    description:
+      "บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก เริ่มต้น 1,500 บาท (รถ+คนขับ ≤15 กม.) หรือ 1,800–2,200 บาทพร้อมคนยก 1–2 คน",
+    path: "/pricing/moving",
+    catalogName: "รายการบริการรับจ้างย้ายบ้านและคอนโด WMS TRANSPORT",
+    schemaServiceType: "Moving Service",
+  });
+
+  const movingHowToSchema = buildHowToSchema({
+    name: "ขั้นตอนเตรียมข้อมูลและจองรถรับจ้างย้ายบ้าน WMS TRANSPORT",
+    description: "เตรียมข้อมูล 4 ข้อเพื่อให้เจ้าหน้าที่ประเมินขนาดรถ จำนวนคนช่วยยก และยืนยันราคาสุทธิก่อนเริ่มงาน",
+    path: "/pricing/moving",
+    steps: quotationSteps,
+  });
+
+  const movingWebPageSchema = buildSpeakableWebPageSchema({
+    name: "รับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอ พร้อมคนยก | WMS TRANSPORT",
+    description: "ราคาและรายละเอียดบริการรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพักพร้อมคนยก WMS TRANSPORT",
+    path: "/pricing/moving",
+    cssSelectors: ["h1", "#aeo-moving"],
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900 pb-28 md:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(movingServiceSchema)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(movingHowToSchema)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(movingWebPageSchema)) }}
+      />
       <main className="grow relative pt-8 sm:pt-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
           
@@ -119,7 +158,7 @@ export default function PricingMovingPage() {
                 MOVING SERVICE PRICING
               </span>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B1F3A] tracking-tight leading-snug sm:leading-tight mb-4">
-                ราคาบริการย้ายบ้าน ย้ายคอนโด และหอพัก
+                รับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก พร้อมคนยก (เช็กราคา)
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium">
                 รถกระบะตอนเดียวตู้ทึบ ความสูงภายใน 2.1 เมตร จุของได้มากถึง 7.62 ลูกบาศก์เมตร (CBM) <br className="hidden sm:inline" />
@@ -136,7 +175,7 @@ export default function PricingMovingPage() {
             startingPrice={1500}
             priceHeadline="ราคาประเมินเริ่มต้นสำหรับย้ายหอพัก / สตูดิโอขนาดเล็ก"
             eligibilityNote="สำหรับห้องขนาดเล็ก ปริมาตรสิ่งของไม่เกิน 4 ลูกบาศก์เมตร ในระยะทางใกล้ (ไม่เกิน 15 กม.) จุดจอดเทียบรถเดินเท้าสะดวก"
-            volumeNote="คำชี้แจง: ปริมาตรสิ่งของวัดเป็นลูกบาศก์เมตร (คิว / CBM) แยกจากน้ำหนักบรรทุก โดยรถตู้ทึบมีความจุภายใน 7.62 ลบ.ม. และรับน้ำหนักปลอดภัยสูงสุด 1,800–2,200 กก."
+            volumeNote="คำชี้แจง: ปริมาตรสิ่งของวัดเป็นลูกบาศก์เมตร (คิว / CBM) แยกจากน้ำหนักบรรทุก โดยรถตู้ทึบมีความจุภายใน 7.62 ลบ.ม. (2.20 × 1.65 × 2.10 ม.) ความสูงภายนอก ~2.75–2.85 ม. และรับน้ำหนักปลอดภัยตามกฎหมาย 1,000–1,200 กก."
             lastReviewedDate="มิถุนายน 2569"
             includedItems={[
               "รถกระบะตอนเดียวตู้ทึบ ความสูงตู้ภายใน 2.10 เมตร ความยาวตู้ 2.20 เมตร 1 คัน",
@@ -168,9 +207,8 @@ export default function PricingMovingPage() {
             </h2>
             <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-6">
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-                รถกระบะตู้ทึบ WMS เริ่มต้น 1,500 บาทสำหรับรถอย่างเดียวระยะไม่เกิน 15 กม. และ 1,800–2,200 บาท
-                เมื่อเพิ่มคนยก 1–2 คน ตู้สูงประมาณ 2.1 ม. จุที่นอน 6 ฟุต ตู้เย็น 2 ประตู เครื่องซักผ้า โซฟา
-                มอเตอร์ไซค์ และกล่อง 15–30 ใบ ประเมินราคาฟรีก่อนเริ่มงาน ไม่มีค่าใช้จ่ายแอบแฝง
+                รถกระบะตู้ทึบ WMS เริ่มต้น 1,500 บาทสำหรับรถ+คนขับระยะไม่เกิน 15 กม. และ 1,800–2,200 บาท
+                เมื่อเพิ่มคนยก 1–2 คน (คนยกเสริมอัตราอ้างอิง 500 บาท/คน) ตู้ภายใน 2.20 × 1.65 × 2.10 ม. (7.62 ลบ.ม.) น้ำหนักปลอดภัย 1,000–1,200 กก. จุที่นอน 6 ฟุต ตู้เย็น 2 ประตู เครื่องซักผ้า โซฟา และกล่อง 15–30 ใบ แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน (ปรับเพิ่มเฉพาะกรณีหน้างานหรือปริมาณของเปลี่ยนแปลงจากที่แจ้ง)
               </p>
             </div>
 
@@ -232,8 +270,8 @@ export default function PricingMovingPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-slate-700">
-                      <tr><td className="px-3 py-2 font-semibold">ความสูงภายในตู้</td><td className="px-3 py-2">ประมาณ 2.1 ม.</td></tr>
-                      <tr><td className="px-3 py-2 font-semibold">ความยาว / กว้าง</td><td className="px-3 py-2">ประมาณ 2.2 ม. / 1.6 ม.</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ความสูงภายในตู้ / ภายนอก</td><td className="px-3 py-2">2.10 ม. / ~2.75–2.85 ม. (ทางเข้า ≥3.00 ม.)</td></tr>
+                      <tr><td className="px-3 py-2 font-semibold">ความยาว / กว้าง / น้ำหนักปลอดภัย</td><td className="px-3 py-2">2.20 ม. × 1.65 ม. (7.62 ลบ.ม.) · 1,000–1,200 กก.</td></tr>
                       <tr><td className="px-3 py-2 font-semibold">ที่นอน 6 ฟุต</td><td className="px-3 py-2">1–2 หลัง</td></tr>
                       <tr><td className="px-3 py-2 font-semibold">ตู้เย็น 2 ประตู / เครื่องซักผ้า</td><td className="px-3 py-2">อย่างละ 1 เครื่อง</td></tr>
                       <tr><td className="px-3 py-2 font-semibold">โซฟา / มอเตอร์ไซค์</td><td className="px-3 py-2">โซฟา 1 ชุด / รถ 1 คัน</td></tr>
@@ -242,6 +280,15 @@ export default function PricingMovingPage() {
                   </table>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs sm:text-sm">
+              <Link href="/compare/moving-alone-vs-helpers" className="text-blue-700 font-bold hover:underline">
+                เปรียบเทียบ: ย้ายของเอง vs จ้างคนช่วยยกของ →
+              </Link>
+              <Link href="/compare/pickup-vs-box-truck" className="text-blue-700 font-bold hover:underline">
+                เปรียบเทียบ: รถกระบะคอก vs รถกระบะตู้ทึบ →
+              </Link>
             </div>
           </section>
 

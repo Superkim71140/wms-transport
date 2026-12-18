@@ -4,6 +4,10 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, ArrowRight, Phone, ShieldCheck, FileCheck, Layers } from "lucide-react";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
+import { PillarUpwardLinks } from "@/components/service-area/ServiceAreaRelatedServices";
 import { posts } from "../posts";
 
 // Re-export posts to support any backwards-compatibility import
@@ -35,25 +39,14 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${post.title} | WMS TRANSPORT`,
     description: post.description,
-    alternates: {
-      canonical: `/blog/${slug}`,
-    },
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url: `${siteConfig.baseUrl}/blog/${slug}`,
-      images: [
-        {
-          url: post.image.startsWith("http") ? post.image : `${siteConfig.baseUrl}${post.image}`,
-          alt: post.title,
-        },
-      ],
-      type: "article",
-    },
-  };
+    canonicalPath: `/blog/${slug}`,
+    ogImage: post.image,
+    ogImageAlt: post.title,
+    ogType: "article",
+  });
 }
 
 export default async function BlogPostPage({
@@ -78,22 +71,22 @@ export default async function BlogPostPage({
     "dateModified": post.dateISO,
     "author": {
       "@type": "Organization",
-      "@id": `${siteConfig.baseUrl}/#moving-company`,
+      "@id": entityGraph.organization,
       "name": siteConfig.businessName,
     },
     "publisher": {
       "@type": "Organization",
-      "@id": `${siteConfig.baseUrl}/#moving-company`,
-      "name": siteConfig.businessFullName,
+      "@id": entityGraph.organization,
+      "name": siteConfig.businessName,
       "logo": {
         "@type": "ImageObject",
-        "url": `${siteConfig.baseUrl}/logoWMS.png`,
+        "url": entityGraph.logo,
       },
     },
     "description": post.description,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `${siteConfig.baseUrl}/blog/${slug}`,
+      "@id": `${siteConfig.productionUrl}/blog/${slug}`,
     },
   };
 
@@ -126,11 +119,11 @@ export default async function BlogPostPage({
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-sans text-slate-900">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(articleSchema)) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(breadcrumbSchema)) }}
       />
       <main className="grow pt-12 pb-20 relative">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
@@ -176,7 +169,7 @@ export default async function BlogPostPage({
 
             {/* 1. Direct Answer Callout Panel (SEO E-E-A-T) */}
             {post.directAnswer && (
-              <div className="mb-8 p-5 sm:p-6 bg-gradient-to-r from-blue-50/90 via-sky-50/60 to-white rounded-2xl border-l-4 border-blue-600 border-y border-r border-slate-200 shadow-2xs">
+              <div className="mb-8 p-5 sm:p-6 bg-blue-50/70 rounded-2xl border border-blue-200 shadow-2xs">
                 <div className="flex items-center gap-2 mb-2">
                   <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0" />
                   <span className="text-xs font-bold text-blue-800 uppercase tracking-wider">
@@ -280,6 +273,21 @@ export default async function BlogPostPage({
               </div>
             )}
 
+            {/* 4.5 Upward Pillar Links (Reverse Hub-and-Spoke) */}
+            <div className="mt-10">
+              <PillarUpwardLinks
+                seedIndex={slug.length}
+                context={
+                  slug.includes("motorcycle") || slug.includes("bigbike")
+                    ? "motorcycle"
+                    : slug.includes("factory") || slug.includes("freight") || slug.includes("cbm")
+                      ? "industrial"
+                      : "residential"
+                }
+                heading="บริการรถรับจ้างและตารางราคาที่เกี่ยวข้อง"
+              />
+            </div>
+
             {/* 5. Inline Conversion CTA */}
             <div className="mt-10 bg-navy border border-blue-950 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-white shadow-md">
               <div>
@@ -287,7 +295,7 @@ export default async function BlogPostPage({
                   ต้องการจ้างรถรับจ้างขนของ หรือปรึกษาประเมินราคา?
                 </p>
                 <p className="text-slate-300 text-xs sm:text-sm">
-                  ทีมงาน WMS TRANSPORT พร้อมดูแล 24 ชม. ประเมินราคาฟรี โปร่งใส ไม่มีค่าใช้จ่ายแอบแฝง
+                  ทีมงาน WMS TRANSPORT พร้อมดูแล 24 ชม. แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน
                 </p>
               </div>
               <div className="flex items-center gap-3 shrink-0 flex-wrap sm:flex-nowrap">

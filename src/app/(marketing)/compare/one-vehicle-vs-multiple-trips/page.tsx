@@ -1,19 +1,32 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { CheckCircle, XCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildFAQSchema, escapeJsonLd } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "ย้ายของรอบเดียวจบ VS ขนส่งหลายเที่ยว แบบไหนประหยัดคุ้มกว่ากัน? | WMS",
   description: "เปรียบเทียบวิเคราะห์ความแตกต่างทางต้นทุนระหว่างการจัดขนย้ายเที่ยวเดียวจบด้วยรถขนาดที่เหมาะสม กับการวิ่งหลายรอบบานปลาย เลือกอย่างไรให้ประหยัดที่สุด",
-  alternates: {
-    canonical: "/compare/one-vehicle-vs-multiple-trips",
+  canonicalPath: "/compare/one-vehicle-vs-multiple-trips",
+});
+
+const compareFaqs = [
+  {
+    question: "ขนย้ายของรอบเดียวจบด้วยรถกระบะตู้ทึบ VS วิ่งหลายเที่ยว แบบไหนประหยัดกว่า?",
+    answer: "หากระยะทางเกิน 15 กม. หรือมีเฟอร์นิเจอร์ชิ้นใหญ่ร่วมกับกล่อง 15–30 ใบ การเหมารถกระบะตู้ทึบ 2.20×1.65×2.10 ม. (ความจุ 7.62 ลบ.ม. น้ำหนักปลอดภัย 1,000–1,200 กก.) วิ่งรอบเดียวจบประหยัดทั้งค่าน้ำมัน ค่าทางด่วน และเวลาได้มากกว่าการขับรถเล็กวิ่งวนหลายรอบอย่างชัดเจน",
   },
-};
+];
 
 export default function CompareOneVsMultipleTripsPage() {
+  const faqSchema = buildFAQSchema(compareFaqs);
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 overflow-x-hidden font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(faqSchema)) }}
+      />
       <main className="flex-1 relative pt-28 pb-20 md:pt-36 md:pb-28">
         {/* Ambient subtle light background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -26,7 +39,7 @@ export default function CompareOneVsMultipleTripsPage() {
           <div className="flex justify-start">
             <Breadcrumbs
               items={[
-                { name: "บล็อกความรู้", item: "/guides/truck-capacity-cbm" },
+                { name: "บล็อกความรู้", item: "/blog" },
                 { name: "รอบเดียวจบ VS วิ่งหลายเที่ยว", item: "/compare/one-vehicle-vs-multiple-trips" },
               ]}
             />
@@ -49,6 +62,36 @@ export default function CompareOneVsMultipleTripsPage() {
               {/* Content Column */}
               <div className="lg:col-span-8 space-y-8 text-slate-600 font-medium text-sm sm:text-base leading-relaxed">
                 
+                {/* Verdict Direct Answer & Table */}
+                <section id="verdict" className="bg-emerald-50/70 border border-emerald-200 rounded-2xl shadow-xs p-5 sm:p-6 space-y-4">
+                  <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                    สรุปคำตอบ: เหมารถวิ่งรอบเดียวจบ VS ขนหลายเที่ยว เลือกแบบไหนคุ้มกว่า?
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                    {compareFaqs[0].answer}
+                  </p>
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <thead className="bg-slate-50 text-slate-700">
+                        <tr>
+                          <th scope="col" className="px-3 py-2 font-bold">ปัจจัยเปรียบเทียบ</th>
+                          <th scope="col" className="px-3 py-2 font-bold">รถตู้ทึบวิ่งรอบเดียวจบ (WMS)</th>
+                          <th scope="col" className="px-3 py-2 font-bold">วิ่งหลายเที่ยวด้วยรถเล็ก</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                        <tr><td className="px-3 py-2 font-semibold">ความจุต่อเที่ยว</td><td className="px-3 py-2 font-semibold text-emerald-700">7.62 ลบ.ม. / 1,000–1,200 กก.</td><td className="px-3 py-2">จำกัด ต้องแยกขน 2–4 รอบ</td></tr>
+                        <tr><td className="px-3 py-2 font-semibold">งบเริ่มต้นและเวลา</td><td className="px-3 py-2">เริ่ม 1,000–1,500 บาท เสร็จในรอบเดียว</td><td className="px-3 py-2">เสียค่าน้ำมัน/ทางด่วนและเวลาวนซ้ำ</td></tr>
+                        <tr><td className="px-3 py-2 font-semibold">ความเหมาะ</td><td className="px-3 py-2">ย้ายคอนโด บ้านพัก หรือส่งสินค้าเต็มคัน</td><td className="px-3 py-2">ของน้อยมาก ระยะใกล้ไม่เกิน 3–5 กม.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="flex flex-wrap gap-3 text-xs sm:text-sm pt-1">
+                    <Link href="/pricing/moving" className="text-blue-700 font-bold hover:underline">เช็กราคาเหมารอบย้ายบ้าน/คอนโด →</Link>
+                    <Link href="/pricing/freight" className="text-blue-700 font-bold hover:underline">เช็กราคาเหมารถส่งสินค้า →</Link>
+                  </div>
+                </section>
+
                 {/* Introduction */}
                 <section className="bg-white border border-slate-200/80 rounded-2xl shadow-xs p-6 md:p-8 space-y-4">
                   <h2 className="text-xl md:text-2xl font-black text-slate-900 border-b border-slate-100 pb-3">

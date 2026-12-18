@@ -20,6 +20,7 @@ import { escapeJsonLd } from "@/lib/seo/schema";
 import ServiceAreaQuoteBanner from "./ServiceAreaQuoteBanner";
 import ServiceAreaFAQ from "./ServiceAreaFAQ";
 import TwoToneHeading from "./TwoToneHeading";
+import { PillarUpwardLinks } from "./ServiceAreaRelatedServices";
 import type { ZoneHubItem, LocalPointItem } from "@/data/areaZonesData";
 import { getZoneCoverage } from "@/app/data/geoMatrix";
 
@@ -278,6 +279,23 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
                     <span>แอด LINE ประเมินราคาฟรี</span>
                   </a>
                 </div>
+                {(zone.slug === "maha-chai" || zone.slug === "bang-khae") && (
+                  <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-white/10 border border-sky-300/30 px-4 py-2.5 text-xs sm:text-sm text-sky-100">
+                    <span>กำลังมองหาหน้าบริการเฉพาะจุดหลัก?</span>
+                    <Link
+                      href={
+                        zone.slug === "maha-chai"
+                          ? "/areas/samutsakhon/maha-chai"
+                          : "/areas/bkk-thonburi/bang-khae"
+                      }
+                      className="font-bold text-white underline hover:text-sky-200"
+                    >
+                      {zone.slug === "maha-chai"
+                        ? "ไปที่หน้ารถรับจ้างมหาชัย–พระราม 2 →"
+                        : "ไปที่หน้ารถรับจ้างเพชรเกษม–บางแค →"}
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Right Column (45% desktop balance): Semantic Figure / Figcaption in Opaque Card */}
@@ -521,7 +539,7 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
                 />
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                เพื่อให้เจ้าหน้าที่ WMS TRANSPORT สามารถคำนวณราคาได้อย่างถูกต้อง รวดเร็ว และไม่มีค่าใช้จ่ายแอบแฝง
+                เพื่อให้เจ้าหน้าที่ WMS TRANSPORT สามารถคำนวณราคาได้อย่างถูกต้อง แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน
               </p>
             </div>
 
@@ -616,7 +634,7 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
                 </div>
                 <figcaption className="p-4 text-xs sm:text-sm text-slate-600 flex-1 bg-slate-50 border-t border-slate-100">
                   <strong className="block text-slate-900 mb-1 text-sm sm:text-base font-bold">งานส่งรถมอเตอร์ไซค์ทั่วไทย</strong>
-                  อุปกรณ์ Wheel Chock ล็อกล้อหน้าและสายรัด Ratchet Strap 4 ทิศทาง
+                  อุปกรณ์ Wheel Chock ล็อกล้อหน้าและสายรัดนิรภัย 4 ทิศทาง
                 </figcaption>
               </figure>
             </div>
@@ -661,6 +679,13 @@ export default function ZoneHubView({ zone, localPoints }: ZoneHubViewProps) {
               ))}
             </div>
           </section>
+
+          {/* ── 7.5 Reverse Hub-and-Spoke Upward Pillar Links ── */}
+          <PillarUpwardLinks
+            seedIndex={zone.zoneNumber}
+            zoneSlug={zone.slug}
+            heading={`บริการหลักและตารางราคาสำหรับโซน${zone.thaiName}`}
+          />
 
           {/* ── 8. Zone FAQs (Reference 2 Styling - Positioned at Bottom) ── */}
           <ServiceAreaFAQ

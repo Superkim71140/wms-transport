@@ -26,7 +26,7 @@ export default function PricingHeaderCTA({
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
+          <div data-cta-location="pricing_header_cta" className="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
             <a
               href={siteConfig.lineUrl}
               target="_blank"
@@ -62,7 +62,7 @@ export default function PricingHeaderCTA({
           </span>
           <span className="inline-flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-blue-600" />
-            เสนอราคาโปร่งใส ไม่บวกเพิ่มหน้างาน
+            แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน
           </span>
           <span className="inline-flex items-center gap-1">
             <CheckCircle className="w-3.5 h-3.5 text-blue-600" />

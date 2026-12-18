@@ -45,6 +45,7 @@ next-env.d.ts
 
 # Extracted skills and temporary files
 .agent/
+.claude/skills/
 claude-seo/
 skills-seo-google/
 ponytail-main/
@@ -53,6 +54,10 @@ ui-ux-pro-max-skill-main/
 lint-output.txt
 public/~partytown/
 seo-debug-dump.md
+01_WEB_CODE_AND_ARCH.md
+02_SEO_AEO_AND_DATA.md
+PROJECT_CONTEXT_FOR_AI.md
+*_AUDIT*.md
 *.zip
 tools/*.json
 tools/*.xml
@@ -82,3 +87,6 @@ tools/sanitized-secret-scan-summary.json
 # Customer data storage
 /data/quotations/
 /data/seo-monitor/
+
+# Raw unoptimized brand assets (kept locally, excluded from deploy)
+assets-raw/

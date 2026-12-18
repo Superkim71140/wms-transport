@@ -4,14 +4,13 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import TableOfContents from "@/components/TableOfContents";
 import RelatedServices from "@/components/RelatedServices";
 import InContentCTA from "@/components/InContentCTA";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "รถรับจ้างขนส่งสินค้า ภูเก็ต ทั่วไทย เริ่มต้นราคากันเอง | WMS TRANSPORT",
-  description: "บริการรถรับจ้างขนส่งสินค้าทั่วไป สินค้าโรงงาน วัสดุก่อสร้าง ไปกลับภูเก็ต-กรุงเทพฯ ทั่วประเทศ ด้วยรถกระบะตู้ทึบ มีคนช่วยยกยกของอย่างปลอดภัย ดูแลความปลอดภัย 24 ชม.",
-  alternates: {
-    canonical: "/service/phuket/freight",
-  },
-};
+  description: "บริการรถรับจ้างขนส่งสินค้าทั่วไป สินค้าโรงงาน วัสดุก่อสร้าง ไปกลับภูเก็ต-กรุงเทพฯ ทั่วประเทศ ด้วยรถกระบะตู้ทึบ มีคนช่วยยกของอย่างปลอดภัย ดูแลความปลอดภัย 24 ชม.",
+  canonicalPath: "/service/phuket/freight",
+});
 
 export default function PhuketFreightPage() {
   const faqs = [

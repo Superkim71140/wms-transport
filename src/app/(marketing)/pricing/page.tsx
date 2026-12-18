@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getPricingBreadcrumbs } from "@/lib/seo/breadcrumbs";
-import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import PricingHeroBrandBanner from "@/components/pricing/PricingHeroBrandBanner";
 import PricingServiceCard, { PricingServiceCardData } from "@/components/pricing/PricingServiceCard";
 import PricingComparisonTable from "@/components/pricing/PricingComparisonTable";
@@ -10,13 +10,11 @@ import PricingChecklist from "@/components/pricing/PricingChecklist";
 import PricingBottomCTA from "@/components/pricing/PricingBottomCTA";
 import PricingMobileBottomBar from "@/components/pricing/PricingMobileBottomBar";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "ราคารถรับจ้างตู้ทึบ ค่าขนส่งมอเตอร์ไซค์และย้ายบ้านคอนโด | WMS TRANSPORT",
-  description: "เช็กอัตราค่าบริการรถกระบะตู้ทึบรับจ้าง ย้ายหอพัก คอนโด และขนส่งมอเตอร์ไซค์ ราคาประเมินตามระยะทางจริง โปร่งใสไม่มีค่าใช้จ่ายบวกเพิ่มลึกลับ",
-  alternates: {
-    canonical: `${siteConfig.productionUrl}/pricing`,
-  },
-};
+  description: "เช็กอัตราค่าบริการรถกระบะตู้ทึบรับจ้าง ย้ายหอพัก คอนโด ส่งมอเตอร์ไซค์ และเหมาส่งสินค้า แจ้งราคาสุทธิและเงื่อนไขชัดเจนก่อนเริ่มงาน",
+  canonicalPath: "/pricing",
+});
 
 export default function PricingParentHubPage() {
   const serviceCards: PricingServiceCardData[] = [

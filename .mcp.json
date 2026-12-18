@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "gsc": {
+      "command": "node",
+      "args": ["scripts/run-gsc-mcp.mjs"],
+      "env": {
+        "GSC_SITE_URL": "sc-domain:wms-transport.com"
+      }
+    },
+    "gsc-backup": {
+      "command": "node",
+      "args": ["scripts/run-gsc-mcp.mjs", "--backup"],
+      "env": {
+        "GSC_DATA_STATE": "all"
+      }
+    },
+    "geo-optimizer": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "geo-optimizer-skill[mcp]>=4.32.1",
+        "geo-mcp"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

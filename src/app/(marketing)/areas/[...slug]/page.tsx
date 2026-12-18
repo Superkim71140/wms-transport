@@ -211,7 +211,16 @@ export default async function AreaRouteResolver({ params }: CatchAllAreaProps) {
       (point.action === "new_page" || point.action === "enrich_existing") &&
       point.status === "published"
     ) {
-      return <LocalPointView point={point} zone={zone} />;
+      const zonePoints = getPointsForZone(first);
+      const currentIdx = zonePoints.findIndex((p) => p.pointId === point.pointId);
+      const siblingPoints: typeof zonePoints = [];
+      if (zonePoints.length > 1 && currentIdx >= 0) {
+        const count = Math.min(5, zonePoints.length - 1);
+        for (let offset = 1; offset <= count; offset++) {
+          siblingPoints.push(zonePoints[(currentIdx + offset) % zonePoints.length]);
+        }
+      }
+      return <LocalPointView point={point} zone={zone} siblingPoints={siblingPoints} />;
     }
   }
 

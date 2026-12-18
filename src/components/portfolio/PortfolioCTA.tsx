@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Phone, ArrowRight, Calculator } from "lucide-react";
 import Image from "next/image";
+import { siteConfig } from "@/lib/seo/site-config";
 
 export default function PortfolioCTA() {
   return (
@@ -48,7 +49,7 @@ export default function PortfolioCTA() {
             </a>
 
             <a 
-              href="https://www.facebook.com/share/1DnN6iPogp/?mibextid=wwXIfr"
+              href={siteConfig.facebookPageAlt}
               target="_blank"
               rel="noreferrer"
               className="group flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold text-base transition-colors shadow-xs"

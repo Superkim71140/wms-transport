@@ -1,7 +1,14 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { provinceMap } from "@/app/(marketing)/service/[province]/page";
 import { isApprovedRouteCorridor, approvedRouteCorridors } from "@/data/approvedRouteCorridors";
+
+const logoPath = path.join(process.cwd(), "public", "images", "logoWMS.png");
+const logoDataUri = fs.existsSync(logoPath)
+  ? `data:image/png;base64,${fs.readFileSync(logoPath).toString("base64")}`
+  : null;
 
 export const alt = "WMS TRANSPORT - บริการขนส่งและรถรับจ้าง";
 export const size = { width: 1200, height: 630 };
@@ -39,7 +46,23 @@ export default async function Image({ params }: { params: Promise<{ from: string
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "40px" }}>
-          <h2 style={{ color: "#60a5fa", fontSize: 32, fontWeight: "bold", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 0 }}>
+          {logoDataUri && (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#ffffff",
+                borderRadius: "18px",
+                padding: "10px 20px",
+                marginBottom: "18px",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logoDataUri} alt="WMS TRANSPORT" width={160} height={92} style={{ objectFit: "contain" }} />
+            </div>
+          )}
+          <h2 style={{ color: "#60a5fa", fontSize: 30, fontWeight: "bold", letterSpacing: "0.1em", textTransform: "uppercase", margin: 0 }}>
             WMS TRANSPORT
           </h2>
           

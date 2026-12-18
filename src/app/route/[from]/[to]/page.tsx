@@ -9,7 +9,7 @@ import InternalLinks from "@/components/InternalLinks";
 import { Phone } from "lucide-react";
 import Image from "next/image";
 import { buildRoutePageMetadata } from "@/lib/seo/metadata";
-import { buildRouteServiceSchema, escapeJsonLd } from "@/lib/seo/schema";
+import { buildFAQSchema, buildRouteServiceSchema, escapeJsonLd } from "@/lib/seo/schema";
 import { getRouteBreadcrumbs } from "@/lib/seo/breadcrumbs";
 import { approvedRouteCorridors, isApprovedRouteCorridor } from "@/data/approvedRouteCorridors";
 
@@ -65,12 +65,46 @@ export default async function RoutePage({
   const toName = toData.name;
   const routeSchema = buildRouteServiceSchema(fromName, toName, from, to);
   const breadcrumbItems = getRouteBreadcrumbs(fromName, toName, from, to);
+  const isPhuketBangkok =
+    (from === "phuket" && to === "bangkok") ||
+    (from === "bangkok" && to === "phuket");
+
+  const transitDirectAnswer = isPhuketBangkok
+    ? `บริการส่งของ ย้ายบ้าน และขนส่งมอเตอร์ไซค์เส้นทาง${fromName}–${toName} (ระยะทางประมาณ 840–860 กม.) ด้วยรถกระบะตู้ทึบ WMS TRANSPORT แบบเหมารถวิ่งตรงใช้เวลาเดินทางประมาณ 1–2 วัน (24–36 ชั่วโมง) ถึงปลายทางตามเวลานัดหมาย แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน แนะนำจองล่วงหน้า 1–3 วันเพื่อล็อกคิวรถ`
+    : `บริการเหมารถกระบะตู้ทึบวิ่งตรงจาก${fromName}ไปยัง${toName} รองรับงานย้ายบ้าน คอนโด สินค้าโรงงาน และส่งมอเตอร์ไซค์ ตู้ทึบปิดมิดชิดขนาดภายใน 2.20 × 1.65 × 2.10 ม. (7.62 ลบ.ม.) น้ำหนักปลอดภัย 1,000–1,200 กก. ระยะเวลาเดินทางขึ้นอยู่กับระยะทางจริงและรอบวิ่ง โดยแจ้งเวลารับ–ส่งและราคาสุทธิชัดเจนก่อนเริ่มงาน`;
+
+  const routeFaqs = isPhuketBangkok
+    ? [
+        {
+          question: `ส่งของจาก${fromName}ไป${toName}กี่วันถึง?`,
+          answer: `แบบเหมารถกระบะตู้ทึบวิ่งตรง (Dedicated Truckload) ระหว่าง${fromName}–${toName} ใช้เวลาจัดส่งถึงปลายทางประมาณ 1–2 วัน (24–36 ชั่วโมง) ขึ้นอยู่กับเวลานัดรับของ จุดรับ–ส่ง และสภาพการจราจรบนทางหลวงสายหลัก`,
+        },
+        {
+          question: `จองรถรับจ้างเส้นทาง${fromName}–${toName} ต้องเตรียมข้อมูลอะไรบ้าง?`,
+          answer: `แจ้ง 4 ข้อมูลหลักทาง LINE หรือโทร 061-240-2436: (1) พิกัดต้นทาง–ปลายทาง (2) รูปถ่ายสิ่งของหรือรุ่นมอเตอร์ไซค์ (3) เงื่อนไขชั้นอาคาร/ลิฟต์และจำนวนคนช่วยยก (4) วันที่ต้องการรับ–ส่ง แนะนำจองล่วงหน้า 1–3 วัน`,
+        },
+      ]
+    : [
+        {
+          question: `ขนส่งสินค้าและย้ายของจาก${fromName}ไป${toName} ใช้เวลากี่วัน?`,
+          answer: `งานเหมาคันวิ่งตรงจาก${fromName}ไป${toName} ใช้เวลาตามระยะทางจริง (เส้นทางใกล้เสร็จภายในวันเดียว เส้นทางข้ามภาคประมาณ 1–2 วัน) โดยทีมงานยืนยันเวลานัดรับและเวลาถึงปลายทางล่วงหน้าก่อนออกรถ`,
+        },
+        {
+          question: `คิดค่าบริการรถรับจ้าง${fromName}ไป${toName} อย่างไร?`,
+          answer: `คำนวณตามระยะทางจริง ปริมาณสิ่งของ และบริการคนช่วยยกของ (งานระยะไกล 300+ กม. เฉลี่ยประมาณ 16 บาท/กม.) แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน (ปรับเพิ่มเฉพาะกรณีหน้างานหรือปริมาณของเปลี่ยนแปลงจากที่แจ้ง)`,
+        },
+      ];
+  const routeFaqSchema = buildFAQSchema(routeFaqs);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(routeSchema)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(routeFaqSchema)) }}
       />
       <Navbar />
       
@@ -104,7 +138,7 @@ export default async function RoutePage({
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-20">
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
               <a
                 href="https://line.me/ti/p/DtICkMaDet"
                 target="_blank"
@@ -123,6 +157,33 @@ export default async function RoutePage({
               </a>
             </div>
           </div>
+
+          {/* AEO Direct Answer: Transit Time & Booking Checklist */}
+          <section
+            id="aeo-route-transit"
+            aria-labelledby="aeo-route-transit-heading"
+            className="mb-12 bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs text-left"
+          >
+            <span className="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+              ระยะเวลาจัดส่ง · ขั้นตอนจองคิว
+            </span>
+            <h2 id="aeo-route-transit-heading" className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+              ส่งของจาก{fromName}ไป{toName}กี่วันถึง และต้องเตรียมอะไรบ้าง?
+            </h2>
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 mb-6">
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                {transitDirectAnswer}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {routeFaqs.map((faq, idx) => (
+                <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1.5">{faq.question}</h3>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
           
           <CustomerReviews currentProvince={to} />
 

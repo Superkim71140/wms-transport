@@ -66,7 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     buildEntry(`${domain}/pricing`, 0.9, "weekly", movingPricingDate || searchIntentMap.pricing?.lastReviewedDate),
     buildEntry(`${domain}/pricing/moving`, 0.8, "weekly", movingPricingDate),
     buildEntry(`${domain}/pricing/motorcycle-transport`, 0.8, "weekly", motorcyclePricingDate),
-    buildEntry(`${domain}/pricing/motorcycle-2026`, 0.75, "monthly"),
     buildEntry(`${domain}/pricing/freight`, 0.8, "weekly", freightPricingDate),
     buildEntry(`${domain}/compare/pickup-vs-box-truck`, 0.8, "monthly", searchIntentMap["compare-pickup-vs-box"]?.lastReviewedDate),
     buildEntry(`${domain}/compare/moving-alone-vs-helpers`, 0.8, "monthly", searchIntentMap["compare-alone-vs-helpers"]?.lastReviewedDate),

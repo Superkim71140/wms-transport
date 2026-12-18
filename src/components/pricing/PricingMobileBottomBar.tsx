@@ -14,6 +14,7 @@ export default function PricingMobileBottomBar({
     <aside
       role="region"
       aria-label="ติดต่อด่วนสำหรับมือถือ"
+      data-cta-location="mobile_bottom_bar"
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))]"
     >
       <div className="max-w-md mx-auto flex items-center gap-2">

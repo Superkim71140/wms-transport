@@ -165,7 +165,7 @@ export const localizedServiceDetails: Record<string, LocalizedServiceDetail> = {
     evidenceIds: ["motorcycle-delivery-pinklao"],
     relatedPricingHref: "/pricing/motorcycle-transport",
     relatedPricingAnchor: "วิธีประเมินค่าขนส่งมอเตอร์ไซค์",
-    relatedGuideHref: "/pricing/motorcycle-2026",
+    relatedGuideHref: "/pricing/motorcycle-transport",
     relatedGuideAnchor: "ตารางราคาขนส่งมอเตอร์ไซค์ตามภูมิภาค",
     contentModifiedAt: "2026-10-29T08:00:00+07:00"
   },

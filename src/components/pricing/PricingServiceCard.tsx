@@ -36,9 +36,10 @@ export default function PricingServiceCard({ card }: { card: PricingServiceCardD
             src={card.photoUrl}
             alt={card.photoAlt}
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes="(max-width: 768px) 92vw, 33vw"
             className="object-contain p-2"
-            loading="eager"
+            quality={75}
+            loading="lazy"
           />
         </div>
 

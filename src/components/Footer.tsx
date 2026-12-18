@@ -10,11 +10,12 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { siteConfig } from "@/lib/seo/site-config";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 export default function Footer() {
   const serviceLinks = [
     { label: "บริการย้ายบ้านและย้ายคอนโด", href: "/#services" },
-    { label: "บริการขนส่งมอเตอร์ไซค์ทั่วไทย", href: "/pricing/motorcycle-2026" },
+    { label: "บริการขนส่งมอเตอร์ไซค์ทั่วไทย", href: "/pricing/motorcycle-transport" },
     { label: "รถกระบะตู้ทึบขนส่งสินค้าโรงงาน", href: "/pricing/freight" },
     { label: "บริการพนักงานช่วยยกของ", href: "/compare/moving-alone-vs-helpers" },
     { label: "เปรียบเทียบกระบะตู้ทึบ VS กระบะคอก", href: "/compare/pickup-vs-box-truck" },
@@ -51,13 +52,7 @@ export default function Footer() {
           {/* Column 1: Brand & Factual Identity (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3.5">
-              <Image
-                src="/images/logoWMS.webp"
-                alt="WMS TRANSPORT โลโก้"
-                width={64}
-                height={64}
-                className="w-14 h-14 rounded-full object-cover border-2 border-sky-400/40 shadow-md shadow-sky-500/10"
-              />
+              <BrandLogo sheen={false} darkSurface alt="WMS TRANSPORT โลโก้" />
               <div>
                 <span className="text-lg font-black text-white tracking-tight block">
                   WMS TRANSPORT

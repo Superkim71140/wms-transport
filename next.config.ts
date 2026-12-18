@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
         destination: "/areas/krathumbaen-omnoi/om-noi",
         permanent: true,
       },
+      // Consolidate seasonal motorcycle rate matrix into canonical motorcycle pillar (308 permanent)
+      {
+        source: "/pricing/motorcycle-2026",
+        destination: "/pricing/motorcycle-transport",
+        permanent: true,
+      },
     ];
   },
 };

@@ -3,7 +3,9 @@ import InternalLinks from "@/components/InternalLinks";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
 import Link from "next/link";
 import {
   Truck,
@@ -155,25 +157,21 @@ export async function generateMetadata({
   const name = loc?.name ?? province;
 
   if (province === "bkk-thonburi") {
-    return {
+    return buildPageMetadata({
       title: "รถรับจ้างฝั่งธนบุรี เพชรเกษม–พุทธมณฑล | WMS",
       description:
         "บริการรถรับจ้างฝั่งธนบุรี รถกระบะตู้ทึบย้ายบ้าน คอนโด หอพัก และส่งของ ครอบคลุมกาญจนาภิเษก กัลปพฤกษ์ ราชพฤกษ์ แยกบางบอน ท่าพระ วงเวียนใหญ่ เคหะธนบุรี พร้อมคนยก",
-      alternates: {
-        canonical: "/service/bkk-thonburi",
-      },
-    };
+      canonicalPath: "/service/bkk-thonburi",
+    });
   }
 
   if (province === "samutsakhon") {
-    return {
+    return buildPageMetadata({
       title: "รถรับจ้างสมุทรสาคร มหาชัย กระทุ่มแบน ย้ายบ้าน พระราม 2 | WMS",
       description:
         "บริการรถรับจ้างสมุทรสาคร รถกระบะตู้ทึบย้ายบ้านและขนส่งสินค้าโรงงาน ครอบคลุมมหาชัย กระทุ่มแบน อ้อมน้อย บ้านแพ้ว พระราม 2 พุทธมณฑลสาย 4-5 พร้อมคนยก",
-      alternates: {
-        canonical: "/service/samutsakhon",
-      },
-    };
+      canonicalPath: "/service/samutsakhon",
+    });
   }
 
   let description = `บริการรถรับจ้างทั่วไป รถกระบะตู้ทึบรับจ้าง ย้ายหอพัก ย้ายคอนโด ย้ายบ้าน และขนส่งมอเตอร์ไซค์/Bigbike ในพื้นที่${name} บริการพร้อมคนช่วยยกของอย่างมืออาชีพ ติดต่อประเมินราคาได้ทุกวัน`;
@@ -183,13 +181,11 @@ export async function generateMetadata({
       "บริการรถกระบะรับจ้าง กทม ฝั่งพระนคร ขนส่งมอเตอร์ไซค์ พระนคร ย้ายหอพัก ย้ายบ้าน ย้ายคอนโด บริการตู้ทึบรับจ้างพร้อมคนช่วยยกของอย่างมืออาชีพ ราคาถูก ปลอดภัย";
   }
 
-  return {
+  return buildPageMetadata({
     title: `บริการขนส่ง รถกระบะรับจ้าง ${name} | WMS TRANSPORT`,
     description,
-    alternates: {
-      canonical: `/service/${province}`,
-    },
-  };
+    canonicalPath: `/service/${province}`,
+  });
 }
 
 export default async function LocationHubPage({
@@ -209,12 +205,12 @@ export default async function LocationHubPage({
     const thonburiServiceSchema = {
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": `${siteConfig.baseUrl}/service/bkk-thonburi#service`,
+      "@id": `${siteConfig.productionUrl}/service/bkk-thonburi#service`,
       name: "WMS TRANSPORT บริการรถรับจ้างและขนย้ายฝั่งธนบุรี",
       description:
         "บริการรถรับจ้างตู้ทึบ ย้ายบ้าน คอนโด และขนส่งสินค้า ครอบคลุม 15 เขตฝั่งธนบุรี",
       provider: {
-        "@id": `${siteConfig.baseUrl}/#moving-company`,
+        "@id": entityGraph.movingCompany,
       },
       serviceType: "Moving and Transportation Service",
       areaServed: {
@@ -347,6 +343,19 @@ export default async function LocationHubPage({
     );
   }
 
+  if (province === "phuket") {
+    faqs.unshift(
+      {
+        q: "ส่งของจากภูเก็ตไปกรุงเทพกี่วันถึง? และส่งกรุงเทพฯ ไปภูเก็ตใช้เวลานานไหม?",
+        a: "การเหมารถกระบะตู้ทึบวิ่งตรง (Dedicated Truckload) ระหว่างภูเก็ต–กรุงเทพฯ (ระยะทางประมาณ 840–860 กม.) ใช้เวลาจัดส่งถึงปลายทางประมาณ 1–2 วัน (24–36 ชั่วโมง) ขึ้นอยู่กับเวลานัดรับของ จุดรับ–ส่ง และสภาพการจราจร ส่วนงานส่งมอเตอร์ไซค์หรือรวมรอบวิ่งจะนัดวันรับ–ส่งชัดเจนล่วงหน้า 1–2 วันก่อนออกเดินทาง",
+      },
+      {
+        q: "จองคิวรถรับจ้างส่งของภูเก็ต–กรุงเทพฯ ต้องเตรียมข้อมูลอะไรบ้าง?",
+        a: "เตรียม 4 อย่าง: (1) พิกัดต้นทางในภูเก็ตและปลายทางกรุงเทพฯ/ปริมณฑล (2) รูปถ่ายสิ่งของหรือรุ่นมอเตอร์ไซค์ (3) ชั้นอาคาร/ลิฟต์และจำนวนคนช่วยยกที่ต้องการ และ (4) วันที่ต้องการรับ–ส่ง แนะนำจองล่วงหน้า 1–3 วันเพื่อล็อกรอบรถและยืนยันราคาสุทธิก่อนเริ่มงาน",
+      }
+    );
+  }
+
   // Schema Definitions
   const faqSchema = {
     "@context": "https://schema.org",
@@ -361,11 +370,11 @@ export default async function LocationHubPage({
   const logisticsSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${siteConfig.baseUrl}/service/${province}#service`,
+    "@id": `${siteConfig.productionUrl}/service/${province}#service`,
     name: `WMS Transport บริการขนส่งและรถรับจ้าง ${provinceThai}`,
     description: `บริการรถรับจ้างตู้ทึบ ย้ายบ้าน และขนส่งมอเตอร์ไซค์ ในพื้นที่จังหวัด ${provinceThai}`,
     provider: {
-      "@id": `${siteConfig.baseUrl}/#moving-company`,
+      "@id": entityGraph.movingCompany,
     },
     serviceType: "Moving and Transportation Service",
     areaServed: [
@@ -459,7 +468,7 @@ export default async function LocationHubPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(faqSchema)) }}
       />
       <script
         type="application/ld+json"

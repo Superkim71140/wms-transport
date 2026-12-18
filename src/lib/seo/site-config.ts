@@ -18,7 +18,7 @@ export const siteConfig = {
   productionUrl: "https://wms-transport.com",
   baseUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://wms-transport.com").trim().replace(/\/$/, ""),
   // Owner-confirmed public price band for schema (actual quotes are confirmed per job)
-  priceRange: "฿1,500 - ฿15,000",
+  priceRange: "฿1,000 - ฿15,000",
   openingHours: "24 Hours every day",
   openingHoursTh: "เปิดบริการทุกวัน ตลอด 24 ชั่วโมง",
   googleMapsUrl: "https://maps.app.goo.gl/gw8LCFmdXuejr5N99",

@@ -19,6 +19,80 @@ import ServiceAreaLayout from "@/components/service-area/ServiceAreaLayout";
 import ServiceAreaRouteTable from "@/components/service-area/ServiceAreaRouteTable";
 import ServiceAreaFAQ from "@/components/service-area/ServiceAreaFAQ";
 import ServiceAreaQuoteForm from "@/components/service-area/ServiceAreaQuoteForm";
+import { PillarUpwardLinks } from "@/components/service-area/ServiceAreaRelatedServices";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { siteConfig } from "@/lib/seo/site-config";
+import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
+
+// Factual operational profile by province (distance from Samut Sakhon HQ, corridor, realistic dispatch/transit window)
+const PROVINCE_OPS_PROFILE: Record<
+  string,
+  {
+    distanceFromHq: string;
+    primaryHighway: string;
+    dispatchWindow: string;
+    transitEstimate: string;
+    accessTip: string;
+  }
+> = {
+  samutsakhon: {
+    distanceFromHq: "0–25 กม. (ฐานปฏิบัติการหลัก ต.บ้านเกาะ อ.เมืองสมุทรสาคร)",
+    primaryHighway: "ถ.พระราม 2 · ถ.เศรษฐกิจ 1 · ถ.เอกชัย · ถ.พุทธสาคร",
+    dispatchWindow: "นัดคิวด่วนหรือเข้าถึงหน้างานในพื้นที่ ~30–60 นาทีตามรอบรถว่าง",
+    transitEstimate: "จบงานภายในวันเดียว (1–3 ชม. ตามปริมาณของ)",
+    accessTip: "รองรับการเข้าเทียบโหลดหน้าโรงงาน นิคมฯ สมุทรสาคร/สินสาคร และซอยหมู่บ้านจัดสรร (ทางเข้าต้องสูง ≥3.00 ม.)",
+  },
+  "bkk-thonburi": {
+    distanceFromHq: "15–35 กม. จากฐานมหาชัย–พระราม 2",
+    primaryHighway: "ถ.เพชรเกษม · ถ.กาญจนาภิเษก · ถ.กัลปพฤกษ์ · ถ.ราชพฤกษ์",
+    dispatchWindow: "นัดคิวด่วนหรือเข้าถึงหน้างาน ~45–60 นาทีตามสภาพจราจร",
+    transitEstimate: "จบงานภายในวันเดียว (1–4 ชม. ตามชั้นอาคารและลิฟต์)",
+    accessTip: "คอนโดแนว MRT/BTS ต้องจองลิฟต์ขนของล่วงหน้าและใช้จุด Loading Bay ชั้นล่าง (ตัวรถสูงภายนอก ~2.75–2.85 ม.)",
+  },
+  bangkok: {
+    distanceFromHq: "30–50 กม. จากฐานมหาชัย–สมุทรสาคร",
+    primaryHighway: "ถ.พระราม 2 · ทางด่วนเฉลิมมหานคร · ถ.กาญจนาภิเษก",
+    dispatchWindow: "แนะนำจองล่วงหน้า 1 วัน (หรือเช็กรอบว่างในวันเดียวกัน)",
+    transitEstimate: "จบงานภายในวันเดียว (2–5 ชม. ตามสภาพจราจรและจุดจอด)",
+    accessTip: "รถกระบะ 4 ล้อไม่ติดเวลาตามกฎหมาย แนะนำหลีกเลี่ยงช่วงเร่งด่วนและแจ้งระเบียบอาคารล่วงหน้า",
+  },
+  "bkk-phra-nakhon": {
+    distanceFromHq: "35–45 กม. จากฐานมหาชัย–สมุทรสาคร",
+    primaryHighway: "ถ.พระราม 2 · สะพานพระปกเกล้า/พระราม 8 · ถ.ราชดำเนิน",
+    dispatchWindow: "แนะนำจองล่วงหน้า 1 วันเพื่อวางแผนจุดจอด",
+    transitEstimate: "จบงานภายในวันเดียว (2–4 ชม.)",
+    accessTip: "โซนเมืองเก่าและตึกแถวมีข้อจำกัดเวลาจอดริมถนน แนะนำนัดช่วงสาย (09:30–15:00 น.) หรือหลัง 20:00 น.",
+  },
+  "samut-songkhram": {
+    distanceFromHq: "35–55 กม. จากฐานมหาชัย–สมุทรสาคร",
+    primaryHighway: "ถ.พระราม 2 (ทล.35) · ถ.สมุทรสงคราม–บางแพ",
+    dispatchWindow: "เข้าถึงหน้างาน ~45–90 นาทีตามรอบคิวว่าง",
+    transitEstimate: "จบงานภายในวันเดียว (1.5–4 ชม.)",
+    accessTip: "พื้นที่ริมคลองอัมพวา/แม่กลองบางจุดมีสะพานแคบ แนะนำส่งพิกัดและรูปทางเข้าให้ตรวจก่อนออกรถ",
+  },
+  chonburi: {
+    distanceFromHq: "110–155 กม. จากฐานสมุทรสาคร/กรุงเทพฯ",
+    primaryHighway: "ทางด่วนบูรพาวิถี · มอเตอร์เวย์สาย 7 · ถ.สุขุมวิท",
+    dispatchWindow: "แนะนำจองล่วงหน้า 1–2 วันเพื่อล็อกคิววิ่งตรง",
+    transitEstimate: "ส่งถึงภายในวันเดียว (เดินทาง ~2.5–4 ชม.)",
+    accessTip: "งานส่งเข้าคลังหรือนิคมฯ EEC (อมตะซิตี้/ปิ่นทอง/แหลมฉบัง) กรุณาแจ้งเอกสารเข้าพื้นที่และชุด PPE ล่วงหน้า",
+  },
+  "chiang-mai": {
+    distanceFromHq: "700–730 กม. จากกรุงเทพฯ/สมุทรสาคร",
+    primaryHighway: "ถ.พหลโยธิน (ทล.1) · ทล.11 (สายเหนือ)",
+    dispatchWindow: "แนะนำจองล่วงหน้า 1–3 วันเพื่อวางแผนรอบวิ่งตรง",
+    transitEstimate: "ประมาณ 1–2 วัน (18–30 ชม.) แบบเหมารถวิ่งตรง",
+    accessTip: "งานสายยาวเหนือควรแรปฟิล์มและล็อกสัมภาระแน่นหนา พร้อมแจ้งเวลานัดรับ–ส่งปลายทางล่วงหน้า",
+  },
+  phuket: {
+    distanceFromHq: "840–860 กม. จากกรุงเทพฯ/สมุทรสาคร",
+    primaryHighway: "ถ.พระราม 2 · ถ.เพชรเกษม (ทล.4) · ทล.41 · ทล.402",
+    dispatchWindow: "แนะนำจองล่วงหน้า 1–3 วันเพื่อล็อกรอบรถสายใต้",
+    transitEstimate: "ประมาณ 1–2 วัน (24–36 ชม.) แบบเหมารถวิ่งตรง",
+    accessTip: "เส้นทางสายใต้มีช่วงฝนตกชุก รถกระบะตู้ทึบปิดมิดชิดช่วยป้องกันน้ำฝนและละอองถนนได้ตลอดทาง",
+  },
+};
 
 // ─────────────────────────────────────────────
 // Service metadata by slug
@@ -83,19 +157,19 @@ const serviceConfig: Record<
     ],
     pricing: [
       {
-        type: "ย้ายหอพัก / ห้องขนาดเล็ก",
-        detail: "ที่นอน 3-5 ฟุต, ตู้เย็นเล็ก, กล่อง 5-10 ใบ",
+        type: "ย้ายหอพัก / ห้องขนาดเล็ก (รถ+คนขับ ≤15 กม.)",
+        detail: "ที่นอน 3-5 ฟุต, ตู้เย็นเล็ก, กล่อง 5-15 ใบ",
         price: "เริ่มต้น 1,500 บาท",
       },
       {
-        type: "ย้ายคอนโด / ห้องขนาดกลาง",
-        detail: "ที่นอน 6 ฟุต, ทีวี, ตู้เย็น, โซฟา, โต๊ะ",
-        price: "เริ่มต้น 2,500 บาท",
+        type: "ย้ายคอนโด / ห้องชุด (+คนช่วยยก 1–2 คน)",
+        detail: "ที่นอน 6 ฟุต, ตู้เย็น 2 ประตู, เครื่องซักผ้า, โซฟา",
+        price: "เริ่มต้น 1,800–2,200 บาท",
       },
       {
         type: "ย้ายบ้าน / ออฟฟิศ (ข้ามจังหวัด)",
-        detail: "เฟอร์นิเจอร์ครบชุด, เครื่องใช้ไฟฟ้า, เอกสาร",
-        price: "เริ่มต้นตามระยะทาง",
+        detail: "เฟอร์นิเจอร์ครบชุด, เครื่องใช้ไฟฟ้า (ระยะทางเกิน ~15–18 บ./กม.)",
+        price: "ประเมินตามระยะทางจริง",
       },
     ],
   },
@@ -130,32 +204,32 @@ const serviceConfig: Record<
     faqs: [
       {
         q: "ค่าขนส่งมอเตอร์ไซค์คิดราคาอย่างไร?",
-        a: "คิดราคาตามระยะทางจริงและขนาดรุ่นรถ โดยเริ่มต้นที่ 1,500 บาทสำหรับงานระยะสั้น ประเมินราคาสุทธิล่วงหน้าฟรี",
+        a: "คิดตามระยะทางจริงและขนาด cc (ขนตัวรถในตู้ทึบ ไม่ใช่ไรเดอร์ส่งพัสดุ): 100–125cc ใกล้ ≤100 กม. เริ่ม 1,000 / ข้ามภาคเริ่ม 2,500 บาท, 150–300cc เริ่ม 1,500 / 3,000 บาท, บิ๊กไบค์ 400cc+ เริ่ม 2,000 / 4,500 บาท",
       },
       {
         q: "ต้องเตรียมรถอย่างไรก่อนส่ง?",
-        a: "ตรวจสอบว่าน้ำมันในถังไม่มากเกินไป (แนะนำไม่เกิน 1/4 ถัง) ถอดกระจกข้างหากเป็นแบบถอดได้ และปลดล็อกคอรถเพื่อให้เข็นขึ้นทางลาดได้สะดวก",
+        a: "ตรวจสอบว่าน้ำมันในถังไม่มากเกินไป (แนะนำไม่เกิน 1/4 ถัง) เตรียมกุญแจและสำเนาเล่มทะเบียนรถ และปลดล็อกคอรถเพื่อให้เข็นขึ้นทางลาดได้สะดวก",
       },
       {
         q: "ใช้เวลานานแค่ไหนในการจัดส่ง?",
-        a: "ระยะทางใกล้ในวันเดียวกัน สำหรับงานข้ามภาคเฉลี่ย 1-2 วัน ทีมงานเดินทางตรงไม่แชร์สัมภาระกับผู้อื่น",
+        a: "ระยะทางใกล้จบในวันเดียวกัน งานข้ามภาคเฉลี่ย 1–2 วัน ทีมงานแจ้งเวลารับ–ส่งและราคาสุทธิชัดเจนก่อนเริ่มงาน",
       },
     ],
     pricing: [
       {
-        type: "มอเตอร์ไซค์ทั่วไป / สกู๊ตเตอร์",
-        detail: "Scoopy, Wave, Fazzio, Lead",
-        price: "เริ่มต้น 1,500 บาท",
+        type: "มอเตอร์ไซค์ทั่วไป 100–125cc",
+        detail: "Wave, Scoopy, Fazzio (ใกล้ ≤100 กม. / ข้ามภาค)",
+        price: "เริ่ม 1,000 / 2,500 บาท",
       },
       {
-        type: "บิ๊กสกู๊ตเตอร์ / บิ๊กไบค์ขนาดกลาง",
-        detail: "PCX, Forza, XMAX, 300-500cc",
-        price: "เริ่มต้น 2,200 บาท",
+        type: "มอเตอร์ไซค์ขนาดกลาง 150–300cc",
+        detail: "PCX, NMAX, Forza, XMAX (ใกล้ / ข้ามภาค)",
+        price: "เริ่ม 1,500 / 3,000 บาท",
       },
       {
-        type: "บิ๊กไบค์ขนาดใหญ่ / ซูเปอร์ไบค์ ข้ามภาค",
-        detail: "650cc - 1000cc+ ทั่วไทย",
-        price: "เริ่มต้นตามระยะทาง",
+        type: "บิ๊กไบค์ 400cc+ ทุกสาย",
+        detail: "400cc – 1000cc+ ล็อกล้อ Wheel Chock (ใกล้ / ข้ามภาค)",
+        price: "เริ่ม 2,000 / 4,500 บาท",
       },
     ],
   },
@@ -198,24 +272,24 @@ const serviceConfig: Record<
       },
       {
         q: "คิดราคาอย่างไร มีค่าใช้จ่ายซ่อนเร้นไหม?",
-        a: "คิดราคาตามระยะทางจริงและจุดรับส่ง ไม่มีค่าใช้จ่ายแอบแฝง แจ้งราคาสุทธิตามข้อตกลงก่อนเริ่มงาน",
+        a: "คิดราคาตามระยะทางจริงและจุดรับส่ง แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน ตามขอบเขตที่ตกลง",
       },
     ],
     pricing: [
       {
-        type: "สินค้าขนาดเล็ก-กลาง (ในพื้นที่)",
-        detail: "กล่อง/พัสดุ, วัสดุอุปกรณ์, ชิ้นงานอุตสาหกรรม",
-        price: "เริ่มต้น 1,200 บาท",
+        type: "เหมารถส่งสินค้า ระยะใกล้ (1 จุดรับ–ส่ง)",
+        detail: "กล่อง/พาเลท ความจุ 7.62 ลบ.ม. น้ำหนักปลอดภัย 1,000–1,200 กก.",
+        price: "เริ่มต้น 1,000 บาท",
       },
       {
-        type: "สินค้าโรงงาน / เหมาคันข้ามจังหวัด",
-        detail: "พาเลทสินค้า, อุปกรณ์การผลิต, ขนส่งเต็มคัน",
-        price: "เริ่มต้น 2,500 บาท",
+        type: "เหมาคันข้ามจังหวัด (ระยะไกล 300+ กม.)",
+        detail: "วิ่งตรงถึงโรงงาน/คลังปลายทาง ไม่ปะปนสินค้าอื่น",
+        price: "เฉลี่ย ~16 บาท/กม.",
       },
       {
-        type: "เหมาคันระยะไกลข้ามภาค",
-        detail: "ขนส่งตรง Door-to-Door ทั่วประเทศ",
-        price: "เริ่มต้นตามระยะทาง",
+        type: "วิ่งกระจายหลายจุด (Multiple Drops)",
+        detail: "เพิ่มจุดแวะรับ–ส่งในเส้นทางเดียวกัน (+200–300 บ./จุด)",
+        price: "ประเมินตามเส้นทางจริง",
       },
     ],
   },
@@ -258,13 +332,11 @@ export async function generateMetadata({
   const provinceName = loc.name;
   const serviceLabel = service.label;
 
-  return {
+  return buildPageMetadata({
     title: `${serviceLabel} ${provinceName} | WMS TRANSPORT`,
     description: `บริการ${serviceLabel}ในพื้นที่${provinceName} และทั่วไทย โดย WMS Transport — รถกระบะตู้ทึบมาตรฐาน พร้อมคนยกของ ดูแลความปลอดภัย ติดต่อได้ 24 ชม.`,
-    alternates: {
-      canonical: `/service/${province}/${serviceId}`,
-    },
-  };
+    canonicalPath: `/service/${province}/${serviceId}`,
+  });
 }
 
 // ─────────────────────────────────────────────
@@ -291,14 +363,38 @@ export default async function ServiceDetailPage({
     .map((s) => ({ id: s, ...serviceConfig[s] }));
 
   const geoData = geoMatrix[province];
+  const opsProfile = PROVINCE_OPS_PROFILE[province] || {
+    distanceFromHq: "คำนวณตามระยะทางจริงจากพิกัดต้นทาง–ปลายทาง",
+    primaryHighway: geoData?.corridors?.join(" · ") || "ทางหลวงสายหลักทั่วประเทศ",
+    dispatchWindow: "แนะนำจองล่วงหน้า 1–2 วันเพื่อล็อกคิวรถ",
+    transitEstimate: "ตามระยะทางจริง (แจ้งเวลานัดรับ–ส่งชัดเจนก่อนออกรถ)",
+    accessTip: "รถกระบะตู้ทึบสูงภายนอก ~2.75–2.85 ม. ต้องการทางเข้าสูง ≥3.00 ม. น้ำหนักปลอดภัย 1,000–1,200 กก.",
+  };
+
+  const localDistrictPreview = geoData?.districts?.slice(0, 6).join(", ") || provinceName;
+  const localLandmarkPreview = geoData?.landmarks?.slice(0, 4).join(", ") || provinceShort;
+
+  // Distinct per-(province, serviceId) FAQs merged with core service FAQs so each page answers real local questions
+  const combinedFaqs = [
+    {
+      q: `${service.label}ในพื้นที่${provinceName} ใช้เส้นทางไหนและใช้เวลาเดินทางเท่าไร?`,
+      a: `WMS TRANSPORT ให้บริการ${service.label}ครอบคลุมพื้นที่ ${localDistrictPreview} โดยใช้เส้นทางหลัก ${opsProfile.primaryHighway} (${opsProfile.distanceFromHq}) ระยะเวลาดำเนินงานโดยประมาณ ${opsProfile.transitEstimate} (${opsProfile.dispatchWindow})`,
+    },
+    {
+      q: `การเตรียมหน้างาน${service.label}ใน${provinceShort} มีข้อควรระวังอะไรบ้าง?`,
+      a: `${opsProfile.accessTip} ภายในตู้บรรทุกขนาด 2.20 × 1.65 × 2.10 ม. (7.62 ลบ.ม.) รับน้ำหนักปลอดภัย 1,000–1,200 กก. แจ้งพิกัดใกล้ ${localLandmarkPreview} พร้อมรูปสิ่งของทาง LINE เพื่อยืนยันราคาสุทธิก่อนเริ่มงาน`,
+    },
+    ...service.faqs,
+  ];
 
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${siteConfig.productionUrl}/service/${province}/${serviceId}#service`,
     name: `${service.label} ${provinceName}`,
-    description: service.description,
+    description: `${service.description} ครอบคลุมพื้นที่ ${localDistrictPreview} (${opsProfile.primaryHighway})`,
     provider: {
-      "@id": "https://wms-transport.com/#moving-company",
+      "@id": entityGraph.movingCompany,
     },
     areaServed: [
       {
@@ -323,7 +419,7 @@ export default async function ServiceDetailPage({
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: service.faqs.map((f) => ({
+    mainEntity: combinedFaqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -331,9 +427,9 @@ export default async function ServiceDetailPage({
   };
 
   const routeRates = service.pricing.map((p) => ({
-    route: `${service.label}: ${p.type}`,
+    route: `${service.label} (${provinceShort}): ${p.type}`,
     distanceOrScope: p.detail,
-    transitTime: "ตามระยะทางจริง",
+    transitTime: opsProfile.transitEstimate,
     price: p.price,
   }));
 
@@ -348,11 +444,11 @@ export default async function ServiceDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(serviceSchema)) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(faqSchema)) }}
       />
 
       <ServiceAreaLayout
@@ -366,13 +462,13 @@ export default async function ServiceDetailPage({
               href: `/service/${province}/${serviceId}`,
             },
           ],
-          h1: `${service.headline} ${service.subheadline}`,
+          h1: `${service.headline} ${provinceName} (${service.subheadline})`,
           thaiName: `${service.label} ${provinceName}`,
-          description: `${service.description} ให้บริการครอบคลุมพื้นที่ ${provinceName} และเส้นทางเชื่อมต่อทั่วประเทศ`,
+          description: `${service.description} ครอบคลุม ${localDistrictPreview} ผ่านแนวเส้นทาง ${opsProfile.primaryHighway}`,
           isHeadquarters: province === "samutsakhon",
           isRegionalHub: province === "bangkok" || province === "bkk-thonburi",
           startingPrice: service.pricing[0]?.price || "เริ่มต้น 1,500 บาท",
-          deliveryEstimate: "เข้าถึงหน้างานภายใน 30-60 นาที",
+          deliveryEstimate: opsProfile.dispatchWindow,
           imageSrc: geoData?.images?.[0]?.url || "/images/WM10.webp",
         }}
         sidebarProps={{
@@ -386,7 +482,7 @@ export default async function ServiceDetailPage({
               ? "regional_hub"
               : "service_area",
           startingPrice: service.pricing[0]?.price || "เริ่มต้น 1,500 บาท",
-          deliveryEstimate: "เข้าถึงหน้างานภายใน 30-60 นาที",
+          deliveryEstimate: opsProfile.dispatchWindow,
           parentArea: {
             name: `${provinceName} (ดูบริการทั้งหมด)`,
             href: `/service/${province}`,
@@ -440,6 +536,51 @@ export default async function ServiceDetailPage({
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ── 1.5 PROVINCE-SPECIFIC ROUTE & FIELD OPERATIONS BRIEF (Anti-Duplicate Utility) ── */}
+        <section className="mb-10 bg-blue-50/50 border border-blue-200/80 rounded-2xl p-5 sm:p-6">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-3">
+            ข้อมูลหน้างานเฉพาะเส้นทาง{provinceName} — {service.label}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+            <div className="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div className="font-bold text-slate-900 mb-1">ระยะทางจากฐานปฏิบัติการ &amp; เส้นทางหลัก</div>
+              <p className="text-slate-600 leading-relaxed">{opsProfile.distanceFromHq}</p>
+              <p className="text-blue-700 font-semibold mt-1">{opsProfile.primaryHighway}</p>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div className="font-bold text-slate-900 mb-1">กรอบเวลานัดหมาย &amp; ระยะเวลาดำเนินงาน</div>
+              <p className="text-slate-600 leading-relaxed">{opsProfile.dispatchWindow}</p>
+              <p className="text-emerald-700 font-semibold mt-1">{opsProfile.transitEstimate}</p>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div className="font-bold text-slate-900 mb-1">พื้นที่/จุดหมายที่วิ่งประจำใน{provinceShort}</div>
+              <p className="text-slate-600 leading-relaxed">{localDistrictPreview}</p>
+              <p className="text-slate-500 mt-1">จุดสังเกต: {localLandmarkPreview}</p>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div className="font-bold text-slate-900 mb-1">ข้อควรเตรียมหน้างานเฉพาะพื้นที่</div>
+              <p className="text-slate-600 leading-relaxed">{opsProfile.accessTip}</p>
+            </div>
+          </div>
+          <div className="mt-4 pt-3 border-t border-blue-200/70 flex flex-wrap gap-3 text-xs sm:text-sm">
+            <Link href={`/service/${province}`} className="font-bold text-blue-700 hover:underline">
+              ← ดูบริการทั้งหมดใน{provinceName}
+            </Link>
+            <Link
+              href={
+                serviceId === "moving"
+                  ? "/pricing/moving"
+                  : serviceId === "motorcycle"
+                    ? "/pricing/motorcycle-transport"
+                    : "/pricing/freight"
+              }
+              className="font-bold text-emerald-700 hover:underline"
+            >
+              ดูตารางราคาหลัก {service.label} WMS TRANSPORT →
+            </Link>
           </div>
         </section>
 
@@ -497,8 +638,23 @@ export default async function ServiceDetailPage({
         {/* ── 5. FAQS ── */}
         <ServiceAreaFAQ
           thaiName={`${service.label} ${provinceName}`}
-          faqs={service.faqs}
+          faqs={combinedFaqs}
         />
+
+        {/* ── 5.5 UPWARD PILLAR LINKS ── */}
+        <div className="mb-10">
+          <PillarUpwardLinks
+            seedIndex={province.length + serviceId.length}
+            context={
+              serviceId === "motorcycle"
+                ? "motorcycle"
+                : serviceId === "freight"
+                  ? "industrial"
+                  : "residential"
+            }
+            heading={`ตารางราคามาตรฐานและบริการหลักสำหรับลูกค้า${provinceShort}`}
+          />
+        </div>
 
         {/* ── 6. OTHER SERVICES IN THIS PROVINCE ── */}
         <section className="mb-10">

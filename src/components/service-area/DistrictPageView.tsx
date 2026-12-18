@@ -650,7 +650,7 @@ export default function DistrictPageView({
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>แจ้งราคาสุทธิตั้งแต่ก่อนยืนยันบริการ ไม่มีค่าใช้จ่ายแอบแฝง</span>
+                <span>แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน ตามขอบเขตที่ตกลง</span>
               </li>
             </ul>
           </div>

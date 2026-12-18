@@ -27,6 +27,12 @@ function loadTs(relPath) {
     if (p === './schema' || p === '@/lib/seo/schema') {
       return loadTs('src/lib/seo/schema.ts');
     }
+    if (p === './entityGraph' || p === '@/lib/seo/entityGraph') {
+      return loadTs('src/lib/seo/entityGraph.ts');
+    }
+    if (p === '@/data/pricingPolicy' || p === './pricingPolicy') {
+      return loadTs('src/data/pricingPolicy.ts');
+    }
     if (p === './breadcrumbs' || p === '@/lib/seo/breadcrumbs') {
       return loadTs('src/lib/seo/breadcrumbs.ts');
     }
@@ -216,11 +222,27 @@ const prohibitedPatterns = [
     name: "itemScope microdata",
     allowedIn: []
   },
-  // Fake provincial LocalBusiness entities
+  // Fake provincial LocalBusiness entities & duplicate MovingCompany entities
   {
     pattern: /"@type"\s*:\s*"LocalBusiness"/i,
     name: "Embedded LocalBusiness branch schema (must reference canonical #moving-company)",
     allowedIn: ['src/lib/seo/schema.ts'] // Canonical entity definition only
+  },
+  {
+    pattern: /"@type"\s*:\s*"MovingCompany"/i,
+    name: "Duplicate MovingCompany entity outside canonical EntityGraphSchema",
+    allowedIn: ['src/lib/seo/schema.ts', 'src/components/EntityGraphSchema.tsx']
+  },
+  {
+    pattern: /\/logoWMS\.png/i,
+    name: "Broken logo path /logoWMS.png (must use /images/logoWMS.webp via entityGraph.logo)",
+    allowedIn: []
+  },
+  // Absolute unqualified pricing claims
+  {
+    pattern: /ไม่มีค่าใช้จ่ายแอบแฝง|ไม่บวกเพิ่มหน้างาน|ไม่มีบวกเพิ่มหน้างาน/,
+    name: "Absolute unqualified pricing claim (use qualified transparent-scope quote wording)",
+    allowedIn: ['src/app/(marketing)/pricing/motorcycle-2026/page.tsx'] // Redirected 308 legacy route
   },
   // Synthetic data
   {
@@ -327,7 +349,41 @@ srcFiles.forEach(file => {
       violationsCount++;
     }
   });
+
+  // Guard: Every JSON-LD script must use escapeJsonLd()
+  if (/application\/ld\+json/.test(content)) {
+    const rawJsonLdMatches = content.match(/__html\s*:\s*JSON\.stringify\(/g);
+    if (rawJsonLdMatches && rawJsonLdMatches.length > 0) {
+      errors.push(`[XSS/JSON-LD GUARD] Found ${rawJsonLdMatches.length} unescaped JSON.stringify() in application/ld+json script in ${relPath}. Wrap with escapeJsonLd().`);
+      violationsCount++;
+    }
+  }
 });
+
+// Guard: Root layout.tsx must NOT set top-level openGraph.url (prevents OG URL leak onto child routes)
+const rootLayoutPath = path.join(ROOT, 'src/app/layout.tsx');
+if (fs.existsSync(rootLayoutPath)) {
+  const layoutContent = fs.readFileSync(rootLayoutPath, 'utf8');
+  const ogBlock = layoutContent.match(/openGraph\s*:\s*\{[\s\S]*?\n  \},/);
+  if (ogBlock) {
+    // Strip nested images: [...] array before checking for top-level openGraph.url
+    const ogTopLevel = ogBlock[0].replace(/images\s*:\s*\[[\s\S]*?\],?/g, '');
+    if (/\burl\s*:/.test(ogTopLevel)) {
+      errors.push(`[OG URL LEAK] src/app/layout.tsx must not define openGraph.url (causes child routes to inherit homepage og:url).`);
+      violationsCount++;
+    }
+  }
+}
+
+// Guard: robots.ts must disallow /seo-monitor
+const robotsPath = path.join(ROOT, 'src/app/robots.ts');
+if (fs.existsSync(robotsPath)) {
+  const robotsContent = fs.readFileSync(robotsPath, 'utf8');
+  if (!robotsContent.includes('/seo-monitor')) {
+    errors.push(`[ROBOTS GUARD] src/app/robots.ts must disallow /seo-monitor alongside /api/, /dashboard/, /preview/.`);
+    violationsCount++;
+  }
+}
 
 if (violationsCount === 0) {
   console.log('   ✅ All src/ files are 100% clean of schema abuse, fake branches, synthetic data, and unsupported claims.');
@@ -397,7 +453,10 @@ srcFiles.forEach(file => {
   if (
     relPath === 'src/components/ThonburiHubView.tsx' ||
     relPath === 'src/app/(marketing)/service/[province]/page.tsx' ||
-    relPath === 'src/app/(marketing)/areas/[province]/[district]/page.tsx'
+    relPath === 'src/app/(marketing)/areas/[...slug]/page.tsx' ||
+    relPath === 'src/components/service-area/DistrictPageView.tsx' ||
+    relPath === 'src/components/service-area/ZoneHubView.tsx' ||
+    relPath === 'src/components/service-area/LocalPointView.tsx'
   ) {
     const content = fs.readFileSync(file, 'utf8');
     unverifiedClaimPatterns.forEach(({ pattern, name }) => {

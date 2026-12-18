@@ -166,7 +166,11 @@ const baselineRows = verifiedCanonicals.map((url) => {
   else if (url.split("/").length === 3 && url.startsWith("/areas/")) { type = "Zone Hub"; role = "District/Zone Directory"; }
   else if (url.startsWith("/areas/bkk-thonburi/") || url.startsWith("/areas/samutsakhon/")) { type = "District Landing"; role = "District Focus Page"; }
   
-  return `"${url}","https://wmstransportmoving.com${url}","${type}","index, follow","${role}"`;
+  const canonicalUrl = url.startsWith("http")
+    ? url
+    : `https://wms-transport.com${url.startsWith("/") ? url : `/${url}`}`;
+  const urlPath = canonicalUrl.replace(/^https:\/\/wms-transport\.com/, "") || "/";
+  return `"${urlPath}","${canonicalUrl}","${type}","index, follow","${role}"`;
 });
 
 const baselineCsvContent = '\uFEFF' + [baselineHeader, ...baselineRows].join('\n');

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Phone, Menu, X, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/seo/site-config";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const priorityLocations = [
   {
@@ -54,6 +55,7 @@ export default function Navbar() {
   const [isAreaDropdownOpen, setIsAreaDropdownOpen] = useState(false);
   const [isMobileAreaOpen, setIsMobileAreaOpen] = useState(false);
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -68,28 +70,32 @@ export default function Navbar() {
   const navItemsRef = useRef<Map<string, HTMLElement>>(new Map());
   const navRef = useRef<HTMLElement>(null);
 
-  // Dynamic Header-Offset Measurement for Shared Layout Clearance
+  // Dynamic Header-Offset Measurement for Shared Layout Clearance (rAF-batched to avoid forced reflow)
   useEffect(() => {
+    let rafId = 0;
     const updateHeaderOffset = () => {
-      if (!navRef.current) return;
-      const isDesktop = window.innerWidth >= 1024;
-      const clearance = isDesktop ? 20 : 16;
-      const topOffset = isDesktop ? (isScrolled ? 8 : 16) : 12;
-      const baseHeight = isDesktop ? 68 : 56;
-      const rect = navRef.current.getBoundingClientRect();
-      const measuredBottom = !isMobileMenuOpen && rect.bottom > 0 ? rect.bottom : topOffset + baseHeight;
-      const totalOffset = Math.ceil(measuredBottom + clearance);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!navRef.current) return;
+        const isDesktop = window.innerWidth >= 1024;
+        const clearance = isDesktop ? 20 : 16;
+        const topOffset = isDesktop ? (isScrolled ? 8 : 16) : 12;
+        const baseHeight = isDesktop ? 68 : 56;
+        const rect = navRef.current.getBoundingClientRect();
+        const measuredBottom = !isMobileMenuOpen && rect.bottom > 0 ? rect.bottom : topOffset + baseHeight;
+        const totalOffset = Math.ceil(measuredBottom + clearance);
 
-      document.documentElement.style.setProperty("--site-header-offset", `${totalOffset}px`);
-      document.documentElement.style.setProperty("--site-header-height", `${Math.ceil(rect.height)}px`);
+        document.documentElement.style.setProperty("--site-header-offset", `${totalOffset}px`);
+        document.documentElement.style.setProperty("--site-header-height", `${Math.ceil(rect.height)}px`);
+      });
     };
 
-    updateHeaderOffset();
     const ro = new ResizeObserver(updateHeaderOffset);
     if (navRef.current) ro.observe(navRef.current);
-    window.addEventListener("resize", updateHeaderOffset);
+    window.addEventListener("resize", updateHeaderOffset, { passive: true });
 
     return () => {
+      cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener("resize", updateHeaderOffset);
     };
@@ -192,9 +198,10 @@ export default function Navbar() {
 
   const isLocationActive = pathname.startsWith("/service/") || pathname.startsWith("/areas");
 
-  // Dynamic Indicator Effect
+  // Dynamic Indicator Effect (desktop xl+ only to avoid mobile layout reads)
   useEffect(() => {
     const updateIndicator = () => {
+      if (window.innerWidth < 1280) return;
       let activeElement: HTMLElement | null = null;
 
       for (const link of navLinks) {
@@ -298,17 +305,8 @@ export default function Navbar() {
         />
         {/* Brand Logo Lockup */}
         <div className="shrink-0 flex items-center">
-          <Link href="/" className="relative group flex items-center gap-3" onClick={closeMobileMenu}>
-            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-navy flex items-center justify-center border border-slate-200/80 shadow-xs shrink-0 transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src="/images/logoWMS.webp"
-                alt="WMS Transport Logo"
-                width={56}
-                height={56}
-                className="w-full h-full object-cover"
-                priority
-              />
-            </div>
+          <Link href="/" className="relative group flex items-center gap-2.5" onClick={closeMobileMenu}>
+            <BrandLogo sheen={isHomePage} priority alt="WMS TRANSPORT โลโก้รถกระบะตู้ทึบรับจ้าง" />
             <div className="hidden sm:flex flex-col justify-center">
               <span className="text-navy font-black text-lg leading-none tracking-wide whitespace-nowrap">WMS</span>
               <span className="text-blue-600 font-bold text-[10px] tracking-widest uppercase whitespace-nowrap">Transport</span>

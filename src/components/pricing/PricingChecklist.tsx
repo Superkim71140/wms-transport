@@ -16,7 +16,7 @@ export interface PricingChecklistProps {
 
 export default function PricingChecklist({
   title = "ขั้นตอนเตรียมข้อมูลเพื่อขอใบเสนอราคา",
-  subtitle = "เตรียมข้อมูล 4 ข้อนี้ เพื่อให้เจ้าหน้าที่คำนวณราคาได้แม่นยำ รวดเร็ว และไม่มีบวกเพิ่มหน้างาน",
+  subtitle = "เตรียมข้อมูล 4 ข้อนี้ เพื่อให้เจ้าหน้าที่คำนวณราคาได้แม่นยำ รวดเร็ว แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน ตามขอบเขตที่ตกลง",
   steps,
 }: PricingChecklistProps) {
   return (

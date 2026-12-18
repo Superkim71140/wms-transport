@@ -79,7 +79,7 @@ export default function ServiceAreaAccordions({
 
   const resolvedPriceNote =
     priceNote ||
-    `ประเมินราคาตามระยะทางจริง ปริมาณสิ่งของ และความต้องการพนักงานช่วยยกของ โดย WMS TRANSPORT ยึดหลักความโปร่งใส แจ้งราคาสุทธิตรงไปตรงมาก่อนเริ่มงาน ไม่มีบวกเพิ่มหน้างาน`;
+    `ประเมินราคาตามระยะทางจริง ปริมาณสิ่งของ และความต้องการพนักงานช่วยยกของ โดย WMS TRANSPORT ยึดหลักความโปร่งใส แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน ตามขอบเขตที่ตกลง`;
 
   return (
     <div className={`mb-8 space-y-4 ${className}`} id="area-local-details">

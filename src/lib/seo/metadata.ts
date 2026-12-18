@@ -10,6 +10,7 @@ export interface PageMetadataOptions {
   canonicalPath: string;
   ogImage?: string;
   ogImageAlt?: string;
+  ogType?: "website" | "article";
   noIndex?: boolean;
 }
 
@@ -29,6 +30,7 @@ export function buildPageMetadata(options: PageMetadataOptions): Metadata {
     canonicalPath,
     ogImage = siteConfig.defaultOgImage,
     ogImageAlt = title,
+    ogType = "website",
     noIndex = false,
   } = options;
 
@@ -66,7 +68,7 @@ export function buildPageMetadata(options: PageMetadataOptions): Metadata {
       },
     },
     openGraph: {
-      type: "website",
+      type: ogType,
       locale: siteConfig.locale,
       url: absoluteCanonicalUrl,
       title,

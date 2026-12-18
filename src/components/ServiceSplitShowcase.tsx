@@ -32,8 +32,8 @@ export default function ServiceSplitShowcase() {
           fill
           sizes="100vw"
           className="object-cover object-[center_60%] sm:object-[center_50%] lg:object-center opacity-30 sm:opacity-35 lg:opacity-40"
-          quality={90}
-          priority={false}
+          quality={50}
+          loading="lazy"
         />
       </div>
 
@@ -50,8 +50,8 @@ export default function ServiceSplitShowcase() {
                 fill
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 420px, 510px"
                 className="object-contain object-bottom"
-                quality={90}
-                priority={false}
+                quality={78}
+                loading="lazy"
               />
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function ServiceSplitShowcase() {
               </ul>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+              <div data-cta-location="service_showcase" className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
                 <a
                   href={siteConfig.lineUrl}
                   target="_blank"

@@ -1,37 +1,16 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/seo/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { escapeJsonLd } from "@/lib/seo/schema";
+import { entityGraph } from "@/lib/seo/entityGraph";
 import { getPublishedLocalPoints } from "@/data/areaZonesData";
 import AreasDirectoryView from "@/components/service-area/AreasDirectoryView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "พื้นที่บริการรถรับจ้าง WMS Transport | สมุทรสาคร กรุงเทพฯ และทั่วประเทศ",
   description: "ตรวจสอบพื้นที่บริการรถรับจ้าง WMS Transport สำหรับย้ายบ้าน ขนส่งมอเตอร์ไซค์ และขนส่งสินค้า จากสมุทรสาคร กรุงเทพฯ และปริมณฑล ไปยังปลายทางทั่วประเทศ",
-  alternates: {
-    canonical: "/areas",
-  },
-  openGraph: {
-    title: "พื้นที่บริการรถรับจ้าง WMS Transport | สมุทรสาคร กรุงเทพฯ และทั่วประเทศ",
-    description: "ตรวจสอบพื้นที่บริการรถรับจ้าง WMS Transport สำหรับย้ายบ้าน ขนส่งมอเตอร์ไซค์ และขนส่งสินค้า จากสมุทรสาคร กรุงเทพฯ และปริมณฑล ไปยังปลายทางทั่วประเทศ",
-    url: `${siteConfig.baseUrl}/areas`,
-    type: "website",
-    siteName: siteConfig.businessName,
-    locale: siteConfig.locale,
-    images: [
-      {
-        url: `${siteConfig.baseUrl}${siteConfig.defaultOgImage}`,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.businessName,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "พื้นที่บริการรถรับจ้าง WMS Transport | สมุทรสาคร กรุงเทพฯ และทั่วประเทศ",
-    description: "ตรวจสอบพื้นที่บริการรถรับจ้าง WMS Transport สำหรับย้ายบ้าน ขนส่งมอเตอร์ไซค์ และขนส่งสินค้า จากสมุทรสาคร กรุงเทพฯ และปริมณฑล ไปยังปลายทางทั่วประเทศ",
-    images: [`${siteConfig.baseUrl}${siteConfig.defaultOgImage}`],
-  },
-};
+  canonicalPath: "/areas",
+});
 
 export default function AreasPage() {
   const breadcrumbSchema = {
@@ -53,50 +32,18 @@ export default function AreasPage() {
     ],
   };
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "MovingCompany",
-    "@id": `${siteConfig.baseUrl}/#moving-company`,
-    name: siteConfig.businessFullName,
-    url: `${siteConfig.baseUrl}/areas`,
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    openingHours: siteConfig.openingHours,
-    hasMap: siteConfig.googleMapsUrl,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.streetAddress,
-      addressLocality: siteConfig.address.addressLocality,
-      addressRegion: siteConfig.address.addressRegion,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: siteConfig.address.addressCountry,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: siteConfig.geo.latitude,
-      longitude: siteConfig.geo.longitude,
-    },
-    areaServed: siteConfig.serviceAreas.map((area) => ({
-      "@type": "AdministrativeArea",
-      name: area,
-    })),
-  };
-
   const collectionPageSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": `${siteConfig.baseUrl}/areas#webpage`,
-    url: `${siteConfig.baseUrl}/areas`,
+    "@id": entityGraph.webpage("/areas"),
+    url: `${siteConfig.productionUrl}/areas`,
     name: "พื้นที่บริการรถรับจ้าง WMS Transport",
     description: "สารบัญพื้นที่บริการรถรับจ้าง 7 โซนยุทธศาสตร์ และจังหวัดครอบคลุมทั่วประเทศ",
     isPartOf: {
-      "@type": "WebSite",
-      "@id": `${siteConfig.baseUrl}/#website`,
-      name: siteConfig.businessName,
-      url: siteConfig.baseUrl,
+      "@id": entityGraph.website,
     },
     about: {
-      "@id": `${siteConfig.baseUrl}/#moving-company`,
+      "@id": entityGraph.movingCompany,
     },
     mainEntity: {
       "@type": "ItemList",
@@ -163,15 +110,11 @@ export default function AreasPage() {
       {/* Schema Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(breadcrumbSchema)) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(collectionPageSchema)) }}
       />
 
       <main className="flex-1">

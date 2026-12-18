@@ -25,6 +25,7 @@ import { escapeJsonLd } from "@/lib/seo/schema";
 import TwoToneHeading from "./TwoToneHeading";
 import ServiceAreaQuoteBanner from "./ServiceAreaQuoteBanner";
 import QuotationPlanner from "./QuotationPlanner";
+import { PillarUpwardLinks } from "./ServiceAreaRelatedServices";
 import type { ZoneHubItem, LocalPointItem } from "@/data/areaZonesData";
 import { getCrossAreaCorridorsForPage } from "@/data/approvedRouteCorridors";
 
@@ -71,9 +72,10 @@ const POINT_HERO_IMAGES: Record<string, { src: string; alt: string; caption: str
 interface LocalPointViewProps {
   point: LocalPointItem;
   zone: ZoneHubItem;
+  siblingPoints?: LocalPointItem[];
 }
 
-export default function LocalPointView({ point, zone }: LocalPointViewProps) {
+export default function LocalPointView({ point, zone, siblingPoints = [] }: LocalPointViewProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const pointHeroImage = POINT_HERO_IMAGES[zone.slug] || {
@@ -661,6 +663,43 @@ export default function LocalPointView({ point, zone }: LocalPointViewProps) {
               </div>
             </section>
           )}
+
+          {/* ── J.4 Same-Zone Sibling Mesh (reduces crawl depth for local points) ── */}
+          {siblingPoints.length > 0 && (
+            <section className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/90 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                  พื้นที่ใกล้เคียงในโซน{zone.thaiName}
+                </h2>
+                <Link
+                  href={`/areas/${zone.slug}`}
+                  className="text-xs sm:text-sm font-bold text-blue-600 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>ดูครบทุกจุดในโซน{zone.thaiName}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {siblingPoints.map((sib) => (
+                  <Link
+                    key={sib.pointId}
+                    href={sib.preferredUrl}
+                    className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-blue-400 transition-all flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-700 no-underline"
+                  >
+                    <span className="truncate">รถรับจ้าง{sib.thaiName}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 text-blue-500" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* ── J.5 Reverse Hub-and-Spoke Upward Pillar Links ── */}
+          <PillarUpwardLinks
+            seedIndex={point.pointId}
+            zoneSlug={zone.slug}
+            heading={`บริการหลักและตารางราคาสำหรับลูกค้าพื้นที่${point.thaiName}`}
+          />
 
           {/* ── K. Section 6: Useful Local FAQs (Reference 2 Styling - Positioned at Very Bottom) ── */}
           {point.localFaqs && point.localFaqs.length > 0 && (

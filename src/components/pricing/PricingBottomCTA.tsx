@@ -31,7 +31,7 @@ export default function PricingBottomCTA({
           {description}
         </p>
 
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-3.5">
+        <div data-cta-location="pricing_bottom_cta" className="flex flex-col sm:flex-row justify-center items-center gap-3.5">
           <a
             href={siteConfig.lineUrl}
             target="_blank"

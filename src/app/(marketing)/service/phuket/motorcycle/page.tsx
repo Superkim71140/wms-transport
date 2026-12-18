@@ -4,14 +4,13 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import TableOfContents from "@/components/TableOfContents";
 import RelatedServices from "@/components/RelatedServices";
 import InContentCTA from "@/components/InContentCTA";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "ขนส่งมอเตอร์ไซค์ ภูเก็ต ทั่วไทย ตู้ทึบปลอดภัย | WMS TRANSPORT",
   description: "บริการส่งรถมอเตอร์ไซค์ บิ๊กไบค์ จากกรุงเทพฯ และทั่วประเทศ ส่งตรงถึงภูเก็ต ด้วยรถกระบะตู้ทึบมาตรฐานความปลอดภัยสูง บริการพร้อมคนช่วยยกของ ประเมินราคาฟรี 24 ชม.",
-  alternates: {
-    canonical: "/service/phuket/motorcycle",
-  },
-};
+  canonicalPath: "/service/phuket/motorcycle",
+});
 
 export default function PhuketMotorcyclePage() {
   const faqs = [

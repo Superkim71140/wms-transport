@@ -45,60 +45,75 @@ const FAQ = dynamic(() => import('@/components/FAQ'), {
 });
 
 import { Metadata } from "next";
+import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSpeakableWebPageSchema, escapeJsonLd } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/seo/site-config";
 import HomeArticleSection from "@/components/home/HomeArticleSection";
 
 // ISR: Revalidate every hour
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "รถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ส่งมอเตอร์ไซค์ | WMS TRANSPORT",
-  description: "WMS TRANSPORT บริการรถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ย้ายคอนโด และขนส่งมอเตอร์ไซค์ จากสมุทรสาคร กรุงเทพฯ และทั่วไทย โทร 061-240-2436",
+  title: "รถรับจ้าง รถกระบะตู้ทึบรับจ้าง ขนของใกล้ฉัน | WMS TRANSPORT",
+  description: "WMS TRANSPORT บริการรถรับจ้าง รถกระบะตู้ทึบรับจ้าง ขนของใกล้ฉัน ย้ายบ้าน คอนโด หอพัก พร้อมคนยก ส่งมอเตอร์ไซค์ และเหมาส่งสินค้า สมุทรสาคร ฝั่งธนฯ กรุงเทพฯ ทั่วไทย โทร 061-240-2436",
   canonicalPath: "/",
 });
 
 export default function Home() {
   const services = [
     {
-      title: "ย้ายหอพัก / คอนโด",
+      title: "ย้ายหอพัก / คอนโด / ย้ายบ้าน",
       thaiName: "ย้ายหอ / คอนโด",
-      desc: "บริการย้ายห้องชุด หอพัก อพาร์ทเม้นท์ คอนโดมิเนียม แพ็กซีลกันกระแทกอย่างดี ปลอดภัยทุกขั้นตอน",
-      features: ["รวมคนช่วยยกของ", "มีกล่องกระดาษบริการ", "ถอดประกอบเฟอร์นิเจอร์พื้นฐาน"],
+      desc: "บริการรับจ้างย้ายบ้าน คอนโด หอพัก รถกระบะตู้ทึบ+คนขับ ≤15 กม. เริ่ม 1,500 บาท เพิ่มคนยก 1–2 คน เริ่ม 1,800–2,200 บาท แพ็กฟิล์มกันรอยพร้อมดูแลทุกขั้นตอน",
+      features: ["รถ+คนขับเริ่ม 1,500 / +คนยกเริ่ม 1,800–2,200", "ตู้ทึบ 2.20×1.65×2.10 ม. (7.62 ลบ.ม.)", "แจ้งราคาสุทธิและเงื่อนไขชัดเจนก่อนเริ่มงาน"],
       icon: <Building className="h-8 w-8 text-blue-600" />,
-      price: "2,000"
+      price: "1,500"
     },
     {
-      title: "ขนส่งสินค้า / ทั่วไทย",
+      title: "เหมารถส่งสินค้า / ทั่วไทย",
       thaiName: "ขนส่งสินค้า",
-      desc: "รับส่งสินค้าอุปโภคบริโภค สินค้าโรงงาน วัสดุก่อสร้าง แบบเหมาเที่ยวทั่วประเทศ 77 จังหวัด",
-      features: ["มีเอกสารใบเสร็จยืนยัน", "พนักงานขับรถชำนาญทาง", "ประสานงานติดตามสถานะได้ตลอดการขนส่ง"],
+      desc: "เหมารถกระบะตู้ทึบส่งสินค้าโรงงาน โกดัง และพาเลททั่วไทย ระยะใกล้เริ่ม 1,000 บาท ระยะไกล 300+ กม. เฉลี่ย ~16 บาท/กม. น้ำหนักปลอดภัย 1,000–1,200 กก.",
+      features: ["มีเอกสารใบเสร็จยืนยัน", "วิ่งตรงเหมาคัน ไม่ปะปนสินค้าอื่น", "ประสานงานติดตามสถานะได้ตลอดการขนส่ง"],
       icon: <Package className="h-8 w-8 text-blue-600" />,
       price: "1,000"
     },
     {
       title: "ขนส่งรถมอเตอร์ไซค์ / บิ๊กไบค์",
       thaiName: "ส่งมอเตอร์ไซค์",
-      desc: "บริการขนส่งรถมอเตอร์ไซค์และบิ๊กไบค์ทั่วไทย โดยทีมงานมืออาชีพ มีการแพ็กกันรอย รัดยึดแน่นหนา และดูแลรถของคุณอย่างปลอดภัยตั้งแต่ต้นทางถึงปลายทาง สายหลัก ภูเก็ต - กรุงเทพฯ",
+      desc: "ขนส่งตัวรถมอเตอร์ไซค์และบิ๊กไบค์ในรถกระบะตู้ทึบ (ไม่ใช่ไรเดอร์ส่งพัสดุ) ระยะใกล้ ≤100 กม. เริ่ม 1,000 บาท ข้ามภาคเริ่ม 2,500 บาท ล็อกล้อ Wheel Chock รัดยึด 4 จุด",
       features: [
-        "แพ็กกันรอย รัดยึดปลอดภัยทุกขั้นตอน",
-        "รองรับทั้งมอเตอร์ไซค์ทั่วไปและบิ๊กไบค์",
-        "ดูแลโดยทีมงานมืออาชีพตั้งแต่ต้นทางถึงปลายทาง"
+        "100–125cc ใกล้เริ่ม 1,000 / ข้ามภาคเริ่ม 2,500",
+        "รองรับ 150–300cc และบิ๊กไบค์ 400cc+",
+        "แรปกันรอยและทางลาดขึ้น–ลงมาตรฐาน"
       ],
       icon: <Bike className="h-8 w-8 text-blue-600" />,
-      price: "1,500"
+      price: "1,000"
     },
     {
       title: "บริการพร้อมคนช่วยยกของ",
       thaiName: "คนช่วยยกของ",
-      desc: "บริการพร้อมทีมงานช่วยยกของและจัดเรียงอย่างมืออาชีพ ประสบการณ์สูง ซื่อสัตย์ ไร้กังวล",
-      features: ["ช่วยยกและจัดวางของ", "มีทีมงานมืออาชีพ", "ปลอดภัยและรวดเร็ว"],
+      desc: "เพิ่มพนักงานช่วยยกของและจัดเรียงท้ายตู้ อัตราอ้างอิงเริ่มต้น 500 บาท/คน หรือเลือกแพ็กเกจรถพร้อมคนยก 1–2 คน เริ่มต้น 1,800–2,200 บาท",
+      features: ["ช่วยยกขึ้น–ลงและจัดเรียงท้ายตู้", "แพ็กฟิล์มกันรอยเฟอร์นิเจอร์ชิ้นใหญ่", "ยืนยันจำนวนคนและราคาชัดเจนก่อนเริ่มงาน"],
       icon: <Users className="h-8 w-8 text-blue-600" />,
       price: "500"
     }
   ];
 
+  const homeWebPageSchema = buildSpeakableWebPageSchema({
+    name: "รถรับจ้าง รถกระบะตู้ทึบรับจ้าง ขนของใกล้ฉัน | WMS TRANSPORT",
+    description:
+      "WMS TRANSPORT บริการรถรับจ้าง รถกระบะตู้ทึบรับจ้าง ขนของใกล้ฉัน ย้ายบ้าน คอนโด หอพัก พร้อมคนยก ส่งมอเตอร์ไซค์ และเหมาส่งสินค้า สมุทรสาคร ฝั่งธนฯ กรุงเทพฯ ทั่วไทย",
+    path: "/",
+    cssSelectors: ["h1", "#aeo-home"],
+  });
+
   return (
     <div className="flex flex-col min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(JSON.stringify(homeWebPageSchema)) }}
+      />
       <main className="grow relative bg-white text-slate-900 pb-24 md:pb-0">
         
         <HeroBackground>
@@ -119,12 +134,11 @@ export default function Home() {
 
                 {/* Exactly ONE Semantic H1 */}
                 <h1 className="font-sans text-[1.875rem] sm:text-4xl lg:text-[2.65rem] xl:text-[2.95rem] font-extrabold text-navy tracking-tight leading-tight sm:leading-[1.22] text-left text-balance max-w-3xl">
-                  <span className="text-navy">รถกระบะตู้ทึบรับจ้าง </span>
-                  <span className="text-blue-600">ขนส่งมอเตอร์ไซค์</span>
-                  <span className="text-navy"> และย้ายบ้านคอนโด</span>
+                  <span className="text-navy">รถรับจ้างและรถกระบะตู้ทึบรับจ้าง </span>
+                  <span className="text-blue-600">ขนของ ย้ายบ้าน</span>
                   <br className="hidden sm:inline" />
-                  <span className="text-navy"> พร้อมทีม</span>
-                  <span className="text-[#0284C7]">คนยกของ</span>
+                  <span className="text-navy"> และ</span>
+                  <span className="text-[#0284C7]">ส่งมอเตอร์ไซค์</span>
                 </h1>
 
                 {/* Supporting Description */}
@@ -169,7 +183,7 @@ export default function Home() {
                         <CheckCircle className="w-4 h-4 text-blue-600" aria-hidden="true" />
                       </div>
                       <span className="text-sm sm:text-base font-bold text-navy">
-                        ไม่มีบวกเพิ่มหน้างานตามเงื่อนไข
+                        แจ้งเงื่อนไขครบตามขอบเขตที่ตกลง
                       </span>
                     </div>
                   </div>
@@ -308,7 +322,7 @@ export default function Home() {
                             <span>สอบถามผ่าน LINE</span>
                           </a>
                           <a 
-                            href="https://www.facebook.com/share/1DnN6iGodp/?mibextid=wwXIfr"
+                            href={siteConfig.facebookPageAlt}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="สอบถามผ่าน Facebook"
@@ -355,7 +369,7 @@ export default function Home() {
 
                 <div className="mt-auto">
                   <div className="text-3xl sm:text-4xl font-black text-navy mb-1">2,500 <span className="text-base font-bold text-slate-500">บาท</span></div>
-                  <p className="text-xs text-slate-500 mb-5">แพ็กกันรอย รัดยึดปลอดภัย ดูแลโดยมืออาชีพ</p>
+                  <p className="text-xs text-slate-500 mb-5">เริ่มต้นข้ามภาค (ระยะใกล้ ≤100 กม. เริ่ม 1,000 บาท)</p>
                   <a
                     href="https://line.me/ti/p/DtICkMaDet"
                     target="_blank"
@@ -384,7 +398,7 @@ export default function Home() {
 
                 <div className="mt-auto">
                   <div className="text-3xl sm:text-4xl font-black text-navy mb-1">3,000 <span className="text-base font-bold text-slate-500">บาท</span></div>
-                  <p className="text-xs text-slate-500 mb-5">แพ็กกันรอย รัดยึดปลอดภัย ดูแลโดยมืออาชีพ</p>
+                  <p className="text-xs text-slate-500 mb-5">เริ่มต้นข้ามภาค (ระยะใกล้เริ่ม 1,500 บาท)</p>
                   <a
                     href="https://line.me/ti/p/DtICkMaDet"
                     target="_blank"
@@ -416,7 +430,7 @@ export default function Home() {
 
                 <div className="mt-auto">
                   <div className="text-3xl sm:text-4xl font-black text-blue-700 mb-1">4,500 <span className="text-base font-bold text-blue-600">บาท</span></div>
-                  <p className="text-xs text-blue-900/70 mb-5 font-medium">แพ็กกันรอย รัดยึดพิเศษ ดูแลบิ๊กไบค์โดยเฉพาะ</p>
+                  <p className="text-xs text-blue-900/70 mb-5 font-medium">เริ่มต้นข้ามภาค (ระยะใกล้เริ่ม 2,000 บาท)</p>
                   <a
                     href="https://line.me/ti/p/DtICkMaDet"
                     target="_blank"
@@ -795,6 +809,151 @@ export default function Home() {
         {/* RECOMMENDED ARTICLES BEFORE MOVING */}
         <HomeArticleSection />
 
+        {/* 6.5 EDITORIAL SERVICE & RATE REFERENCE (AEO/GEO Speakable Anchor — Positioned Above FAQ) */}
+        <section
+          id="aeo-home"
+          aria-labelledby="aeo-home-heading"
+          className="relative z-10 w-full bg-white py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70"
+        >
+          <div className="max-w-7xl mx-auto">
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xs">
+              {/* Editorial Kicker */}
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-0.5 bg-blue-600 rounded-full shrink-0" aria-hidden="true" />
+                <span className="text-xs font-bold tracking-wider uppercase text-blue-700">
+                  สรุปบริการและอัตราเริ่มต้น · WMS TRANSPORT
+                </span>
+              </div>
+
+              <h2
+                id="aeo-home-heading"
+                className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0B1F3A] tracking-tight leading-snug mb-5"
+              >
+                รถรับจ้าง รถกระบะตู้ทึบรับจ้าง WMS TRANSPORT ราคาเริ่มต้นเท่าไหร่ และให้บริการที่ไหนบ้าง?
+              </h2>
+
+              {/* Refined Editorial Direct Answer Summary */}
+              <div className="bg-slate-50/90 border border-slate-200/80 rounded-xl px-5 py-4 mb-7">
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal m-0">
+                  <strong className="font-bold text-[#0B1F3A]">WMS TRANSPORT</strong> ให้บริการรถกระบะตู้ทึบรับจ้าง (ตู้ภายใน 2.20 × 1.65 × 2.10 ม. จุ 7.62 ลบ.ม. น้ำหนักปลอดภัย 1,000–1,200 กก.) ฐานหลักสมุทรสาคร ครอบคลุมฝั่งธนบุรี กรุงเทพฯ ปริมณฑล และวิ่งตรงทั่วไทย ย้ายบ้าน/หอเริ่ม 1,500 บาท (รวมคนยก 1–2 คนเริ่ม 1,800–2,200 บาท) ส่งมอเตอร์ไซค์และเหมาส่งสินค้าเริ่ม 1,000 บาท แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน ตามขอบเขตที่ตกลง
+                </p>
+              </div>
+
+              {/* Clean Responsive Semantic Reference Table */}
+              <div className="overflow-x-auto rounded-xl border border-slate-200/90">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead className="bg-[#0B1F3A] text-white">
+                    <tr>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5 font-bold text-xs sm:text-sm tracking-wide">
+                        บริการหลัก
+                      </th>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5 font-bold text-xs sm:text-sm tracking-wide whitespace-nowrap">
+                        อัตราเริ่มต้น
+                      </th>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5 font-bold text-xs sm:text-sm tracking-wide">
+                        ขอบเขตและรายละเอียดสำคัญ
+                      </th>
+                      <th scope="col" className="px-4 sm:px-5 py-3.5 font-bold text-xs sm:text-sm tracking-wide text-right whitespace-nowrap">
+                        ลิงก์หน้าบริการ
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 bg-white text-slate-700">
+                    <tr className="hover:bg-slate-50/70 transition-colors">
+                      <td className="px-4 sm:px-5 py-4 font-bold text-[#0B1F3A] align-top">
+                        รับจ้างย้ายบ้าน / คอนโด / หอพัก
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 align-top whitespace-nowrap">
+                        <span className="inline-block font-extrabold text-blue-700 tabular-nums bg-blue-50/80 border border-blue-100 px-2.5 py-1 rounded-lg text-xs sm:text-sm">
+                          1,500 บาท
+                        </span>
+                        <span className="block text-[11px] text-slate-500 mt-1">รถ+คนขับ ≤15 กม.</span>
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed align-top">
+                        เพิ่มคนยก 1 คนเริ่ม 1,800 บาท · 2 คนเริ่ม 2,200 บาท (คนยกเสริมอ้างอิง 500 บาท/คน) แรปฟิล์มกันรอยชิ้นใหญ่ฟรี 1–2 ชิ้น
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-right align-top whitespace-nowrap">
+                        <Link
+                          href="/pricing/moving"
+                          className="inline-flex items-center justify-end min-h-11 px-2 text-xs sm:text-sm font-bold text-blue-700 hover:text-[#0B1F3A] transition-colors"
+                        >
+                          เช็กราคาย้ายบ้าน →
+                        </Link>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-slate-50/70 transition-colors">
+                      <td className="px-4 sm:px-5 py-4 font-bold text-[#0B1F3A] align-top">
+                        ส่งมอเตอร์ไซค์ / บิ๊กไบค์ ตู้ทึบ
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 align-top whitespace-nowrap">
+                        <span className="inline-block font-extrabold text-blue-700 tabular-nums bg-blue-50/80 border border-blue-100 px-2.5 py-1 rounded-lg text-xs sm:text-sm">
+                          1,000 บาท
+                        </span>
+                        <span className="block text-[11px] text-slate-500 mt-1">ระยะใกล้ ≤100 กม.</span>
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed align-top">
+                        ขนส่งตัวรถในตู้ทึบ (ไม่ใช่ไรเดอร์ส่งพัสดุ) ข้ามภาค 100–125cc เริ่ม 2,500 · 150–300cc เริ่ม 3,000 · บิ๊กไบค์ 400cc+ เริ่ม 4,500 บาท
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-right align-top whitespace-nowrap">
+                        <Link
+                          href="/pricing/motorcycle-transport"
+                          className="inline-flex items-center justify-end min-h-11 px-2 text-xs sm:text-sm font-bold text-blue-700 hover:text-[#0B1F3A] transition-colors"
+                        >
+                          เช็กราคาส่งมอเตอร์ไซค์ →
+                        </Link>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-slate-50/70 transition-colors">
+                      <td className="px-4 sm:px-5 py-4 font-bold text-[#0B1F3A] align-top">
+                        เหมารถกระบะตู้ทึบส่งสินค้า
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 align-top whitespace-nowrap">
+                        <span className="inline-block font-extrabold text-blue-700 tabular-nums bg-blue-50/80 border border-blue-100 px-2.5 py-1 rounded-lg text-xs sm:text-sm">
+                          1,000 บาท
+                        </span>
+                        <span className="block text-[11px] text-slate-500 mt-1">300+ กม. ~16 บ./กม.</span>
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed align-top">
+                        วิ่งตรงเหมาคันไม่ปะปนสินค้าอื่น สำหรับโรงงานและโกดัง ความจุ 7.62 ลบ.ม. น้ำหนักบรรทุกปลอดภัย 1,000–1,200 กก.
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-right align-top whitespace-nowrap">
+                        <Link
+                          href="/pricing/freight"
+                          className="inline-flex items-center justify-end min-h-11 px-2 text-xs sm:text-sm font-bold text-blue-700 hover:text-[#0B1F3A] transition-colors"
+                        >
+                          เช็กราคาเหมารถส่งของ →
+                        </Link>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-slate-50/70 transition-colors">
+                      <td className="px-4 sm:px-5 py-4 font-bold text-[#0B1F3A] align-top">
+                        รถรับจ้างใกล้ฉัน (7 โซน + ทั่วไทย)
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 align-top whitespace-nowrap">
+                        <span className="inline-block font-bold text-[#0B1F3A] bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg text-xs sm:text-sm">
+                          ตามระยะทางจริง
+                        </span>
+                        <span className="block text-[11px] text-slate-500 mt-1">แจ้งราคาก่อนเริ่มงาน</span>
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed align-top">
+                        ฐานหลักสมุทรสาคร 40 ตำบล · ฝั่งธนบุรี 15 เขต · ปริมณฑล (สามพราน อ้อมน้อย ศาลายา) และวิ่งตรง 77 จังหวัด
+                      </td>
+                      <td className="px-4 sm:px-5 py-4 text-right align-top whitespace-nowrap">
+                        <Link
+                          href="/areas"
+                          className="inline-flex items-center justify-end min-h-11 px-2 text-xs sm:text-sm font-bold text-blue-700 hover:text-[#0B1F3A] transition-colors"
+                        >
+                          ดูพื้นที่บริการทั้งหมด →
+                        </Link>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 7. FAQ SECTION */}
         <div className="relative z-10 w-full py-8 bg-slate-50/50 border-y border-slate-200/70">
           <FAQ />
@@ -847,7 +1006,7 @@ export default function Home() {
                     </a>
                     
                     <a
-                      href="https://www.facebook.com/share/1DnN6iPogp/?mibextid=wwXIfr"
+                      href={siteConfig.facebookPageAlt}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#1877F2] hover:bg-[#166FE5] text-white rounded-xl font-bold text-base transition-colors shadow-xs"

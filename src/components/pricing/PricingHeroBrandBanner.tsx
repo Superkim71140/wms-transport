@@ -46,8 +46,8 @@ export default function PricingHeroBrandBanner({
           fill
           sizes="100vw"
           className="object-cover object-center opacity-30 sm:opacity-35"
-          quality={90}
-          priority={false}
+          quality={50}
+          loading="lazy"
         />
       </div>
 
@@ -64,8 +64,9 @@ export default function PricingHeroBrandBanner({
                 fill
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 460px"
                 className="object-contain object-bottom"
-                quality={90}
-                priority={false}
+                quality={78}
+                preload
+                fetchPriority="high"
               />
             </div>
           </div>
@@ -104,12 +105,12 @@ export default function PricingHeroBrandBanner({
               </ul>
 
               {/* Contact Actions (LINE & Phone) */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div data-cta-location="pricing_hero_banner" className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <a
                   href={siteConfig.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#06C755] hover:bg-[#05B34F] text-white font-bold text-sm sm:text-base shadow-md transition-all active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3.5 rounded-xl bg-[#06C755] hover:bg-[#05B34F] text-white font-bold text-sm sm:text-base shadow-md transition-all active:scale-[0.98]"
                   aria-label="ติดต่อประเมินราคาผ่าน LINE"
                 >
                   <Image
@@ -124,7 +125,7 @@ export default function PricingHeroBrandBanner({
 
                 <a
                   href={siteConfig.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition-all active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition-all active:scale-[0.98]"
                   aria-label={`โทรติดต่อ ${siteConfig.phone}`}
                 >
                   <Phone className="w-4 h-4 text-sky-400 shrink-0" />

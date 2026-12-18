@@ -1,5 +1,7 @@
 import { siteConfig } from "./site-config";
+import { entityGraph } from "./entityGraph";
 import { samutSakhonCoverage, thonburiCoverage } from "@/app/data/geoMatrix";
+import { pricingPolicyData } from "@/data/pricingPolicy";
 
 /**
  * Authoritative service-area list: provinces + every official district and
@@ -236,5 +238,117 @@ export function buildBreadcrumbSchema(
         item: fullUrl,
       };
     }),
+  };
+}
+
+/**
+ * Pillar Service + OfferCatalog schema pulling prices strictly from pricingPolicyData (Single Source of Truth)
+ */
+export function buildPillarServiceOfferSchema(
+  serviceType: "moving" | "motorcycle" | "freight",
+  options: {
+    name: string;
+    description: string;
+    path: string;
+    catalogName: string;
+    schemaServiceType: string;
+  }
+) {
+  const cleanPath = options.path.startsWith("/") ? options.path : `/${options.path}`;
+  const policy = pricingPolicyData.find((p) => p.serviceType === serviceType);
+  const canonicalUrl = `${siteConfig.productionUrl}${cleanPath}`;
+
+  return {
+    "@context": "https://schema.org" as const,
+    "@type": "Service" as const,
+    "@id": `${canonicalUrl}#service`,
+    name: options.name,
+    description: options.description,
+    url: canonicalUrl,
+    serviceType: options.schemaServiceType,
+    provider: {
+      "@id": entityGraph.movingCompany,
+    },
+    areaServed: siteConfig.serviceAreas,
+    ...(policy
+      ? {
+          offers: {
+            "@type": "Offer" as const,
+            url: canonicalUrl,
+            priceCurrency: "THB",
+            priceSpecification: {
+              "@type": "PriceSpecification" as const,
+              priceCurrency: "THB",
+              minPrice: policy.startingPrice,
+              description: policy.scenario,
+            },
+            availability: "https://schema.org/InStock",
+          },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog" as const,
+            name: options.catalogName,
+            itemListElement: policy.includedItems.map((item, idx) => ({
+              "@type": "Offer" as const,
+              position: idx + 1,
+              itemOffered: {
+                "@type": "Service" as const,
+                name: item,
+              },
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * HowTo Schema matching visible step-by-step preparation/booking checklists
+ */
+export function buildHowToSchema(options: {
+  name: string;
+  description: string;
+  path: string;
+  steps: { title: string; desc: string }[];
+}) {
+  const cleanPath = options.path.startsWith("/") ? options.path : `/${options.path}`;
+  return {
+    "@context": "https://schema.org" as const,
+    "@type": "HowTo" as const,
+    "@id": `${siteConfig.productionUrl}${cleanPath}#howto`,
+    name: options.name,
+    description: options.description,
+    step: options.steps.map((s, idx) => ({
+      "@type": "HowToStep" as const,
+      position: idx + 1,
+      name: s.title,
+      text: s.desc,
+    })),
+  };
+}
+
+/**
+ * WebPage Schema with SpeakableSpecification targeting canonical H1 + AEO Direct Answer container
+ */
+export function buildSpeakableWebPageSchema(options: {
+  name: string;
+  description: string;
+  path: string;
+  cssSelectors: string[];
+}) {
+  const cleanPath = options.path.startsWith("/") ? options.path : `/${options.path}`;
+  const canonicalUrl = `${siteConfig.productionUrl}${cleanPath === "/" ? "" : cleanPath}`;
+  return {
+    "@context": "https://schema.org" as const,
+    "@type": "WebPage" as const,
+    "@id": entityGraph.webpage(cleanPath),
+    url: canonicalUrl,
+    name: options.name,
+    description: options.description,
+    isPartOf: { "@id": entityGraph.website },
+    about: { "@id": entityGraph.movingCompany },
+    speakable: {
+      "@type": "SpeakableSpecification" as const,
+      cssSelector: options.cssSelectors,
+    },
   };
 }

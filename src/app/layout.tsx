@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.businessName }],
   // Root alternates.canonical is intentionally omitted so child pages do not inherit the Homepage URL.
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
         rel: "icon",
         type: "image/png",
         sizes: "512x512",
-        url: siteConfig.logoUrl,
+        url: "/icon-512.png",
       },
     ],
   },
@@ -55,7 +56,6 @@ export const metadata: Metadata = {
     description: siteConfig.defaultDescription,
     type: "website",
     locale: siteConfig.locale,
-    url: siteConfig.baseUrl,
     siteName: siteConfig.businessName,
     images: [
       {
@@ -100,9 +100,9 @@ export default function RootLayout({
       style={{ scrollBehavior: "smooth" }}
     >
       <head>
-        <link rel="preconnect" href="https://line.me" crossOrigin="anonymous" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="WMS TRANSPORT LLM Summary" />
         <link rel="dns-prefetch" href="https://line.me" />
-        <link rel="preconnect" href="https://www.facebook.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.facebook.com" />
       </head>
       <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
         <EntityGraphSchema />

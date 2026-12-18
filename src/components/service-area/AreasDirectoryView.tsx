@@ -193,8 +193,8 @@ const DIRECTORY_FAQS = [
     a: "รถของ WMS TRANSPORT เป็นรถกระบะตอนเดียวตู้ทึบหลังคาสูง ตู้ปิดมิดชิดเพื่อปกป้องสิ่งของจากแดด ลม ละอองฝน และฝุ่นละออง พร้อมอุปกรณ์ล็อกล้อและสายรัดนิรภัยมาตรฐานเพื่อความปลอดภัยตลอดการเดินทาง",
   },
   {
-    q: "💰 คิดราคาค่าบริการอย่างไร มีค่าใช้จ่ายแอบแฝงหรือไม่?",
-    a: "WMS TRANSPORT คิดราคาเริ่มต้นตามระยะทางวิ่งจริงจากพิกัดต้นทางไปยังปลายทาง ปริมาณสิ่งของ และการใช้พนักงานช่วยยกของ โดยแจ้งราคาสุทธิตรงไปตรงมาก่อนเริ่มงาน ไม่มีบวกเพิ่มหน้างานและไม่มีค่าใช้จ่ายแอบแฝง",
+    q: "💰 คิดราคาค่าบริการอย่างไร มีเงื่อนไขเพิ่มเติมหรือไม่?",
+    a: "WMS TRANSPORT คิดราคาตามระยะทางวิ่งจริง ปริมาณสิ่งของ และจำนวนพนักงานช่วยยกของ แจ้งราคาสุทธิและเงื่อนไขครบถ้วนก่อนเริ่มงาน (ปรับเพิ่มเฉพาะกรณีหน้างานหรือปริมาณของเปลี่ยนแปลงจากที่แจ้ง)",
   },
 ];
 
@@ -939,6 +939,7 @@ export default function AreasDirectoryView({ initialPoints = [] }: AreasDirector
                   return (
                     <details
                       key={zone.slug}
+                      open
                       className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs transition-colors hover:border-slate-300 open:border-blue-300 open:shadow-xs"
                     >
                       <summary className="w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">

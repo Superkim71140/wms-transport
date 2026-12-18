@@ -28,6 +28,7 @@ const slides: Slide[] = [
 
 export default function HeroImageCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [hasAdvanced, setHasAdvanced] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [timerKey, setTimerKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -38,16 +39,19 @@ export default function HeroImageCarousel() {
   }, []);
 
   const nextSlide = useCallback((manual = false) => {
+    setHasAdvanced(true);
     setCurrentSlide((prev) => (prev + 1) % slides.length);
     if (manual) resetTimer();
   }, [resetTimer]);
 
   const prevSlide = useCallback((manual = false) => {
+    setHasAdvanced(true);
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
     if (manual) resetTimer();
   }, [resetTimer]);
 
   const goToSlide = useCallback((index: number) => {
+    setHasAdvanced(true);
     setCurrentSlide(index);
     resetTimer();
   }, [resetTimer]);
@@ -118,6 +122,7 @@ export default function HeroImageCarousel() {
         {/* Aspect ratio container for artwork */}
         <div className="relative w-full aspect-16/10 sm:aspect-video lg:aspect-[1.95/1] max-h-135 bg-white flex items-center justify-center">
           {slides.map((slide, index) => {
+            if (index > 0 && !hasAdvanced && currentSlide !== index) return null;
             const isActive = currentSlide === index;
             return (
               <div
@@ -131,10 +136,11 @@ export default function HeroImageCarousel() {
                   src={slide.src}
                   alt={slide.alt}
                   fill
-                  priority={index === 0}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1280px"
+                  preload={index === 0}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  sizes="(max-width: 640px) 95vw, (max-width: 1024px) 92vw, 1280px"
                   className="object-contain"
-                  quality={90}
+                  quality={78}
                 />
               </div>
             );
@@ -148,7 +154,7 @@ export default function HeroImageCarousel() {
               prevSlide(true);
             }}
             aria-label="Previous slide"
-            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-blue-600 shadow-md border border-slate-200/90 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-blue-600 shadow-md border border-slate-200/90 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6" aria-hidden="true" />
           </button>
@@ -161,7 +167,7 @@ export default function HeroImageCarousel() {
               nextSlide(true);
             }}
             aria-label="Next slide"
-            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-blue-600 shadow-md border border-slate-200/90 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white/95 hover:bg-white text-slate-800 hover:text-blue-600 shadow-md border border-slate-200/90 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
           >
             <ChevronRight className="w-6 h-6" aria-hidden="true" />
           </button>
